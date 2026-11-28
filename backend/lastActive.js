@@ -11,12 +11,12 @@ export async function touchLastActive(db, clientId, log = null, now = () => new 
             .update({ last_active: now().toISOString() })
             .eq('client_id', clientId);
         if (error) {
-            log?.warn?.({ err: error.message, clientId }, 'last_active update failed');
+            log?.warn?.({ err: error.message }, 'last_active update failed');
             return false;
         }
         return true;
     } catch (err) {
-        log?.warn?.({ err: err && err.message, clientId }, 'last_active update threw');
+        log?.warn?.({ err: err && err.message }, 'last_active update threw');
         return false;
     }
 }
