@@ -1,8 +1,17 @@
+import java.util.Properties
+
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.android)
     alias(libs.plugins.kotlin.compose)
 }
+
+// Failure-report key (diagnostics/FailureReporter). Read from the gitignored local.properties; never committed.
+val localProperties = Properties().apply {
+    val f = rootProject.file("local.properties")
+    if (f.exists()) f.inputStream().use { load(it) }
+}
+fun reporterKeyProp() = (localProperties.getProperty("surfsense.reporterKey") ?: "").replace("\"", "").trim()
 
 android {
     namespace = "com.kreativekoala.surfsense"
@@ -16,6 +25,9 @@ android {
         versionName = "10.2.2"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+
+        // Failure reporting. Blank = the reporter is completely inactive (no crash handler, no storage, no network).
+        buildConfigField("String", "REPORTER_KEY", "\"${reporterKeyProp()}\"")
     }
 
     signingConfigs {
@@ -119,6 +131,8 @@ dependencies {
 
     // Testing
     testImplementation(libs.junit)
+    // The Android runtime has org.json; plain JVM unit tests need the real implementation.
+    testImplementation("org.json:json:20240303")
     testImplementation(libs.okhttp.mockwebserver)
     androidTestImplementation(libs.androidx.junit)
     androidTestImplementation(libs.androidx.espresso.core)
