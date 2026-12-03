@@ -6,8 +6,11 @@ Newest entries first. Backend deploys come from a clean worktree of origin/main.
 
 | Version | Code | Source | Track | Rollback |
 |---|---|---|---|---|
+| 10.2.3 | 18 | main `737521f`, tag `play/10.2.3-18` (review moment from Today as well as Week, #32; also the unreleased usage-access explanation, #26) | internal only, completed (2026-12-03); production 10.2.2/17 completed (read from Play that day) | production untouched |
 | 10.2.2 | 17 | main `9620b2a`, tag `play/10.2.2-17` (Traditional Chinese zh-TW/zh-HK) | production, inProgress at 20% (2026-11-23); 10.2.1/16 remains completed | halt the staged rollout in Play Console (users stay on 16); do not promote past 20% until reviewed |
 | 10.2.1 | 16 | main `bc2c300`, tag `play/10.2.1-16` | production, completed at 100% (2026-11-23) | previous release |
+
+10.2.3 (18): `:app:bundleRelease` from main `737521f` (`android/` tree equals origin/main), AAB sha256 `ee08a6ac4b9bd49d0a18b557d3612c3a0eb93ca1e398bd1e6b3e8167916f55cf`, upload-key signature, minify off, no READ_MEDIA. `:app:testDebugUnitTest` 172 tests, 0 failures. Needs RatingKit-Android c7509a0. Not verified on an emulator or phone.
 
 ## Backend (Fly app `usage-tracker-backend`)
 
