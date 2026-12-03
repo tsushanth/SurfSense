@@ -3,6 +3,8 @@ package com.kreativekoala.surfsense.identity
 import android.content.Context
 import android.os.Build
 import android.provider.Settings
+import com.kreativekoala.surfsense.diagnostics.FailureReporter
+import com.kreativekoala.surfsense.diagnostics.ReportFlow
 
 /** Process-wide wiring for the install identity. Call [init] from Application.onCreate. */
 object Identity {
@@ -17,7 +19,17 @@ object Identity {
             try { app.deleteSharedPreferences("surfsense_secure") } catch (_: Exception) { }
             val id = DeviceIdentity(AndroidSecretStore(app))
             identity = id
-            registrar = DeviceRegistrar(id, { deviceName(app) }) { request ->
+            registrar = DeviceRegistrar(
+                id,
+                { deviceName(app) },
+                onProblem = { reason, status ->
+                    FailureReporter.failure(
+                        ReportFlow.DEVICE_REGISTER,
+                        reason = reason,
+                        context = status?.let { mapOf("status" to it.toString()) }.orEmpty(),
+                    )
+                },
+            ) { request ->
                 com.kreativekoala.surfsense.ApiClient.createForRegistration().registerClient(request)
             }
         }

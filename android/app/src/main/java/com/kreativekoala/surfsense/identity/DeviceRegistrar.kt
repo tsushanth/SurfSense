@@ -4,6 +4,8 @@ import com.kreativekoala.surfsense.Config
 import com.kreativekoala.surfsense.RegisterClientRequest
 import com.kreativekoala.surfsense.RegisterClientResponse
 import com.google.gson.JsonParseException
+import com.kreativekoala.surfsense.diagnostics.FailureClassifier
+import com.kreativekoala.surfsense.diagnostics.ReportReason
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import retrofit2.Response
@@ -12,6 +14,8 @@ import java.io.IOException
 class DeviceRegistrar(
     private val identity: DeviceIdentity,
     private val deviceName: () -> String,
+    /** Called when registration fails for a reason other than being offline. The status is a number, never a body. */
+    private val onProblem: (reason: ReportReason, status: Int?) -> Unit = { _, _ -> },
     private val register: suspend (RegisterClientRequest) -> Response<RegisterClientResponse>,
 ) {
     private val mutex = Mutex()
@@ -38,10 +42,17 @@ class DeviceRegistrar(
             } catch (e: IOException) {
                 return false
             } catch (e: JsonParseException) {
+                onProblem(ReportReason.PARSE_FAILED, null)
                 return false
             }
-            if (!response.isSuccessful) return false
-            val body = response.body() ?: return false
+            if (!response.isSuccessful) {
+                if (FailureClassifier.isReportableStatus(response.code())) onProblem(ReportReason.HTTP_STATUS, response.code())
+                return false
+            }
+            val body = response.body() ?: run {
+                onProblem(ReportReason.BAD_RESPONSE, null)
+                return false
+            }
             val key = body.apiKey
             if (key != null) {
                 identity.apiKey = key
@@ -49,6 +60,7 @@ class DeviceRegistrar(
             }
             // 200 without a key: the server already knows this id and will never issue another key.
             // This id can never authenticate; start over with a fresh identity.
+            onProblem(ReportReason.NO_KEY_ISSUED, null)
             identity.reset()
         }
         return false
