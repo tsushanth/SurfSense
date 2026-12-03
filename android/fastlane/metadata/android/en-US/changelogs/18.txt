@@ -1,0 +1,1 @@
+Clearer explanation of why usage access is needed, and small fixes.

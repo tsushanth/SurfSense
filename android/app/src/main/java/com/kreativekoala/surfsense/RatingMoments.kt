@@ -5,7 +5,7 @@ import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
 
-/** At most one rating "moment" per calendar day, however often the Week screen is reopened. */
+/** At most one rating "moment" per calendar day, however often Today or Week is opened. */
 object RatingMoments {
     private const val PREFS = "surfsense_rating"
     private const val KEY_LAST_DAY = "last_moment_day"

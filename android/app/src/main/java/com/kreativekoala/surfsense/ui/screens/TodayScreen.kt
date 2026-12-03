@@ -82,6 +82,12 @@ fun TodayScreen(
     val thisId = devices.firstOrNull { it.isThisDevice }?.id
     val multi = devices.size > 1
     val showApps = state.usageAccessGranted && state.appsToday.isNotEmpty() && (scope == null || scope == thisId)
+    // Ratings: real usage on screen, after loading, with nothing else asking for attention (access notice, app sheet).
+    RatingMomentWhenSeen(
+        hasData = state.todayLoaded && !state.isLoading && state.usageAccessGranted && TodayModel.hasAnyData(devices) &&
+            sheetPkg == null,
+        failed = state.error != null,
+    )
 
     LazyColumn(
         modifier.fillMaxSize(),
