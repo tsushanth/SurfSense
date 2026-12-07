@@ -1,0 +1,1 @@
+Tap a day in the Week view to see that day's total and categories, and see your daily average and busiest day under the weekly total.
