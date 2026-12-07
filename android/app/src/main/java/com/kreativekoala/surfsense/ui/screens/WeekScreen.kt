@@ -13,11 +13,16 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.selection.selectable
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.CornerRadius
@@ -26,6 +31,7 @@ import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
@@ -49,6 +55,8 @@ import kotlin.math.abs
 fun WeekScreen(week: WeekState, onLoad: () -> Unit, modifier: Modifier = Modifier) {
     LaunchedEffect(Unit) { if (!week.loaded && !week.loading) onLoad() }
     val view = week.view
+    // Selected column index; null shows the whole week. Resets when the week data reloads.
+    var selected by rememberSaveable(view) { mutableStateOf<Int?>(null) }
 
     // Ratings: the user is looking at a real week of their own data. A failed day load silences the ask for a while.
     RatingMomentWhenSeen(hasData = (view?.comparison?.thisWeekSeconds ?: 0) > 0, failed = week.failedDays > 0)
@@ -75,7 +83,14 @@ fun WeekScreen(week: WeekState, onLoad: () -> Unit, modifier: Modifier = Modifie
                 )
             }
         } else {
-            item { WeekColumns(view.days, Modifier.padding(top = 20.dp)) }
+            item {
+                WeekColumns(
+                    view.days,
+                    selected,
+                    onSelect = { i -> selected = if (selected == i) null else i },
+                    modifier = Modifier.padding(top = 20.dp),
+                )
+            }
             if (view.days.any { it.lastWeekTotal != null }) {
                 item {
                     Text(
@@ -89,9 +104,24 @@ fun WeekScreen(week: WeekState, onLoad: () -> Unit, modifier: Modifier = Modifie
         }
         if (week.failedDays > 0) item { FailedLine(week.failedDays, onLoad, Modifier.padding(top = 12.dp)) }
 
-        val cats = view.categories.entries.filter { it.value > 0 }.sortedByDescending { it.value }
-        if (cats.isNotEmpty()) {
+        val selectedDay = selected?.let { view.days.getOrNull(it) }
+        val cats = WeekModel.categoriesFor(view, selected).entries.filter { it.value > 0 }.sortedByDescending { it.value }
+        if (selectedDay != null) {
             item { Hairline(Modifier.padding(vertical = 12.dp)) }
+            item {
+                Text(
+                    stringResource(
+                        R.string.week_day_cd,
+                        WeekModel.weekdayName(selectedDay.date, Locale.getDefault()),
+                        formatDuration(selectedDay.total),
+                    ),
+                    style = MaterialTheme.typography.titleMedium,
+                    modifier = Modifier.padding(bottom = 8.dp),
+                )
+            }
+        }
+        if (cats.isNotEmpty()) {
+            if (selectedDay == null) item { Hairline(Modifier.padding(vertical = 12.dp)) }
             val total = cats.sumOf { it.value }
             items(cats, key = { it.key }) { (cat, secs) ->
                 CategoryRow(cat, secs, if (total > 0) secs.toFloat() / total else 0f)
@@ -137,7 +167,12 @@ private fun FailedLine(failedDays: Int, onRetry: () -> Unit, modifier: Modifier 
  * weekday last week. Largest category in a column is at full strength, the rest at 55%, as in the tide line.
  */
 @Composable
-private fun WeekColumns(days: List<WeekDay>, modifier: Modifier = Modifier) {
+private fun WeekColumns(
+    days: List<WeekDay>,
+    selected: Int?,
+    onSelect: (Int) -> Unit,
+    modifier: Modifier = Modifier,
+) {
     val scale = WeekModel.scale(days)
     val locale = Locale.getDefault()
     val ghost = MaterialTheme.colorScheme.outline
@@ -145,6 +180,7 @@ private fun WeekColumns(days: List<WeekDay>, modifier: Modifier = Modifier) {
     Row(modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
         days.forEachIndexed { index, day ->
             val isToday = index == days.lastIndex
+            val isSelected = index == selected
             val name = WeekModel.weekdayName(day.date, locale)
             val description = day.lastWeekTotal?.let {
                 stringResource(R.string.week_day_cd_last, name, formatDuration(day.total), formatDuration(it))
@@ -154,6 +190,8 @@ private fun WeekColumns(days: List<WeekDay>, modifier: Modifier = Modifier) {
             Column(
                 Modifier
                     .weight(1f)
+                    .heightIn(min = 48.dp)
+                    .selectable(selected = isSelected, role = Role.Button) { onSelect(index) }
                     .semantics(mergeDescendants = true) { contentDescription = description },
                 horizontalAlignment = Alignment.CenterHorizontally,
             ) {
@@ -198,8 +236,12 @@ private fun WeekColumns(days: List<WeekDay>, modifier: Modifier = Modifier) {
                 Text(
                     WeekModel.weekdayLetter(day.date, locale),
                     style = MaterialTheme.typography.labelMedium,
-                    fontWeight = if (isToday) FontWeight.SemiBold else FontWeight.Medium,
-                    color = if (isToday) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.onSurfaceVariant,
+                    fontWeight = when {
+                        isSelected -> FontWeight.ExtraBold
+                        isToday -> FontWeight.SemiBold
+                        else -> FontWeight.Medium
+                    },
+                    color = if (isToday || isSelected) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.onSurfaceVariant,
                     maxLines = 1,
                     modifier = Modifier.padding(top = 6.dp),
                 )

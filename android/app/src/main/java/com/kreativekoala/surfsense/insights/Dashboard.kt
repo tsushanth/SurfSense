@@ -92,6 +92,10 @@ object WeekModel {
     /** Height scale shared by all columns and ghost columns; 0 when there is nothing to draw. */
     fun scale(days: List<WeekDay>): Int = days.maxOfOrNull { maxOf(it.total, it.lastWeekTotal ?: 0) } ?: 0
 
+    /** Categories for the selected day, or the whole week when [index] is null or out of range. */
+    fun categoriesFor(view: WeekView, index: Int?): Map<String, Int> =
+        index?.let { view.days.getOrNull(it)?.byCategory } ?: view.categories
+
     private fun format(pattern: String, date: String, locale: Locale): String {
         val utc = TimeZone.getTimeZone("UTC")
         val parse = SimpleDateFormat("yyyy-MM-dd", Locale.US).apply { timeZone = utc }
