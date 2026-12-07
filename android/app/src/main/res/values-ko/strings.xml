@@ -147,6 +147,7 @@
     <string name="week_less">지난주보다 %1$d%% 적음</string>
     <string name="week_same">지난주와 같음</string>
     <string name="week_ghost_legend">윤곽선은 지난주 같은 요일을 나타냅니다.</string>
+    <string name="week_average_busiest">하루 평균 약 %1$s · 가장 많은 날: %2$s</string>
     <string name="week_empty">최근 7일 동안 기록이 없습니다.</string>
     <string name="try_again">다시 시도</string>
     <string name="week_day_cd">%1$s: %2$s</string>

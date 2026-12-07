@@ -119,6 +119,7 @@
     <string name="week_less">پچھلے ہفتے سے %1$d%% کم</string>
     <string name="week_same">پچھلے ہفتے کے برابر</string>
     <string name="week_ghost_legend">خاکے پچھلے ہفتے کا وہی دن دکھاتے ہیں۔</string>
+    <string name="week_average_busiest">روزانہ تقریباً %1$s · سب سے زیادہ: %2$s</string>
     <string name="week_empty">پچھلے 7 دنوں میں کچھ ریکارڈ نہیں ہوا۔</string>
     <string name="try_again">دوبارہ کوشش کریں</string>
     <string name="week_day_cd">%1$s: %2$s</string>

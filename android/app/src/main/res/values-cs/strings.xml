@@ -123,6 +123,7 @@
     <string name="week_less">O %1$d %% méně než minulý týden</string>
     <string name="week_same">Stejně jako minulý týden</string>
     <string name="week_ghost_legend">Obrysy ukazují stejný den minulého týdne.</string>
+    <string name="week_average_busiest">Asi %1$s denně · nejvíc: %2$s</string>
     <string name="week_empty">Za posledních 7 dní nic nezaznamenáno.</string>
     <string name="try_again">Zkusit znovu</string>
     <string name="week_day_cd">%1$s: %2$s</string>

@@ -64,7 +64,7 @@ fun WeekScreen(week: WeekState, onLoad: () -> Unit, modifier: Modifier = Modifie
             return@LazyColumn
         }
 
-        item { WeekHeader(view) }
+        item { WeekHeader(view, showSummary = week.failedDays == 0) }
         if (view.comparison.thisWeekSeconds == 0) {
             item {
                 Text(
@@ -101,13 +101,28 @@ fun WeekScreen(week: WeekState, onLoad: () -> Unit, modifier: Modifier = Modifie
 }
 
 @Composable
-private fun WeekHeader(view: WeekView) {
+private fun WeekHeader(view: WeekView, showSummary: Boolean) {
     val c = view.comparison
     val duration = formatDuration(c.thisWeekSeconds)
     Text(
         headlineSentence(stringResource(R.string.week_total, duration), duration),
         style = headlineStyle(),
     )
+    // Hidden while some days failed to load: an average over partial data would mislead.
+    val average = WeekModel.dailyAverage(view.days)
+    val busiest = WeekModel.busiestDay(view.days)
+    if (showSummary && average != null && busiest != null) {
+        Text(
+            stringResource(
+                R.string.week_average_busiest,
+                formatDuration(average),
+                WeekModel.weekdayName(busiest.date, Locale.getDefault()),
+            ),
+            style = MaterialTheme.typography.bodyMedium,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            modifier = Modifier.padding(top = 4.dp),
+        )
+    }
     val delta = c.deltaPercent ?: return
     Text(
         when {

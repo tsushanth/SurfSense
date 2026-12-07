@@ -147,6 +147,7 @@
     <string name="week_less">比上週少 %1$d%%</string>
     <string name="week_same">與上週相同</string>
     <string name="week_ghost_legend">輪廓表示上週同一天。</string>
+    <string name="week_average_busiest">平均每天約 %1$s · 最多在%2$s</string>
     <string name="week_empty">過去 7 天沒有記錄。</string>
     <string name="try_again">重試</string>
     <string name="week_day_cd">%1$s：%2$s</string>

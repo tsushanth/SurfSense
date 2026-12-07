@@ -147,6 +147,7 @@
     <string name="week_less">%1$d%% mas kaunti kaysa noong nakaraang linggo</string>
     <string name="week_same">Kapareho ng nakaraang linggo</string>
     <string name="week_ghost_legend">Ipinapakita ng mga outline ang parehong araw noong nakaraang linggo.</string>
+    <string name="week_average_busiest">Mga %1$s bawat araw · pinakamarami sa %2$s</string>
     <string name="week_empty">Walang naitala sa nakalipas na 7 araw.</string>
     <string name="try_again">Subukan ulit</string>
     <string name="week_day_cd">%1$s: %2$s</string>

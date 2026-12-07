@@ -123,6 +123,7 @@
     <string name="week_less">На %1$d%% менше, ніж минулого тижня</string>
     <string name="week_same">Стільки ж, скільки минулого тижня</string>
     <string name="week_ghost_legend">Контури показують той самий день минулого тижня.</string>
+    <string name="week_average_busiest">Близько %1$s на день · найбільше: %2$s</string>
     <string name="week_empty">За останні 7 днів нічого не записано.</string>
     <string name="try_again">Спробувати знову</string>
     <string name="week_day_cd">%1$s: %2$s</string>
