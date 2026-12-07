@@ -147,6 +147,7 @@
     <string name="week_less">%1$d %% weniger als letzte Woche</string>
     <string name="week_same">Gleich wie letzte Woche</string>
     <string name="week_ghost_legend">Umrisse zeigen denselben Tag letzte Woche.</string>
+    <string name="week_average_busiest">Etwa %1$s pro Tag · am meisten am %2$s</string>
     <string name="week_empty">In den letzten 7 Tagen nichts erfasst.</string>
     <string name="try_again">Erneut versuchen</string>
     <string name="week_day_cd">%1$s: %2$s</string>
