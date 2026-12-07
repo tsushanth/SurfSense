@@ -96,6 +96,16 @@ object WeekModel {
     fun categoriesFor(view: WeekView, index: Int?): Map<String, Int> =
         index?.let { view.days.getOrNull(it)?.byCategory } ?: view.categories
 
+    /** Average seconds per day over days that have data, so empty days do not dilute it; null when none do. */
+    fun dailyAverage(days: List<WeekDay>): Int? {
+        val withData = days.filter { it.total > 0 }
+        if (withData.isEmpty()) return null
+        return Math.round(withData.sumOf { it.total.toLong() }.toDouble() / withData.size).toInt()
+    }
+
+    /** The day with the largest total (the earliest on a tie), or null when every day is 0. */
+    fun busiestDay(days: List<WeekDay>): WeekDay? = days.filter { it.total > 0 }.maxByOrNull { it.total }
+
     private fun format(pattern: String, date: String, locale: Locale): String {
         val utc = TimeZone.getTimeZone("UTC")
         val parse = SimpleDateFormat("yyyy-MM-dd", Locale.US).apply { timeZone = utc }

@@ -137,6 +137,7 @@
     <string name="week_less">%1$d%% minder dan vorige week</string>
     <string name="week_same">Hetzelfde als vorige week</string>
     <string name="week_ghost_legend">Omlijningen tonen dezelfde dag vorige week.</string>
+    <string name="week_average_busiest">Ongeveer %1$s per dag · meeste op %2$s</string>
     <string name="week_empty">Niets vastgelegd in de afgelopen 7 dagen.</string>
     <string name="try_again">Opnieuw proberen</string>
     <string name="week_day_cd">%1$s: %2$s</string>

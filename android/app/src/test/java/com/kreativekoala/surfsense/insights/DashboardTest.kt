@@ -100,6 +100,27 @@ class DashboardTest {
         assertEquals(0, WeekModel.scale(v.days))
     }
 
+    private fun day(date: String, total: Int) = WeekDay(date, emptyMap(), total, null)
+
+    @Test fun dailyAverageSkipsEmptyDays() {
+        val days = listOf(day("2026-10-07", 0), day("2026-10-08", 3600), day("2026-10-09", 0), day("2026-10-10", 1800))
+        assertEquals(2700, WeekModel.dailyAverage(days))
+        assertEquals(3600, WeekModel.dailyAverage(listOf(day("2026-10-13", 3600))))
+    }
+
+    @Test fun busiestDayPicksLargestTotalEarliestOnTie() {
+        val days = listOf(day("2026-10-07", 100), day("2026-10-08", 500), day("2026-10-09", 500), day("2026-10-10", 0))
+        assertEquals("2026-10-08", WeekModel.busiestDay(days)?.date)
+    }
+
+    @Test fun allZeroWeekHasNoAverageOrBusiestDay() {
+        val v = WeekModel.build(emptyList(), "2026-03-01")
+        assertNull(WeekModel.dailyAverage(v.days))
+        assertNull(WeekModel.busiestDay(v.days))
+        assertNull(WeekModel.dailyAverage(emptyList()))
+        assertNull(WeekModel.busiestDay(emptyList()))
+    }
+
     @Test fun weekdayLabels() {
         assertEquals("T", WeekModel.weekdayLetter("2026-10-13", Locale.US))
         assertEquals("Tuesday", WeekModel.weekdayName("2026-10-13", Locale.US))

@@ -119,6 +119,7 @@
     <string name="week_less">%1$d%%-kal kevesebb, mint a múlt héten</string>
     <string name="week_same">Ugyanannyi, mint a múlt héten</string>
     <string name="week_ghost_legend">A körvonalak a múlt heti ugyanazon napot mutatják.</string>
+    <string name="week_average_busiest">Kb. napi %1$s · a legtöbb: %2$s</string>
     <string name="week_empty">Az elmúlt 7 napban semmi nincs rögzítve.</string>
     <string name="try_again">Próbáld újra</string>
     <string name="week_day_cd">%1$s: %2$s</string>
