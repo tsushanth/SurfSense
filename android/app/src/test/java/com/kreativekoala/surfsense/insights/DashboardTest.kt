@@ -77,6 +77,19 @@ class DashboardTest {
         assertEquals(999, WeekModel.scale(v.days))
     }
 
+    @Test fun categoriesForSelectedDayOrWholeWeek() {
+        val rows = listOf(
+            DeviceDay("p", "Pixel", "2026-10-13", mapOf("News" to 100)),
+            DeviceDay("p", "Pixel", "2026-10-07", mapOf("Social Media" to 200)),
+        )
+        val v = WeekModel.build(rows, "2026-10-13")
+        assertEquals(mapOf("News" to 100), WeekModel.categoriesFor(v, 6))
+        assertEquals(mapOf("Social Media" to 200), WeekModel.categoriesFor(v, 0))
+        assertEquals(emptyMap<String, Int>(), WeekModel.categoriesFor(v, 3))
+        assertEquals(v.categories, WeekModel.categoriesFor(v, null))
+        assertEquals(v.categories, WeekModel.categoriesFor(v, 7))
+    }
+
     @Test fun emptyWeekHasNoDeltaAndZeroScale() {
         val v = WeekModel.build(emptyList(), "2026-03-01")
         assertEquals(0, v.comparison.thisWeekSeconds)

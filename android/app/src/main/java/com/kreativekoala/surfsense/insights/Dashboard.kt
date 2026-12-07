@@ -92,6 +92,10 @@ object WeekModel {
     /** Height scale shared by all columns and ghost columns; 0 when there is nothing to draw. */
     fun scale(days: List<WeekDay>): Int = days.maxOfOrNull { maxOf(it.total, it.lastWeekTotal ?: 0) } ?: 0
 
+    /** Categories for the selected day, or the whole week when [index] is null or out of range. */
+    fun categoriesFor(view: WeekView, index: Int?): Map<String, Int> =
+        index?.let { view.days.getOrNull(it)?.byCategory } ?: view.categories
+
     /** Average seconds per day over days that have data, so empty days do not dilute it; null when none do. */
     fun dailyAverage(days: List<WeekDay>): Int? {
         val withData = days.filter { it.total > 0 }
