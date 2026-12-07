@@ -23,6 +23,7 @@ import com.kreativekoala.surfsense.history.PrefsPastDayCache
 import com.kreativekoala.surfsense.history.fromUsageRepository
 import com.kreativekoala.surfsense.identity.Identity
 import com.kreativekoala.surfsense.insights.CsvExport
+import com.kreativekoala.surfsense.insights.DailyGoal
 import com.kreativekoala.surfsense.insights.DeviceToday
 import com.kreativekoala.surfsense.insights.ExportRows
 import com.kreativekoala.surfsense.insights.TodayModel
@@ -132,6 +133,8 @@ data class MainUiState(
     /** The user came back from the settings page (or it did not open) and access is still off. */
     val usageAccessStillOff: Boolean = false,
     val export: ExportState = ExportState(),
+    /** Daily screen-time goal in minutes; 0 = no goal. */
+    val dailyGoalMinutes: Int = 0,
 )
 
 class MainViewModel(application: Application) : AndroidViewModel(application) {
@@ -140,6 +143,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     private val apiService by lazy { ApiClient.create() }
     private val overrides by lazy { CategoryOverrides(CategoryOverrides.SharedPrefsStore(application)) }
     private val pastDays by lazy { PrefsPastDayCache(application) }
+    private val dailyGoal by lazy { DailyGoal.PrefsStore(application) }
     private val usageAccessPolicy by lazy { UsageAccessPolicy(UsageAccessPolicy.PrefsStore(application)) }
     private val accessReports by lazy {
         UsageAccessReports(UsageAccessReports.PrefsStore(application)) { reason ->
@@ -173,6 +177,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
             deviceId = deviceId,
             deviceName = deviceName,
             usageAccessGranted = UsageAccess.isGranted(context),
+            dailyGoalMinutes = dailyGoal.load(),
         )
 
         viewModelScope.launch {
@@ -619,6 +624,12 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         syncNow()
     }
 
+    /** 0 turns the goal off. */
+    fun setDailyGoal(minutes: Int) {
+        dailyGoal.save(minutes)
+        _uiState.update { it.copy(dailyGoalMinutes = minutes.coerceAtLeast(0)) }
+    }
+
     fun clearError() {
         _uiState.value = _uiState.value.copy(error = null)
     }
@@ -627,10 +638,11 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         return localStorage.getUsageHistory(days)
     }
 
-    /** Deletes everything this phone stores about usage: cached summaries, cached past days and category overrides. */
+    /** Deletes everything this phone stores about usage: cached summaries, cached past days, category overrides and the daily goal. */
     fun resetAllData() {
         localStorage.clearAllCache()
         pastDays.clear()
+        dailyGoal.clear()
         overrides.all().keys.forEach { overrides.remove(it) }
         _uiState.value = MainUiState(
             deviceId = _uiState.value.deviceId,
