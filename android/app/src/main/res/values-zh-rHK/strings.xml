@@ -184,6 +184,10 @@
     <string name="share_code_failed">無法創建代碼。請檢查網絡連接後重試。</string>
     <string name="settings_section_sync">同步</string>
     <string name="settings_sync_interval">大約每 %1$d 分鐘在後台同步一次。</string>
+    <string name="settings_daily_goal">每日目標</string>
+    <string name="settings_daily_goal_off">關閉</string>
+    <string name="today_goal_progress">已達 %1$s，目標為 %2$s</string>
+    <string name="today_goal_over">已超出目標 %2$s 共 %1$s</string>
     <string name="settings_section_device">此設備</string>
     <string name="settings_device_name">設備名稱</string>
     <string name="settings_device_id">設備 ID</string>

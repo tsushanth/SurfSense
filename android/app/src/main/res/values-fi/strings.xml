@@ -148,6 +148,10 @@
     <string name="share_code_failed">Koodin luominen epäonnistui. Tarkista yhteytesi ja yritä uudelleen.</string>
     <string name="settings_section_sync">Synkronointi</string>
     <string name="settings_sync_interval">Synkronoi taustalla noin %1$d minuutin välein.</string>
+    <string name="settings_daily_goal">Päivätavoite</string>
+    <string name="settings_daily_goal_off">Pois päältä</string>
+    <string name="today_goal_progress">%1$s tavoitteestasi %2$s</string>
+    <string name="today_goal_over">%1$s yli tavoitteesi %2$s</string>
     <string name="settings_section_device">Tämä laite</string>
     <string name="settings_device_name">Laitteen nimi</string>
     <string name="settings_device_id">Laitteen tunnus</string>

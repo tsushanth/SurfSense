@@ -148,6 +148,10 @@
     <string name="share_code_failed">Nem sikerült kódot létrehozni. Ellenőrizd a kapcsolatot, és próbáld újra.</string>
     <string name="settings_section_sync">Szinkronizálás</string>
     <string name="settings_sync_interval">A háttérben nagyjából %1$d percenként szinkronizál.</string>
+    <string name="settings_daily_goal">Napi cél</string>
+    <string name="settings_daily_goal_off">Ki</string>
+    <string name="today_goal_progress">%1$s a(z) %2$s célodból</string>
+    <string name="today_goal_over">%1$s a(z) %2$s célod felett</string>
     <string name="settings_section_device">Ez az eszköz</string>
     <string name="settings_device_name">Eszköz neve</string>
     <string name="settings_device_id">Eszközazonosító</string>

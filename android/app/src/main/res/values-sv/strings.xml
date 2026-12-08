@@ -148,6 +148,10 @@
     <string name="share_code_failed">Det gick inte att skapa en kod. Kontrollera din anslutning och försök igen.</string>
     <string name="settings_section_sync">Synkronisering</string>
     <string name="settings_sync_interval">Synkroniserar i bakgrunden med cirka %1$d minuters mellanrum.</string>
+    <string name="settings_daily_goal">Dagligt mål</string>
+    <string name="settings_daily_goal_off">Av</string>
+    <string name="today_goal_progress">%1$s av ditt mål på %2$s</string>
+    <string name="today_goal_over">%1$s över ditt mål på %2$s</string>
     <string name="settings_section_device">Den här enheten</string>
     <string name="settings_device_name">Enhetsnamn</string>
     <string name="settings_device_id">Enhets-ID</string>

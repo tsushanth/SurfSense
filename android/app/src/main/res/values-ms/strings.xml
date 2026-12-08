@@ -184,6 +184,10 @@
     <string name="share_code_failed">Tidak dapat mencipta kod. Semak sambungan anda dan cuba lagi.</string>
     <string name="settings_section_sync">Penyegerakan</string>
     <string name="settings_sync_interval">Disegerakkan di latar belakang lebih kurang setiap %1$d minit.</string>
+    <string name="settings_daily_goal">Matlamat harian</string>
+    <string name="settings_daily_goal_off">Mati</string>
+    <string name="today_goal_progress">%1$s daripada matlamat %2$s anda</string>
+    <string name="today_goal_over">%1$s melebihi matlamat %2$s anda</string>
     <string name="settings_section_device">Peranti ini</string>
     <string name="settings_device_name">Nama peranti</string>
     <string name="settings_device_id">ID peranti</string>

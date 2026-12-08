@@ -184,6 +184,10 @@
     <string name="share_code_failed">코드를 만들지 못했습니다. 연결을 확인하고 다시 시도하세요.</string>
     <string name="settings_section_sync">동기화</string>
     <string name="settings_sync_interval">백그라운드에서 약 %1$d분마다 동기화합니다.</string>
+    <string name="settings_daily_goal">일일 목표</string>
+    <string name="settings_daily_goal_off">끔</string>
+    <string name="today_goal_progress">목표 %2$s 중 %1$s 사용</string>
+    <string name="today_goal_over">목표 %2$s을(를) %1$s 초과했습니다</string>
     <string name="settings_section_device">이 기기</string>
     <string name="settings_device_name">기기 이름</string>
     <string name="settings_device_id">기기 ID</string>

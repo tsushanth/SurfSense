@@ -184,6 +184,10 @@
     <string name="share_code_failed">コードを作成できませんでした。接続を確認して、もう一度お試しください。</string>
     <string name="settings_section_sync">同期</string>
     <string name="settings_sync_interval">バックグラウンドで約%1$d分ごとに同期します。</string>
+    <string name="settings_daily_goal">1日の目標</string>
+    <string name="settings_daily_goal_off">オフ</string>
+    <string name="today_goal_progress">目標%2$sのうち%1$s</string>
+    <string name="today_goal_over">目標%2$sを%1$s超過</string>
     <string name="settings_section_device">このデバイス</string>
     <string name="settings_device_name">デバイス名</string>
     <string name="settings_device_id">デバイス ID</string>
