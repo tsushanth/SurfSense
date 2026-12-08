@@ -184,6 +184,10 @@
     <string name="share_code_failed">无法创建代码。请检查网络连接后重试。</string>
     <string name="settings_section_sync">同步</string>
     <string name="settings_sync_interval">大约每 %1$d 分钟在后台同步一次。</string>
+    <string name="settings_daily_goal">每日目标</string>
+    <string name="settings_daily_goal_off">关闭</string>
+    <string name="today_goal_progress">已达 %1$s,目标 %2$s</string>
+    <string name="today_goal_over">超出目标 %2$s %1$s</string>
     <string name="settings_section_device">此设备</string>
     <string name="settings_device_name">设备名称</string>
     <string name="settings_device_id">设备 ID</string>

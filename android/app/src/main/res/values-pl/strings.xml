@@ -190,6 +190,10 @@
     <string name="share_code_failed">Nie udało się utworzyć kodu. Sprawdź połączenie i spróbuj ponownie.</string>
     <string name="settings_section_sync">Synchronizacja</string>
     <string name="settings_sync_interval">Synchronizuje się w tle mniej więcej co %1$d min.</string>
+    <string name="settings_daily_goal">Dzienny cel</string>
+    <string name="settings_daily_goal_off">Wyłączony</string>
+    <string name="today_goal_progress">%1$s z celu %2$s</string>
+    <string name="today_goal_over">%1$s ponad cel %2$s</string>
     <string name="settings_section_device">To urządzenie</string>
     <string name="settings_device_name">Nazwa urządzenia</string>
     <string name="settings_device_id">Identyfikator urządzenia</string>

@@ -184,6 +184,10 @@
     <string name="share_code_failed">無法建立程式碼。請檢查網路連線後重試。</string>
     <string name="settings_section_sync">同步</string>
     <string name="settings_sync_interval">大約每 %1$d 分鐘在背景同步一次。</string>
+    <string name="settings_daily_goal">每日目標</string>
+    <string name="settings_daily_goal_off">關閉</string>
+    <string name="today_goal_progress">已達成 %1$s,目標為 %2$s</string>
+    <string name="today_goal_over">超出目標 %2$s 達 %1$s</string>
     <string name="settings_section_device">此裝置</string>
     <string name="settings_device_name">裝置名稱</string>
     <string name="settings_device_id">裝置 ID</string>

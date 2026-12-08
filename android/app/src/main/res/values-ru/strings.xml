@@ -180,6 +180,10 @@
     <string name="share_code_failed">Не удалось создать код. Проверьте подключение и повторите попытку.</string>
     <string name="settings_section_sync">Синхронизация</string>
     <string name="settings_sync_interval">Синхронизация в фоне примерно каждые %1$d мин.</string>
+    <string name="settings_daily_goal">Дневная цель</string>
+    <string name="settings_daily_goal_off">Выкл.</string>
+    <string name="today_goal_progress">%1$s из %2$s — ваша цель</string>
+    <string name="today_goal_over">На %1$s больше цели в %2$s</string>
     <string name="settings_section_device">Это устройство</string>
     <string name="settings_device_name">Имя устройства</string>
     <string name="settings_device_id">ID устройства</string>

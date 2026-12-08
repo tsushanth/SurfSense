@@ -45,6 +45,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.kreativekoala.surfsense.R
+import com.kreativekoala.surfsense.insights.DailyGoal
 import com.kreativekoala.surfsense.insights.DeviceToday
 import com.kreativekoala.surfsense.insights.TideModel
 import com.kreativekoala.surfsense.insights.TodayModel
@@ -106,7 +107,7 @@ fun TodayScreen(
             ) }
             else -> {
                 if (!state.usageAccessGranted) item { UsageAccessNotice(state.usageAccessStillOff, onOpenUsageAccess) }
-                item { TodayHeader(devices, scope, thisId) }
+                item { Column { TodayHeader(devices, scope, thisId, state.dailyGoalMinutes) } }
                 if (multi) {
                     item { ScopeChips(devices, scope, onSelectScope) }
                 }
@@ -176,7 +177,7 @@ fun TodayScreen(
 }
 
 @Composable
-private fun TodayHeader(devices: List<DeviceToday>, scope: String?, thisId: String?) {
+private fun TodayHeader(devices: List<DeviceToday>, scope: String?, thisId: String?, goalMinutes: Int) {
     val total = TodayModel.scopeCategories(devices, scope).values.sum()
     val duration = formatDuration(total)
     val resources = LocalContext.current.resources
@@ -187,6 +188,19 @@ private fun TodayHeader(devices: List<DeviceToday>, scope: String?, thisId: Stri
         else -> stringResource(R.string.today_total_device, duration, devices.first { it.id == scope }.name)
     }
     Text(headlineSentence(sentence, duration), style = headlineStyle())
+    // Neutral wording and colour, also when over the goal.
+    DailyGoal.progress(total, goalMinutes)?.let { p ->
+        Text(
+            stringResource(
+                if (p.over) R.string.today_goal_over else R.string.today_goal_progress,
+                formatDuration(p.shownSeconds),
+                formatDuration(p.goalSeconds),
+            ),
+            style = MaterialTheme.typography.bodyMedium,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            modifier = Modifier.padding(top = 4.dp),
+        )
+    }
 }
 
 @Composable
@@ -432,6 +446,7 @@ private val previewState = MainUiState(
     ),
     appCategories = mapOf("com.instagram.android" to "Social Media", "com.google.android.gm" to "Work/Productivity"),
     categoryOverrides = mapOf("com.google.android.gm" to "News"),
+    dailyGoalMinutes = 180,
 )
 
 @Preview(name = "Today", showBackground = true, heightDp = 1400)

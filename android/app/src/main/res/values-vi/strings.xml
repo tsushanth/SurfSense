@@ -174,6 +174,10 @@
     <string name="share_code_failed">Không thể tạo mã. Hãy kiểm tra kết nối và thử lại.</string>
     <string name="settings_section_sync">Đồng bộ</string>
     <string name="settings_sync_interval">Đồng bộ trong nền khoảng mỗi %1$d phút.</string>
+    <string name="settings_daily_goal">Mục tiêu hằng ngày</string>
+    <string name="settings_daily_goal_off">Tắt</string>
+    <string name="today_goal_progress">%1$s trên mục tiêu %2$s của bạn</string>
+    <string name="today_goal_over">Vượt %1$s so với mục tiêu %2$s của bạn</string>
     <string name="settings_section_device">Thiết bị này</string>
     <string name="settings_device_name">Tên thiết bị</string>
     <string name="settings_device_id">ID thiết bị</string>

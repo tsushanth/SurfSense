@@ -152,6 +152,10 @@
     <string name="share_code_failed">Не вдалося створити код. Перевірте з’єднання та спробуйте ще раз.</string>
     <string name="settings_section_sync">Синхронізація</string>
     <string name="settings_sync_interval">Синхронізація у фоновому режимі приблизно кожні %1$d хв.</string>
+    <string name="settings_daily_goal">Денна мета</string>
+    <string name="settings_daily_goal_off">Вимкнено</string>
+    <string name="today_goal_progress">%1$s із %2$s вашої мети</string>
+    <string name="today_goal_over">%1$s понад вашу мету в %2$s</string>
     <string name="settings_section_device">Цей пристрій</string>
     <string name="settings_device_name">Назва пристрою</string>
     <string name="settings_device_id">ID пристрою</string>

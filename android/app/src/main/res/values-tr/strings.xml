@@ -176,6 +176,10 @@
     <string name="share_code_failed">Kod oluşturulamadı. Bağlantınızı kontrol edip tekrar deneyin.</string>
     <string name="settings_section_sync">Senkronizasyon</string>
     <string name="settings_sync_interval">Arka planda yaklaşık her %1$d dakikada bir senkronize edilir.</string>
+    <string name="settings_daily_goal">Günlük hedef</string>
+    <string name="settings_daily_goal_off">Kapalı</string>
+    <string name="today_goal_progress">%2$s hedefinizin %1$s kadarı</string>
+    <string name="today_goal_over">%2$s hedefinizi %1$s aştınız</string>
     <string name="settings_section_device">Bu cihaz</string>
     <string name="settings_device_name">Cihaz adı</string>
     <string name="settings_device_id">Cihaz kimliği</string>

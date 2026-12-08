@@ -186,6 +186,10 @@
     <string name="share_code_failed">कोड नहीं बनाया जा सका। अपना कनेक्शन जांचें और फिर से कोशिश करें।</string>
     <string name="settings_section_sync">सिंक</string>
     <string name="settings_sync_interval">बैकग्राउंड में लगभग हर %1$d मिनट में सिंक होता है।</string>
+    <string name="settings_daily_goal">दैनिक लक्ष्य</string>
+    <string name="settings_daily_goal_off">बंद</string>
+    <string name="today_goal_progress">आपके %2$s के लक्ष्य में से %1$s</string>
+    <string name="today_goal_over">आपके %2$s के लक्ष्य से %1$s अधिक</string>
     <string name="settings_section_device">यह डिवाइस</string>
     <string name="settings_device_name">डिवाइस का नाम</string>
     <string name="settings_device_id">डिवाइस ID</string>

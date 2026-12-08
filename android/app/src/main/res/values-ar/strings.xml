@@ -184,6 +184,10 @@
     <string name="share_code_failed">تعذّر إنشاء رمز. تحقق من اتصالك وحاول مرة أخرى.</string>
     <string name="settings_section_sync">المزامنة</string>
     <string name="settings_sync_interval">تتم المزامنة في الخلفية كل %1$d دقيقة تقريبًا.</string>
+    <string name="settings_daily_goal">الهدف اليومي</string>
+    <string name="settings_daily_goal_off">متوقف</string>
+    <string name="today_goal_progress">%1$s من هدفك البالغ %2$s</string>
+    <string name="today_goal_over">تجاوزت هدفك البالغ %2$s بمقدار %1$s</string>
     <string name="settings_section_device">هذا الجهاز</string>
     <string name="settings_device_name">اسم الجهاز</string>
     <string name="settings_device_id">معرّف الجهاز</string>

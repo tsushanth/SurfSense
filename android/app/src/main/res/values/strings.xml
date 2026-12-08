@@ -189,6 +189,10 @@
     <string name="share_code_failed">Couldn\'t create a code. Check your connection and try again.</string>
     <string name="settings_section_sync">Sync</string>
     <string name="settings_sync_interval">Syncs in the background about every %1$d minutes.</string>
+    <string name="settings_daily_goal">Daily goal</string>
+    <string name="settings_daily_goal_off">Off</string>
+    <string name="today_goal_progress">%1$s of your %2$s goal</string>
+    <string name="today_goal_over">%1$s over your %2$s goal</string>
     <string name="settings_section_device">This device</string>
     <string name="settings_device_name">Device name</string>
     <string name="settings_device_id">Device ID</string>

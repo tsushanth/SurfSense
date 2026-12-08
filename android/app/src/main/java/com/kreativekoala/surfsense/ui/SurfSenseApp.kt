@@ -142,6 +142,7 @@ fun SurfSenseApp(viewModel: MainViewModel) {
                     onExportWrite = viewModel::writeExport,
                     onExportOutcomeShown = viewModel::clearExportOutcome,
                     onReset = viewModel::resetAllData,
+                    onSetDailyGoal = viewModel::setDailyGoal,
                 )
             }
         }

@@ -148,6 +148,10 @@
     <string name="share_code_failed">ساخت کد ممکن نشد. اتصال خود را بررسی کنید و دوباره تلاش کنید.</string>
     <string name="settings_section_sync">همگام‌سازی</string>
     <string name="settings_sync_interval">حدود هر %1$d دقیقه در پس‌زمینه همگام‌سازی می‌شود.</string>
+    <string name="settings_daily_goal">هدف روزانه</string>
+    <string name="settings_daily_goal_off">خاموش</string>
+    <string name="today_goal_progress">%1$s از هدف %2$s شما</string>
+    <string name="today_goal_over">%1$s بیشتر از هدف %2$s شما</string>
     <string name="settings_section_device">این دستگاه</string>
     <string name="settings_device_name">نام دستگاه</string>
     <string name="settings_device_id">شناسهٔ دستگاه</string>

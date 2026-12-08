@@ -188,6 +188,10 @@
     <string name="share_code_failed">Impossibile creare un codice. Controlla la connessione e riprova.</string>
     <string name="settings_section_sync">Sincronizzazione</string>
     <string name="settings_sync_interval">Si sincronizza in background circa ogni %1$d minuti.</string>
+    <string name="settings_daily_goal">Obiettivo giornaliero</string>
+    <string name="settings_daily_goal_off">Disattivato</string>
+    <string name="today_goal_progress">%1$s del tuo obiettivo di %2$s</string>
+    <string name="today_goal_over">%1$s oltre il tuo obiettivo di %2$s</string>
     <string name="settings_section_device">Questo dispositivo</string>
     <string name="settings_device_name">Nome del dispositivo</string>
     <string name="settings_device_id">ID del dispositivo</string>

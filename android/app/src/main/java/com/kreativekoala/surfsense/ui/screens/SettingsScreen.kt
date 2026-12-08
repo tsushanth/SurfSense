@@ -10,6 +10,7 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
@@ -18,6 +19,7 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.OpenInNew
@@ -26,6 +28,7 @@ import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -47,7 +50,9 @@ import androidx.compose.ui.unit.dp
 import androidx.core.net.toUri
 import com.kreativekoala.surfsense.Config
 import com.kreativekoala.surfsense.R
+import com.kreativekoala.surfsense.insights.DailyGoal
 import com.kreativekoala.surfsense.ui.components.categoryName
+import com.kreativekoala.surfsense.ui.components.formatDuration
 import com.kreativekoala.surfsense.ui.theme.SurfSenseTheme
 import com.kreativekoala.surfsense.viewmodel.ExportOutcome
 import com.kreativekoala.surfsense.viewmodel.ExportState
@@ -72,9 +77,11 @@ fun SettingsScreen(
     onExportOutcomeShown: () -> Unit,
     onReset: () -> Unit,
     modifier: Modifier = Modifier,
+    onSetDailyGoal: (minutes: Int) -> Unit = {},
 ) {
     val context = LocalContext.current
     var showReset by rememberSaveable { mutableStateOf(false) }
+    var showGoal by rememberSaveable { mutableStateOf(false) }
     var showAbout by rememberSaveable { mutableStateOf(false) }
     val versionName = remember {
         try {
@@ -96,6 +103,10 @@ fun SettingsScreen(
     ) {
         Section(stringResource(R.string.settings_section_sync)) {
             TextRow(stringResource(R.string.settings_sync_interval, Config.USAGE_SYNC_INTERVAL_MINUTES.toInt()))
+            Hairline()
+            Box(Modifier.clickable(role = Role.Button) { showGoal = true }) {
+                ValueRow(stringResource(R.string.settings_daily_goal), goalLabel(state.dailyGoalMinutes))
+            }
         }
 
         Section(stringResource(R.string.settings_section_device)) {
@@ -162,7 +173,41 @@ fun SettingsScreen(
     }
 
     if (showAbout) AboutDialog(onDismiss = { showAbout = false })
+
+    if (showGoal) {
+        AlertDialog(
+            onDismissRequest = { showGoal = false },
+            title = { Text(stringResource(R.string.settings_daily_goal)) },
+            text = {
+                Column {
+                    DailyGoal.PRESETS.forEach { minutes ->
+                        Row(
+                            Modifier
+                                .fillMaxWidth()
+                                .heightIn(min = 48.dp)
+                                .selectable(selected = minutes == state.dailyGoalMinutes, role = Role.RadioButton) {
+                                    onSetDailyGoal(minutes)
+                                    showGoal = false
+                                },
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(12.dp),
+                        ) {
+                            RadioButton(selected = minutes == state.dailyGoalMinutes, onClick = null)
+                            Text(goalLabel(minutes), style = MaterialTheme.typography.bodyLarge)
+                        }
+                    }
+                }
+            },
+            confirmButton = {
+                TextButton(onClick = { showGoal = false }) { Text(stringResource(R.string.cancel)) }
+            },
+        )
+    }
 }
+
+@Composable
+private fun goalLabel(minutes: Int): String =
+    if (minutes <= 0) stringResource(R.string.settings_daily_goal_off) else formatDuration(minutes * 60)
 
 /** Opens the system save screen once the CSV is ready, and shows "Exported" when the file was written. */
 @Composable
