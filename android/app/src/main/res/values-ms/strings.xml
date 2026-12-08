@@ -147,6 +147,7 @@
     <string name="week_less">%1$d%% lebih sedikit daripada minggu lepas</string>
     <string name="week_same">Sama seperti minggu lepas</string>
     <string name="week_ghost_legend">Garis luar menunjukkan hari yang sama minggu lepas.</string>
+    <string name="week_average_busiest">Kira-kira %1$s sehari · paling banyak pada %2$s</string>
     <string name="week_empty">Tiada yang direkodkan dalam 7 hari lepas.</string>
     <string name="try_again">Cuba lagi</string>
     <string name="week_day_cd">%1$s: %2$s</string>

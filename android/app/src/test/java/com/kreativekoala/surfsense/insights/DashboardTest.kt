@@ -77,6 +77,19 @@ class DashboardTest {
         assertEquals(999, WeekModel.scale(v.days))
     }
 
+    @Test fun categoriesForSelectedDayOrWholeWeek() {
+        val rows = listOf(
+            DeviceDay("p", "Pixel", "2026-10-13", mapOf("News" to 100)),
+            DeviceDay("p", "Pixel", "2026-10-07", mapOf("Social Media" to 200)),
+        )
+        val v = WeekModel.build(rows, "2026-10-13")
+        assertEquals(mapOf("News" to 100), WeekModel.categoriesFor(v, 6))
+        assertEquals(mapOf("Social Media" to 200), WeekModel.categoriesFor(v, 0))
+        assertEquals(emptyMap<String, Int>(), WeekModel.categoriesFor(v, 3))
+        assertEquals(v.categories, WeekModel.categoriesFor(v, null))
+        assertEquals(v.categories, WeekModel.categoriesFor(v, 7))
+    }
+
     @Test fun emptyWeekHasNoDeltaAndZeroScale() {
         val v = WeekModel.build(emptyList(), "2026-03-01")
         assertEquals(0, v.comparison.thisWeekSeconds)
@@ -85,6 +98,27 @@ class DashboardTest {
         assertEquals("2026-02-23", v.days.first().date)
         assertTrue(v.days.all { it.total == 0 && it.lastWeekTotal == null })
         assertEquals(0, WeekModel.scale(v.days))
+    }
+
+    private fun day(date: String, total: Int) = WeekDay(date, emptyMap(), total, null)
+
+    @Test fun dailyAverageSkipsEmptyDays() {
+        val days = listOf(day("2026-10-07", 0), day("2026-10-08", 3600), day("2026-10-09", 0), day("2026-10-10", 1800))
+        assertEquals(2700, WeekModel.dailyAverage(days))
+        assertEquals(3600, WeekModel.dailyAverage(listOf(day("2026-10-13", 3600))))
+    }
+
+    @Test fun busiestDayPicksLargestTotalEarliestOnTie() {
+        val days = listOf(day("2026-10-07", 100), day("2026-10-08", 500), day("2026-10-09", 500), day("2026-10-10", 0))
+        assertEquals("2026-10-08", WeekModel.busiestDay(days)?.date)
+    }
+
+    @Test fun allZeroWeekHasNoAverageOrBusiestDay() {
+        val v = WeekModel.build(emptyList(), "2026-03-01")
+        assertNull(WeekModel.dailyAverage(v.days))
+        assertNull(WeekModel.busiestDay(v.days))
+        assertNull(WeekModel.dailyAverage(emptyList()))
+        assertNull(WeekModel.busiestDay(emptyList()))
     }
 
     @Test fun weekdayLabels() {

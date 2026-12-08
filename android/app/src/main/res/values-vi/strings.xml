@@ -137,6 +137,7 @@
     <string name="week_less">Ít hơn tuần trước %1$d%%</string>
     <string name="week_same">Bằng tuần trước</string>
     <string name="week_ghost_legend">Đường viền thể hiện cùng ngày của tuần trước.</string>
+    <string name="week_average_busiest">Khoảng %1$s mỗi ngày · nhiều nhất vào %2$s</string>
     <string name="week_empty">Không ghi nhận gì trong 7 ngày qua.</string>
     <string name="try_again">Thử lại</string>
     <string name="week_day_cd">%1$s: %2$s</string>

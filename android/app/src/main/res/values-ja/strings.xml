@@ -147,6 +147,7 @@
     <string name="week_less">先週より%1$d%%少ない</string>
     <string name="week_same">先週と同じ</string>
     <string name="week_ghost_legend">枠線は先週の同じ曜日を示します。</string>
+    <string name="week_average_busiest">1日平均 約%1$s · 最多は%2$s</string>
     <string name="week_empty">過去7日間の記録はありません。</string>
     <string name="try_again">再試行</string>
     <string name="week_day_cd">%1$s: %2$s</string>
