@@ -199,4 +199,6 @@
     <string name="error_link_code_format">Adja meg a másik eszközön látható 6 számjegyű kódot.</string>
     <string name="error_linking_rate_limited">Túl sok összekapcsolási kísérlet. Próbálja újra 15 perc múlva.</string>
     <string name="error_invalid_request">A kérés érvénytelen volt. Frissítse az alkalmazást, és próbálja újra.</string>
+    <string name="update_ready">A frissítés kész</string>
+    <string name="update_restart">Újraindítás</string>
 </resources>

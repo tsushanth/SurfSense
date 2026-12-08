@@ -201,4 +201,6 @@
     <string name="error_link_code_format">کد ۶ رقمی نمایش‌داده‌شده در دستگاه دیگر را وارد کنید.</string>
     <string name="error_linking_rate_limited">تلاش‌های اتصال بیش از حد. ۱۵ دقیقه دیگر دوباره تلاش کنید.</string>
     <string name="error_invalid_request">درخواست نامعتبر بود. برنامه را به‌روزرسانی کنید و دوباره تلاش کنید.</string>
+    <string name="update_ready">به‌روزرسانی آماده است</string>
+    <string name="update_restart">راه‌اندازی مجدد</string>
 </resources>

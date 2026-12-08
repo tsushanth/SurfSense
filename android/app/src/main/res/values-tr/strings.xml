@@ -229,4 +229,6 @@
     <string name="error_link_code_format">Diğer cihazda gösterilen 6 haneli kodu girin.</string>
     <string name="error_linking_rate_limited">Çok fazla bağlama denemesi. 15 dakika sonra tekrar deneyin.</string>
     <string name="error_invalid_request">İstek geçersizdi. Uygulamayı güncelleyip tekrar deneyin.</string>
+    <string name="update_ready">Güncelleme hazır</string>
+    <string name="update_restart">Yeniden başlat</string>
 </resources>

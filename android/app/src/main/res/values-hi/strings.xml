@@ -239,4 +239,6 @@
     <string name="error_link_code_format">दूसरे डिवाइस पर दिखा 6 अंकों का कोड दर्ज करें।</string>
     <string name="error_linking_rate_limited">लिंक करने के बहुत अधिक प्रयास। 15 मिनट बाद फिर से कोशिश करें।</string>
     <string name="error_invalid_request">अनुरोध अमान्य था। ऐप अपडेट करें और फिर से कोशिश करें।</string>
+    <string name="update_ready">अपडेट तैयार है</string>
+    <string name="update_restart">रीस्टार्ट करें</string>
 </resources>

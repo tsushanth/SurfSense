@@ -199,4 +199,6 @@
     <string name="error_link_code_format">Εισαγάγετε τον 6ψήφιο κωδικό που εμφανίζεται στην άλλη συσκευή.</string>
     <string name="error_linking_rate_limited">Πάρα πολλές προσπάθειες σύνδεσης. Δοκιμάστε ξανά σε 15 λεπτά.</string>
     <string name="error_invalid_request">Το αίτημα ήταν μη έγκυρο. Ενημερώστε την εφαρμογή και δοκιμάστε ξανά.</string>
+    <string name="update_ready">Η ενημέρωση είναι έτοιμη</string>
+    <string name="update_restart">Επανεκκίνηση</string>
 </resources>

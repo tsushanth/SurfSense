@@ -227,4 +227,6 @@
     <string name="error_link_code_format">Masukkan kode 6 digit yang ditampilkan di perangkat lain.</string>
     <string name="error_linking_rate_limited">Terlalu banyak percobaan penautan. Coba lagi dalam 15 menit.</string>
     <string name="error_invalid_request">Permintaan tidak valid. Perbarui aplikasi dan coba lagi.</string>
+    <string name="update_ready">Pembaruan siap</string>
+    <string name="update_restart">Mulai ulang</string>
 </resources>

@@ -237,4 +237,6 @@
     <string name="error_link_code_format">أدخل الرمز المكون من 6 أرقام المعروض على الجهاز الآخر.</string>
     <string name="error_linking_rate_limited">محاولات ربط كثيرة جدًا. حاول مرة أخرى بعد 15 دقيقة.</string>
     <string name="error_invalid_request">الطلب غير صالح. حدّث التطبيق وحاول مرة أخرى.</string>
+    <string name="update_ready">التحديث جاهز</string>
+    <string name="update_restart">إعادة التشغيل</string>
 </resources>

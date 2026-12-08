@@ -201,4 +201,6 @@
     <string name="error_link_code_format">Introdu codul din 6 cifre afișat pe celălalt dispozitiv.</string>
     <string name="error_linking_rate_limited">Prea multe încercări de asociere. Încearcă din nou peste 15 minute.</string>
     <string name="error_invalid_request">Cererea nu a fost validă. Actualizează aplicația și încearcă din nou.</string>
+    <string name="update_ready">Actualizare pregătită</string>
+    <string name="update_restart">Repornește</string>
 </resources>

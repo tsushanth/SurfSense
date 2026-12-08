@@ -241,4 +241,6 @@
     <string name="error_link_code_format">Saisissez le code à 6 chiffres affiché sur l’autre appareil.</string>
     <string name="error_linking_rate_limited">Trop de tentatives d’association. Réessayez dans 15 minutes.</string>
     <string name="error_invalid_request">La requête était invalide. Mettez à jour l’application et réessayez.</string>
+    <string name="update_ready">Mise à jour prête</string>
+    <string name="update_restart">Redémarrer</string>
 </resources>

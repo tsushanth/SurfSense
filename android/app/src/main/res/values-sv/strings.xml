@@ -199,4 +199,6 @@
     <string name="error_link_code_format">Ange den 6-siffriga koden som visas på den andra enheten.</string>
     <string name="error_linking_rate_limited">För många länkningsförsök. Försök igen om 15 minuter.</string>
     <string name="error_invalid_request">Begäran var ogiltig. Uppdatera appen och försök igen.</string>
+    <string name="update_ready">Uppdatering klar</string>
+    <string name="update_restart">Starta om</string>
 </resources>

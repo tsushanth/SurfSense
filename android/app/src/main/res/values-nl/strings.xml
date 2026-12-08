@@ -229,4 +229,6 @@
     <string name="error_link_code_format">Voer de 6-cijferige code in die op het andere apparaat staat.</string>
     <string name="error_linking_rate_limited">Te veel koppelpogingen. Probeer het over 15 minuten opnieuw.</string>
     <string name="error_invalid_request">Het verzoek was ongeldig. Werk de app bij en probeer het opnieuw.</string>
+    <string name="update_ready">Update gereed</string>
+    <string name="update_restart">Herstarten</string>
 </resources>

@@ -108,6 +108,9 @@ dependencies {
     // WorkManager
     implementation(libs.androidx.work.runtime.ktx)
 
+    // Play in-app updates (flexible)
+    implementation(libs.play.app.update.ktx)
+
     // Security
     implementation(libs.security.crypto)
 

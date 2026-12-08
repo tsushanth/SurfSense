@@ -233,4 +233,6 @@
     <string name="error_link_code_format">Введите 6-значный код, показанный на другом устройстве.</string>
     <string name="error_linking_rate_limited">Слишком много попыток связывания. Повторите через 15 минут.</string>
     <string name="error_invalid_request">Некорректный запрос. Обновите приложение и повторите попытку.</string>
+    <string name="update_ready">Обновление готово</string>
+    <string name="update_restart">Перезапустить</string>
 </resources>

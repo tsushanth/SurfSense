@@ -203,4 +203,6 @@
     <string name="error_link_code_format">Введіть 6-значний код, показаний на іншому пристрої.</string>
     <string name="error_linking_rate_limited">Забагато спроб зв’язування. Спробуйте ще раз через 15 хвилин.</string>
     <string name="error_invalid_request">Недійсний запит. Оновіть застосунок і спробуйте ще раз.</string>
+    <string name="update_ready">Оновлення готове</string>
+    <string name="update_restart">Перезапустити</string>
 </resources>

@@ -227,4 +227,6 @@
     <string name="error_link_code_format">Nhập mã gồm 6 chữ số hiển thị trên thiết bị kia.</string>
     <string name="error_linking_rate_limited">Quá nhiều lần thử liên kết. Hãy thử lại sau 15 phút.</string>
     <string name="error_invalid_request">Yêu cầu không hợp lệ. Hãy cập nhật ứng dụng và thử lại.</string>
+    <string name="update_ready">Bản cập nhật đã sẵn sàng</string>
+    <string name="update_restart">Khởi động lại</string>
 </resources>
