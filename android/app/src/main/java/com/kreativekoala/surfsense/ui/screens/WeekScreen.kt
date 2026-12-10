@@ -1,5 +1,6 @@
 package com.kreativekoala.surfsense.ui.screens
 
+import android.content.Intent
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -73,6 +74,8 @@ fun WeekScreen(week: WeekState, onLoad: () -> Unit, modifier: Modifier = Modifie
         }
 
         item { WeekHeader(view, showSummary = week.failedDays == 0) }
+        // Hidden while some days failed to load, like the summary: partial numbers should not be shared.
+        if (view.comparison.thisWeekSeconds > 0 && week.failedDays == 0) item { ShareWeekButton(view) }
         if (view.comparison.thisWeekSeconds == 0) {
             item {
                 Text(
@@ -164,6 +167,40 @@ private fun WeekHeader(view: WeekView, showSummary: Boolean) {
         color = MaterialTheme.colorScheme.onSurfaceVariant,
         modifier = Modifier.padding(top = 4.dp),
     )
+}
+
+/** Sends a one-line, aggregate-only summary of the week (no device or app names) through the system chooser. */
+@Composable
+private fun ShareWeekButton(view: WeekView) {
+    val context = LocalContext.current
+    val title = stringResource(R.string.week_share)
+    TextButton(
+        onClick = {
+            val text = WeekModel.shareText(
+                view,
+                summary = { total, average ->
+                    context.getString(
+                        R.string.week_share_text,
+                        context.getString(R.string.app_name),
+                        formatDuration(total),
+                        formatDuration(average),
+                    )
+                },
+                change = { delta ->
+                    when {
+                        delta > 0 -> context.getString(R.string.week_more, delta)
+                        delta < 0 -> context.getString(R.string.week_less, abs(delta))
+                        else -> context.getString(R.string.week_same)
+                    }
+                },
+            ) ?: return@TextButton
+            val send = Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, text)
+            context.startActivity(Intent.createChooser(send, title))
+        },
+        modifier = Modifier.heightIn(min = 48.dp).padding(top = 4.dp),
+    ) {
+        Text(title)
+    }
 }
 
 @Composable

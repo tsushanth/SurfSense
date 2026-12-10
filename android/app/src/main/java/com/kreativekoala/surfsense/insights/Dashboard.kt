@@ -106,6 +106,19 @@ object WeekModel {
     /** The day with the largest total (the earliest on a tie), or null when every day is 0. */
     fun busiestDay(days: List<WeekDay>): WeekDay? = days.filter { it.total > 0 }.maxByOrNull { it.total }
 
+    /**
+     * One-line plain-text summary to share: aggregate numbers only (week total, daily average and, when there is
+     * one, the change from last week), never device or app names. [summary] gets (total, average) in seconds and
+     * [change] gets deltaPercent. Null when the week is empty, so there is nothing to share.
+     */
+    fun shareText(view: WeekView, summary: (total: Int, average: Int) -> String, change: (delta: Int) -> String): String? {
+        val total = view.comparison.thisWeekSeconds
+        val average = dailyAverage(view.days)
+        if (total <= 0 || average == null) return null
+        val line = summary(total, average)
+        return view.comparison.deltaPercent?.let { "$line · ${change(it)}" } ?: line
+    }
+
     private fun format(pattern: String, date: String, locale: Locale): String {
         val utc = TimeZone.getTimeZone("UTC")
         val parse = SimpleDateFormat("yyyy-MM-dd", Locale.US).apply { timeZone = utc }

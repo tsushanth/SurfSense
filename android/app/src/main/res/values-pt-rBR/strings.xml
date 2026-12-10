@@ -149,6 +149,8 @@
     <string name="week_ghost_legend">Os contornos mostram o mesmo dia na semana passada.</string>
     <string name="week_average_busiest">Cerca de %1$s por dia · dia com mais uso: %2$s</string>
     <string name="week_empty">Nada registrado nos últimos 7 dias.</string>
+    <string name="week_share">Compartilhar esta semana</string>
+    <string name="week_share_text">Minha semana no %1$s: %2$s no total, cerca de %3$s por dia</string>
     <string name="try_again">Tentar de novo</string>
     <string name="week_day_cd">%1$s: %2$s</string>
     <string name="week_day_cd_last">%1$s: %2$s. Semana passada: %3$s</string>

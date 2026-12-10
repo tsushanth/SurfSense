@@ -125,6 +125,8 @@
     <string name="week_ghost_legend">Контури показують той самий день минулого тижня.</string>
     <string name="week_average_busiest">Близько %1$s на день · найбільше: %2$s</string>
     <string name="week_empty">За останні 7 днів нічого не записано.</string>
+    <string name="week_share">Поділитися тижнем</string>
+    <string name="week_share_text">Мій тиждень у %1$s: усього %2$s, близько %3$s на день</string>
     <string name="try_again">Спробувати знову</string>
     <string name="week_day_cd">%1$s: %2$s</string>
     <string name="week_day_cd_last">%1$s: %2$s. Минулого тижня: %3$s</string>

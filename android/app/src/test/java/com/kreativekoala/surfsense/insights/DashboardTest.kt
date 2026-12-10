@@ -121,6 +121,35 @@ class DashboardTest {
         assertNull(WeekModel.busiestDay(emptyList()))
     }
 
+    private val summary = { total: Int, average: Int -> "My week: $total total, about $average a day" }
+    private val change = { delta: Int -> "delta $delta" }
+
+    @Test fun shareTextWithoutChangeFromLastWeek() {
+        val rows = listOf(
+            DeviceDay("p", "Pixel", "2026-10-13", mapOf("News" to 100)),
+            DeviceDay("l", "Laptop", "2026-10-12", mapOf("Social Media" to 300)),
+        )
+        val text = WeekModel.shareText(WeekModel.build(rows, "2026-10-13"), summary, change)
+        assertEquals("My week: 400 total, about 200 a day", text)
+        assertFalse(text!!.contains("Pixel") || text.contains("Laptop") || text.contains("News"))
+    }
+
+    @Test fun shareTextWithChangeFromLastWeek() {
+        // Three completed days last week (100 each) against the same weekdays this week (50 each): -50%.
+        val rows = listOf("2026-10-07", "2026-10-08", "2026-10-09").flatMap { d ->
+            listOf(
+                DeviceDay("p", "Pixel", d, mapOf("News" to 50)),
+                DeviceDay("p", "Pixel", com.kreativekoala.surfsense.history.dayMinus(d, 7), mapOf("News" to 100)),
+            )
+        }
+        val text = WeekModel.shareText(WeekModel.build(rows, "2026-10-13"), summary, change)
+        assertEquals("My week: 150 total, about 50 a day · delta -50", text)
+    }
+
+    @Test fun shareTextIsNullForAnEmptyWeek() {
+        assertNull(WeekModel.shareText(WeekModel.build(emptyList(), "2026-03-01"), summary, change))
+    }
+
     @Test fun weekdayLabels() {
         assertEquals("T", WeekModel.weekdayLetter("2026-10-13", Locale.US))
         assertEquals("Tuesday", WeekModel.weekdayName("2026-10-13", Locale.US))

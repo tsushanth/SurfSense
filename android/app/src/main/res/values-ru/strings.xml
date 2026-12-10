@@ -139,6 +139,8 @@
     <string name="week_ghost_legend">Контуры показывают тот же день прошлой недели.</string>
     <string name="week_average_busiest">Около %1$s в день · больше всего: %2$s</string>
     <string name="week_empty">За последние 7 дней ничего не записано.</string>
+    <string name="week_share">Поделиться неделей</string>
+    <string name="week_share_text">Моя неделя в %1$s: всего %2$s, около %3$s в день</string>
     <string name="try_again">Повторить</string>
     <string name="week_day_cd">%1$s: %2$s</string>
     <string name="week_day_cd_last">%1$s: %2$s. Прошлая неделя: %3$s</string>

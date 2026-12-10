@@ -121,6 +121,8 @@
     <string name="week_ghost_legend">A körvonalak a múlt heti ugyanazon napot mutatják.</string>
     <string name="week_average_busiest">Kb. napi %1$s · a legtöbb: %2$s</string>
     <string name="week_empty">Az elmúlt 7 napban semmi nincs rögzítve.</string>
+    <string name="week_share">A hét megosztása</string>
+    <string name="week_share_text">A hetem (%1$s): összesen %2$s, naponta kb. %3$s</string>
     <string name="try_again">Próbáld újra</string>
     <string name="week_day_cd">%1$s: %2$s</string>
     <string name="week_day_cd_last">%1$s: %2$s. Múlt héten: %3$s</string>

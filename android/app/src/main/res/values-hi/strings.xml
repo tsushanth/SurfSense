@@ -149,6 +149,8 @@
     <string name="week_ghost_legend">रूपरेखाएँ पिछले सप्ताह का वही दिन दिखाती हैं।</string>
     <string name="week_average_busiest">लगभग %1$s प्रतिदिन · सबसे ज़्यादा: %2$s</string>
     <string name="week_empty">पिछले 7 दिनों में कुछ दर्ज नहीं हुआ।</string>
+    <string name="week_share">यह हफ़्ता शेयर करें</string>
+    <string name="week_share_text">%1$s पर मेरा हफ़्ता: कुल %2$s, रोज़ लगभग %3$s</string>
     <string name="try_again">फिर से कोशिश करें</string>
     <string name="week_day_cd">%1$s: %2$s</string>
     <string name="week_day_cd_last">%1$s: %2$s. पिछला सप्ताह: %3$s</string>
