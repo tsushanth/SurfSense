@@ -145,6 +145,8 @@
     <string name="week_total">本周 %1$s</string>
     <string name="week_more">比上周多 %1$d%%</string>
     <string name="week_less">比上周少 %1$d%%</string>
+    <string name="week_cat_more">比上周多 %1$s</string>
+    <string name="week_cat_less">比上周少 %1$s</string>
     <string name="week_same">与上周相同</string>
     <string name="week_ghost_legend">轮廓表示上周同一天。</string>
     <string name="week_average_busiest">平均每天约 %1$s · 最多在%2$s</string>

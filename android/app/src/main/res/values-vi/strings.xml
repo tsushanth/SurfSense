@@ -135,6 +135,8 @@
     <string name="week_total">%1$s tuần này</string>
     <string name="week_more">Nhiều hơn tuần trước %1$d%%</string>
     <string name="week_less">Ít hơn tuần trước %1$d%%</string>
+    <string name="week_cat_more">Nhiều hơn tuần trước %1$s</string>
+    <string name="week_cat_less">Ít hơn tuần trước %1$s</string>
     <string name="week_same">Bằng tuần trước</string>
     <string name="week_ghost_legend">Đường viền thể hiện cùng ngày của tuần trước.</string>
     <string name="week_average_busiest">Khoảng %1$s mỗi ngày · nhiều nhất vào %2$s</string>

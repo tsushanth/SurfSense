@@ -117,6 +117,8 @@
     <string name="week_total">%1$s در این هفته</string>
     <string name="week_more">%1$d%% بیشتر از هفتهٔ گذشته</string>
     <string name="week_less">%1$d%% کمتر از هفتهٔ گذشته</string>
+    <string name="week_cat_more">%1$s بیشتر از هفتهٔ گذشته</string>
+    <string name="week_cat_less">%1$s کمتر از هفتهٔ گذشته</string>
     <string name="week_same">مانند هفتهٔ گذشته</string>
     <string name="week_ghost_legend">خطوط دورِ ستون‌ها همان روز در هفتهٔ گذشته را نشان می‌دهند.</string>
     <string name="week_average_busiest">حدود %1$s در روز · بیشترین: %2$s</string>

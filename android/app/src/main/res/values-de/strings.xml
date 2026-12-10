@@ -145,6 +145,8 @@
     <string name="week_total">%1$s diese Woche</string>
     <string name="week_more">%1$d %% mehr als letzte Woche</string>
     <string name="week_less">%1$d %% weniger als letzte Woche</string>
+    <string name="week_cat_more">%1$s mehr als letzte Woche</string>
+    <string name="week_cat_less">%1$s weniger als letzte Woche</string>
     <string name="week_same">Gleich wie letzte Woche</string>
     <string name="week_ghost_legend">Umrisse zeigen denselben Tag letzte Woche.</string>
     <string name="week_average_busiest">Etwa %1$s pro Tag · am meisten am %2$s</string>

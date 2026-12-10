@@ -145,6 +145,8 @@
     <string name="week_total">%1$s ngayong linggo</string>
     <string name="week_more">%1$d%% mas marami kaysa noong nakaraang linggo</string>
     <string name="week_less">%1$d%% mas kaunti kaysa noong nakaraang linggo</string>
+    <string name="week_cat_more">%1$s mas marami kaysa noong nakaraang linggo</string>
+    <string name="week_cat_less">%1$s mas kaunti kaysa noong nakaraang linggo</string>
     <string name="week_same">Kapareho ng nakaraang linggo</string>
     <string name="week_ghost_legend">Ipinapakita ng mga outline ang parehong araw noong nakaraang linggo.</string>
     <string name="week_average_busiest">Mga %1$s bawat araw · pinakamarami sa %2$s</string>

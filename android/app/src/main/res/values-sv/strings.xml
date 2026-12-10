@@ -117,6 +117,8 @@
     <string name="week_total">%1$s den här veckan</string>
     <string name="week_more">%1$d %% mer än förra veckan</string>
     <string name="week_less">%1$d %% mindre än förra veckan</string>
+    <string name="week_cat_more">%1$s mer än förra veckan</string>
+    <string name="week_cat_less">%1$s mindre än förra veckan</string>
     <string name="week_same">Samma som förra veckan</string>
     <string name="week_ghost_legend">Konturerna visar samma dag förra veckan.</string>
     <string name="week_average_busiest">Cirka %1$s per dag · mest på %2$s</string>

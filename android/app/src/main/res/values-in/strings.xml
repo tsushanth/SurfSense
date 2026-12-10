@@ -135,6 +135,8 @@
     <string name="week_total">%1$s minggu ini</string>
     <string name="week_more">%1$d%% lebih banyak dari minggu lalu</string>
     <string name="week_less">%1$d%% lebih sedikit dari minggu lalu</string>
+    <string name="week_cat_more">%1$s lebih banyak dari minggu lalu</string>
+    <string name="week_cat_less">%1$s lebih sedikit dari minggu lalu</string>
     <string name="week_same">Sama seperti minggu lalu</string>
     <string name="week_ghost_legend">Garis tepi menunjukkan hari yang sama minggu lalu.</string>
     <string name="week_average_busiest">Sekitar %1$s sehari · terbanyak pada %2$s</string>

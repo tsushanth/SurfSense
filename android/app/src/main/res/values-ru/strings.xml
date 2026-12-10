@@ -135,6 +135,8 @@
     <string name="week_total">%1$s за эту неделю</string>
     <string name="week_more">На %1$d%% больше, чем на прошлой неделе</string>
     <string name="week_less">На %1$d%% меньше, чем на прошлой неделе</string>
+    <string name="week_cat_more">На %1$s больше, чем на прошлой неделе</string>
+    <string name="week_cat_less">На %1$s меньше, чем на прошлой неделе</string>
     <string name="week_same">Столько же, сколько на прошлой неделе</string>
     <string name="week_ghost_legend">Контуры показывают тот же день прошлой недели.</string>
     <string name="week_average_busiest">Около %1$s в день · больше всего: %2$s</string>

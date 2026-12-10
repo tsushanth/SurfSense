@@ -100,6 +100,36 @@ class DashboardTest {
         assertEquals(0, WeekModel.scale(v.days))
     }
 
+    @Test fun categoryDeltaComparesWithTheSevenDaysBefore() {
+        val rows = listOf(
+            DeviceDay("p", "Pixel", "2026-10-13", mapOf("News" to 300, "Games" to 600)),
+            DeviceDay("l", "Laptop", "2026-10-08", mapOf("News" to 100)),
+            DeviceDay("p", "Pixel", "2026-10-06", mapOf("News" to 500, "Social Media" to 400)), // last week
+            DeviceDay("p", "Pixel", "2026-09-30", mapOf("News" to 100)), // last week, first day
+            DeviceDay("p", "Pixel", "2026-09-29", mapOf("News" to 9999)), // two weeks ago: ignored
+        )
+        val v = WeekModel.build(rows, "2026-10-13")
+        assertEquals(mapOf("News" to 600, "Social Media" to 400), v.lastWeekCategories)
+        assertEquals(-200, WeekModel.categoryDelta(v, "News"))
+        assertEquals(600, WeekModel.categoryDelta(v, "Games")) // appeared this week
+        assertEquals(-400, WeekModel.categoryDelta(v, "Social Media")) // disappeared this week
+        assertNull(WeekModel.categoryDelta(v, "News", selected = 6))
+    }
+
+    @Test fun categoryDeltaIsNullWithoutLastWeek() {
+        val v = WeekModel.build(listOf(DeviceDay("p", "Pixel", "2026-10-13", mapOf("News" to 300))), "2026-10-13")
+        assertNull(v.lastWeekCategories)
+        assertNull(WeekModel.categoryDelta(v, "News"))
+        val same = WeekModel.build(
+            listOf(
+                DeviceDay("p", "Pixel", "2026-10-13", mapOf("News" to 300)),
+                DeviceDay("p", "Pixel", "2026-10-06", mapOf("News" to 300)),
+            ),
+            "2026-10-13",
+        )
+        assertEquals(0, WeekModel.categoryDelta(same, "News"))
+    }
+
     private fun day(date: String, total: Int) = WeekDay(date, emptyMap(), total, null)
 
     @Test fun dailyAverageSkipsEmptyDays() {

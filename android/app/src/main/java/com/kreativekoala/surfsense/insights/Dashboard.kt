@@ -63,6 +63,8 @@ data class WeekView(
     val days: List<WeekDay>,
     /** Category totals over this week, all devices combined. */
     val categories: Map<String, Int>,
+    /** Category totals over the 7 days before this week; null when no day of last week has data. */
+    val lastWeekCategories: Map<String, Int>? = null,
 )
 
 /** Pure helpers behind the Week screen. */
@@ -86,7 +88,21 @@ object WeekModel {
         }
         val categories = HashMap<String, Int>()
         for (d in days) for ((c, s) in d.byCategory) categories[c] = (categories[c] ?: 0) + s
-        return WeekView(comparison, days, categories)
+        val lastWeekDays = days.mapNotNull { perDay[dayMinus(it.date, 7)] }
+        val lastWeek = if (lastWeekDays.isEmpty()) null else HashMap<String, Int>().also { m ->
+            for (d in lastWeekDays) for ((c, s) in d) m[c] = (m[c] ?: 0) + s
+        }
+        return WeekView(comparison, days, categories, lastWeek)
+    }
+
+    /**
+     * Seconds [category] changed this week against last week (negative when it fell), or null when
+     * last week has no data or a day is [selected], since the comparison only covers whole weeks.
+     */
+    fun categoryDelta(view: WeekView, category: String, selected: Int? = null): Int? {
+        if (selected != null) return null
+        val last = view.lastWeekCategories ?: return null
+        return (view.categories[category] ?: 0) - (last[category] ?: 0)
     }
 
     /** Height scale shared by all columns and ghost columns; 0 when there is nothing to draw. */

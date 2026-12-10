@@ -145,6 +145,8 @@
     <string name="week_total">今週は%1$s</string>
     <string name="week_more">先週より%1$d%%多い</string>
     <string name="week_less">先週より%1$d%%少ない</string>
+    <string name="week_cat_more">先週より%1$s多い</string>
+    <string name="week_cat_less">先週より%1$s少ない</string>
     <string name="week_same">先週と同じ</string>
     <string name="week_ghost_legend">枠線は先週の同じ曜日を示します。</string>
     <string name="week_average_busiest">1日平均 約%1$s · 最多は%2$s</string>

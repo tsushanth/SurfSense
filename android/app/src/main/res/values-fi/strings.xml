@@ -117,6 +117,8 @@
     <string name="week_total">%1$s tällä viikolla</string>
     <string name="week_more">%1$d %% enemmän kuin viime viikolla</string>
     <string name="week_less">%1$d %% vähemmän kuin viime viikolla</string>
+    <string name="week_cat_more">%1$s enemmän kuin viime viikolla</string>
+    <string name="week_cat_less">%1$s vähemmän kuin viime viikolla</string>
     <string name="week_same">Sama kuin viime viikolla</string>
     <string name="week_ghost_legend">Ääriviivat näyttävät saman päivän viime viikolta.</string>
     <string name="week_average_busiest">Noin %1$s päivässä · eniten: %2$s</string>

@@ -117,6 +117,8 @@
     <string name="week_total">اس ہفتے %1$s</string>
     <string name="week_more">پچھلے ہفتے سے %1$d%% زیادہ</string>
     <string name="week_less">پچھلے ہفتے سے %1$d%% کم</string>
+    <string name="week_cat_more">پچھلے ہفتے سے %1$s زیادہ</string>
+    <string name="week_cat_less">پچھلے ہفتے سے %1$s کم</string>
     <string name="week_same">پچھلے ہفتے کے برابر</string>
     <string name="week_ghost_legend">خاکے پچھلے ہفتے کا وہی دن دکھاتے ہیں۔</string>
     <string name="week_average_busiest">روزانہ تقریباً %1$s · سب سے زیادہ: %2$s</string>

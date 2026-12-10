@@ -121,6 +121,8 @@
     <string name="week_total">%1$s цього тижня</string>
     <string name="week_more">На %1$d%% більше, ніж минулого тижня</string>
     <string name="week_less">На %1$d%% менше, ніж минулого тижня</string>
+    <string name="week_cat_more">На %1$s більше, ніж минулого тижня</string>
+    <string name="week_cat_less">На %1$s менше, ніж минулого тижня</string>
     <string name="week_same">Стільки ж, скільки минулого тижня</string>
     <string name="week_ghost_legend">Контури показують той самий день минулого тижня.</string>
     <string name="week_average_busiest">Близько %1$s на день · найбільше: %2$s</string>

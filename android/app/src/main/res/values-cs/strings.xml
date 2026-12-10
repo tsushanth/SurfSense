@@ -121,6 +121,8 @@
     <string name="week_total">%1$s tento týden</string>
     <string name="week_more">O %1$d %% více než minulý týden</string>
     <string name="week_less">O %1$d %% méně než minulý týden</string>
+    <string name="week_cat_more">O %1$s více než minulý týden</string>
+    <string name="week_cat_less">O %1$s méně než minulý týden</string>
     <string name="week_same">Stejně jako minulý týden</string>
     <string name="week_ghost_legend">Obrysy ukazují stejný den minulého týdne.</string>
     <string name="week_average_busiest">Asi %1$s denně · nejvíc: %2$s</string>
