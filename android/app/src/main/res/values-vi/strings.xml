@@ -131,6 +131,8 @@
     <string name="change_category">Đổi danh mục</string>
     <string name="use_automatic_category">Dùng danh mục tự động</string>
     <string name="category_unknown">Không rõ danh mục</string>
+    <string name="dont_count_app">Không tính ứng dụng này</string>
+    <string name="category_not_counted">Không được tính</string>
     <string name="category_set_by_you">%1$s (do bạn chọn)</string>
     <string name="week_total">%1$s tuần này</string>
     <string name="week_more">Nhiều hơn tuần trước %1$d%%</string>

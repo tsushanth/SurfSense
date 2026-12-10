@@ -141,6 +141,8 @@
     <string name="change_category">更改类别</string>
     <string name="use_automatic_category">使用自动类别</string>
     <string name="category_unknown">类别未知</string>
+    <string name="dont_count_app">不统计此应用</string>
+    <string name="category_not_counted">不计入</string>
     <string name="category_set_by_you">%1$s（由你设置）</string>
     <string name="week_total">本周 %1$s</string>
     <string name="week_more">比上周多 %1$d%%</string>

@@ -141,6 +141,8 @@
     <string name="change_category">更改類別</string>
     <string name="use_automatic_category">使用自動類別</string>
     <string name="category_unknown">類別未知</string>
+    <string name="dont_count_app">不計算這個應用程式</string>
+    <string name="category_not_counted">不計入</string>
     <string name="category_set_by_you">%1$s（由你設置）</string>
     <string name="week_total">本週 %1$s</string>
     <string name="week_more">比上週多 %1$d%%</string>

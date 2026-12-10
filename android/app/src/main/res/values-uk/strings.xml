@@ -117,6 +117,8 @@
     <string name="change_category">Змінити категорію</string>
     <string name="use_automatic_category">Використовувати автоматичну категорію</string>
     <string name="category_unknown">Категорію невідомо</string>
+    <string name="dont_count_app">Не враховувати цей застосунок</string>
+    <string name="category_not_counted">Не враховується</string>
     <string name="category_set_by_you">%1$s (вказано вами)</string>
     <string name="week_total">%1$s цього тижня</string>
     <string name="week_more">На %1$d%% більше, ніж минулого тижня</string>

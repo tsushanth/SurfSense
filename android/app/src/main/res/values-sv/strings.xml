@@ -113,6 +113,8 @@
     <string name="change_category">Ändra kategori</string>
     <string name="use_automatic_category">Använd automatisk kategori</string>
     <string name="category_unknown">Okänd kategori</string>
+    <string name="dont_count_app">Räkna inte den här appen</string>
+    <string name="category_not_counted">Räknas inte</string>
     <string name="category_set_by_you">%1$s (angiven av dig)</string>
     <string name="week_total">%1$s den här veckan</string>
     <string name="week_more">%1$d %% mer än förra veckan</string>

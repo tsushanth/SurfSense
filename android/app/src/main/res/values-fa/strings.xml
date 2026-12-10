@@ -113,6 +113,8 @@
     <string name="change_category">تغییر دسته</string>
     <string name="use_automatic_category">استفاده از دستهٔ خودکار</string>
     <string name="category_unknown">دستهٔ نامشخص</string>
+    <string name="dont_count_app">این برنامه شمرده نشود</string>
+    <string name="category_not_counted">شمرده نمی‌شود</string>
     <string name="category_set_by_you">%1$s (تعیین‌شده توسط شما)</string>
     <string name="week_total">%1$s در این هفته</string>
     <string name="week_more">%1$d%% بیشتر از هفتهٔ گذشته</string>

@@ -115,6 +115,8 @@
     <string name="change_category">Schimbă categoria</string>
     <string name="use_automatic_category">Folosește categoria automată</string>
     <string name="category_unknown">Categorie necunoscută</string>
+    <string name="dont_count_app">Nu număra această aplicație</string>
+    <string name="category_not_counted">Nu se numără</string>
     <string name="category_set_by_you">%1$s (setată de tine)</string>
     <string name="week_total">%1$s în această săptămână</string>
     <string name="week_more">Cu %1$d%% mai mult decât săptămâna trecută</string>

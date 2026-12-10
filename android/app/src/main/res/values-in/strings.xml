@@ -131,6 +131,8 @@
     <string name="change_category">Ubah kategori</string>
     <string name="use_automatic_category">Gunakan kategori otomatis</string>
     <string name="category_unknown">Kategori tidak diketahui</string>
+    <string name="dont_count_app">Jangan hitung aplikasi ini</string>
+    <string name="category_not_counted">Tidak dihitung</string>
     <string name="category_set_by_you">%1$s (pilihan Anda)</string>
     <string name="week_total">%1$s minggu ini</string>
     <string name="week_more">%1$d%% lebih banyak dari minggu lalu</string>

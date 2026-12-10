@@ -31,6 +31,7 @@ class UsageSyncer(
         val summary = HashMap<String, Int>()
         for ((pkg, seconds) in usage) {
             val category = effective[pkg] ?: "Other"
+            if (category == CategoryOverrides.EXCLUDED) continue
             summary[category] = (summary[category] ?: 0) + seconds
         }
 

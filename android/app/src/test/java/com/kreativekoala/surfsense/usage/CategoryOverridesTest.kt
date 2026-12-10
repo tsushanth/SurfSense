@@ -45,4 +45,17 @@ class CategoryOverridesTest {
         assertEquals(mapOf("com.a" to "Food"), out)
         assertEquals(mapOf("com.gone" to "News"), o.all())
     }
+
+    @Test fun excludedMarkerWinsOverMappingAndRemoveRestoresIt() {
+        val o = CategoryOverrides(MemStore())
+        o.set("com.a", CategoryOverrides.EXCLUDED)
+        val mapping = mapOf("com.a" to "Music", "com.b" to "Food")
+        assertEquals(mapOf("com.a" to CategoryOverrides.EXCLUDED, "com.b" to "Food"), o.apply(mapping, listOf("com.a", "com.b")))
+        o.remove("com.a")
+        assertEquals(mapping, o.apply(mapping, listOf("com.a", "com.b")))
+    }
+
+    @Test fun excludedMarkerIsNotACanonicalCategory() {
+        assertEquals(false, CategoryOverrides.EXCLUDED in com.kreativekoala.surfsense.insights.TideModel.CANONICAL)
+    }
 }

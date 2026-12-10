@@ -113,6 +113,8 @@
     <string name="change_category">Αλλαγή κατηγορίας</string>
     <string name="use_automatic_category">Χρήση αυτόματης κατηγορίας</string>
     <string name="category_unknown">Άγνωστη κατηγορία</string>
+    <string name="dont_count_app">Να μην μετράει αυτή η εφαρμογή</string>
+    <string name="category_not_counted">Δεν μετράει</string>
     <string name="category_set_by_you">%1$s (ορίστηκε από εσένα)</string>
     <string name="week_total">%1$s αυτή την εβδομάδα</string>
     <string name="week_more">%1$d%% περισσότερο από την προηγούμενη εβδομάδα</string>

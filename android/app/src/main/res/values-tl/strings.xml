@@ -141,6 +141,8 @@
     <string name="change_category">Palitan ang kategorya</string>
     <string name="use_automatic_category">Gamitin ang awtomatikong kategorya</string>
     <string name="category_unknown">Hindi alam ang kategorya</string>
+    <string name="dont_count_app">Huwag bilangin ang app na ito</string>
+    <string name="category_not_counted">Hindi binibilang</string>
     <string name="category_set_by_you">%1$s (pinili mo)</string>
     <string name="week_total">%1$s ngayong linggo</string>
     <string name="week_more">%1$d%% mas marami kaysa noong nakaraang linggo</string>
