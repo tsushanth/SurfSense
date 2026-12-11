@@ -6,6 +6,8 @@ import timber.log.Timber
 class SurfSenseApp : Application() {
     override fun onCreate() {
         super.onCreate()
+        // First, so a crash while the rest starts is reported too. Inactive without a build key, in debug builds and in test runs.
+        com.kreativekoala.surfsense.diagnostics.FailureReporter.init(this, BuildConfig.REPORTER_KEY, BuildConfig.VERSION_NAME, BuildConfig.DEBUG)
         if (BuildConfig.DEBUG) {
             Timber.plant(Timber.DebugTree())
         }
