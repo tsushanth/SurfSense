@@ -227,4 +227,6 @@
     <string name="error_link_code_format">ป้อนรหัส 6 หลักที่แสดงบนอุปกรณ์อีกเครื่อง</string>
     <string name="error_linking_rate_limited">พยายามลิงก์หลายครั้งเกินไป ลองอีกครั้งใน 15 นาที</string>
     <string name="error_invalid_request">คำขอไม่ถูกต้อง อัปเดตแอปแล้วลองอีกครั้ง</string>
+    <string name="update_ready">การอัปเดตพร้อมแล้ว</string>
+    <string name="update_restart">รีสตาร์ท</string>
 </resources>

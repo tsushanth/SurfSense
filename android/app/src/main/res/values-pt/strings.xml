@@ -241,4 +241,6 @@
     <string name="error_link_code_format">Digite o código de 6 dígitos mostrado no outro dispositivo.</string>
     <string name="error_linking_rate_limited">Muitas tentativas de vinculação. Tente novamente em 15 minutos.</string>
     <string name="error_invalid_request">A solicitação era inválida. Atualize o app e tente novamente.</string>
+    <string name="update_ready">Atualização pronta</string>
+    <string name="update_restart">Reiniciar</string>
 </resources>

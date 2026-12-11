@@ -237,4 +237,6 @@
     <string name="error_link_code_format">Masukkan kod 6 digit yang dipaparkan pada peranti lain.</string>
     <string name="error_linking_rate_limited">Terlalu banyak percubaan pautan. Cuba lagi dalam 15 minit.</string>
     <string name="error_invalid_request">Permintaan tidak sah. Kemas kini apl dan cuba lagi.</string>
+    <string name="update_ready">Kemas kini sedia</string>
+    <string name="update_restart">Mulakan semula</string>
 </resources>

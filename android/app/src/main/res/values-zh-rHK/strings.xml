@@ -237,4 +237,6 @@
     <string name="error_link_code_format">請輸入另一台設備上顯示的 6 位代碼。</string>
     <string name="error_linking_rate_limited">關聯嘗試次數過多。請 15 分鐘後重試。</string>
     <string name="error_invalid_request">請求無效。請更新應用後重試。</string>
+    <string name="update_ready">更新已準備就緒</string>
+    <string name="update_restart">重新啟動</string>
 </resources>

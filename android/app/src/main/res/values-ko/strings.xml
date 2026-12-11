@@ -237,4 +237,6 @@
     <string name="error_link_code_format">다른 기기에 표시된 6자리 코드를 입력하세요.</string>
     <string name="error_linking_rate_limited">연결 시도가 너무 많습니다. 15분 후에 다시 시도해 주세요.</string>
     <string name="error_invalid_request">잘못된 요청입니다. 앱을 업데이트한 후 다시 시도해 주세요.</string>
+    <string name="update_ready">업데이트 준비 완료</string>
+    <string name="update_restart">다시 시작</string>
 </resources>

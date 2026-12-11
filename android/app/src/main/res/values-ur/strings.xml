@@ -201,4 +201,6 @@
     <string name="error_link_code_format">دوسرے آلے پر دکھایا گیا 6 ہندسوں کا کوڈ درج کریں۔</string>
     <string name="error_linking_rate_limited">منسلک کرنے کی بہت زیادہ کوششیں۔ 15 منٹ بعد دوبارہ کوشش کریں۔</string>
     <string name="error_invalid_request">درخواست غلط تھی۔ ایپ کو اپ ڈیٹ کریں اور دوبارہ کوشش کریں۔</string>
+    <string name="update_ready">اپ ڈیٹ تیار ہے</string>
+    <string name="update_restart">دوبارہ شروع کریں</string>
 </resources>

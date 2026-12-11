@@ -243,4 +243,6 @@
     <string name="error_link_code_format">Wpisz 6-cyfrowy kod widoczny na drugim urządzeniu.</string>
     <string name="error_linking_rate_limited">Zbyt wiele prób połączenia. Spróbuj ponownie za 15 minut.</string>
     <string name="error_invalid_request">Żądanie było nieprawidłowe. Zaktualizuj aplikację i spróbuj ponownie.</string>
+    <string name="update_ready">Aktualizacja gotowa</string>
+    <string name="update_restart">Uruchom ponownie</string>
 </resources>

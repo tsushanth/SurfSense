@@ -203,4 +203,6 @@
     <string name="error_link_code_format">Zadejte 6místný kód zobrazený na druhém zařízení.</string>
     <string name="error_linking_rate_limited">Příliš mnoho pokusů o propojení. Zkuste to znovu za 15 minut.</string>
     <string name="error_invalid_request">Požadavek byl neplatný. Aktualizujte aplikaci a zkuste to znovu.</string>
+    <string name="update_ready">Aktualizace připravena</string>
+    <string name="update_restart">Restartovat</string>
 </resources>

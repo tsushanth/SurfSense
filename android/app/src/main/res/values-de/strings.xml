@@ -239,4 +239,6 @@
     <string name="error_link_code_format">Gib den 6-stelligen Code ein, der auf dem anderen Gerät angezeigt wird.</string>
     <string name="error_linking_rate_limited">Zu viele Verknüpfungsversuche. Versuche es in 15 Minuten erneut.</string>
     <string name="error_invalid_request">Die Anfrage war ungültig. Aktualisiere die App und versuche es erneut.</string>
+    <string name="update_ready">Update bereit</string>
+    <string name="update_restart">Neu starten</string>
 </resources>

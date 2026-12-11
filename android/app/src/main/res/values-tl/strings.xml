@@ -239,4 +239,6 @@
     <string name="error_link_code_format">Ilagay ang 6-digit na code na nakikita sa kabilang device.</string>
     <string name="error_linking_rate_limited">Masyadong maraming pagtatangkang mag-link. Subukan ulit pagkalipas ng 15 minuto.</string>
     <string name="error_invalid_request">Hindi valid ang request. I-update ang app at subukan ulit.</string>
+    <string name="update_ready">Handa na ang update</string>
+    <string name="update_restart">I-restart</string>
 </resources>

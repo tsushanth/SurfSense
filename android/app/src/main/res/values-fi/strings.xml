@@ -199,4 +199,6 @@
     <string name="error_link_code_format">Anna toisella laitteella näkyvä 6-numeroinen koodi.</string>
     <string name="error_linking_rate_limited">Liian monta yhdistämisyritystä. Yritä uudelleen 15 minuutin kuluttua.</string>
     <string name="error_invalid_request">Pyyntö oli virheellinen. Päivitä sovellus ja yritä uudelleen.</string>
+    <string name="update_ready">Päivitys valmis</string>
+    <string name="update_restart">Käynnistä uudelleen</string>
 </resources>
