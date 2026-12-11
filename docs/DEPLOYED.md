@@ -2,6 +2,9 @@
 
 Newest entries first. Backend deploys come from a clean worktree of origin/main.
 
+## Android 10.2.4 (19) 2026-12-11: production completed 100% (raised by the release-approvals engine on its normal 48 h ladder)
+- Source: origin/main `8a6d3bf`, tag `play/10.2.4-19`. AAB sha256 `5b25a3af1323ff833dc01d4e3056a127d2d53ff06b2f969816db8cdfca50c4d3`. [ra-completed play/10.2.4-19]
+- Every step of the rollout (time at each fraction, gate results, who changed it) is in the release-approvals ledger on the Mac mini; the earlier entry for this versionCode below records the internal upload and its checks.
 ## Android (Play, package `com.kreativekoala.surfsense`)
 
 | Version | Code | Source | Track | Rollback |
