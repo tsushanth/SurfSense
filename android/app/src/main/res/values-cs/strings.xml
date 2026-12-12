@@ -129,6 +129,8 @@
     <string name="week_ghost_legend">Obrysy ukazují stejný den minulého týdne.</string>
     <string name="week_average_busiest">Asi %1$s denně · nejvíc: %2$s</string>
     <string name="week_empty">Za posledních 7 dní nic nezaznamenáno.</string>
+    <string name="week_share">Sdílet tento týden</string>
+    <string name="week_share_text">Můj týden v %1$s: celkem %2$s, asi %3$s denně</string>
     <string name="try_again">Zkusit znovu</string>
     <string name="week_day_cd">%1$s: %2$s</string>
     <string name="week_day_cd_last">%1$s: %2$s. Minulý týden: %3$s</string>

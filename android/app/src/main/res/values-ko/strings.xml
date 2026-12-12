@@ -153,6 +153,8 @@
     <string name="week_ghost_legend">윤곽선은 지난주 같은 요일을 나타냅니다.</string>
     <string name="week_average_busiest">하루 평균 약 %1$s · 가장 많은 날: %2$s</string>
     <string name="week_empty">최근 7일 동안 기록이 없습니다.</string>
+    <string name="week_share">이번 주 공유</string>
+    <string name="week_share_text">%1$s의 내 한 주: 총 %2$s, 하루 약 %3$s</string>
     <string name="try_again">다시 시도</string>
     <string name="week_day_cd">%1$s: %2$s</string>
     <string name="week_day_cd_last">%1$s: %2$s. 지난주: %3$s</string>

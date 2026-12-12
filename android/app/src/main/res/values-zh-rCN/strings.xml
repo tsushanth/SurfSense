@@ -153,6 +153,8 @@
     <string name="week_ghost_legend">轮廓表示上周同一天。</string>
     <string name="week_average_busiest">平均每天约 %1$s · 最多在%2$s</string>
     <string name="week_empty">过去 7 天没有记录。</string>
+    <string name="week_share">分享本周</string>
+    <string name="week_share_text">我在 %1$s 的一周：总计 %2$s，每天约 %3$s</string>
     <string name="try_again">重试</string>
     <string name="week_day_cd">%1$s：%2$s</string>
     <string name="week_day_cd_last">%1$s：%2$s。上周：%3$s</string>

@@ -143,6 +143,8 @@
     <string name="week_ghost_legend">تُظهر الحدود اليوم نفسه من الأسبوع الماضي.</string>
     <string name="week_average_busiest">نحو %1$s يوميًا · الأكثر: %2$s</string>
     <string name="week_empty">لم يُسجَّل شيء في آخر 7 أيام.</string>
+    <string name="week_share">مشاركة هذا الأسبوع</string>
+    <string name="week_share_text">أسبوعي على %1$s: %2$s إجمالًا، نحو %3$s يوميًا</string>
     <string name="try_again">إعادة المحاولة</string>
     <string name="week_day_cd">%1$s: %2$s</string>
     <string name="week_day_cd_last">%1$s: %2$s. الأسبوع الماضي: %3$s</string>

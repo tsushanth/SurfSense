@@ -143,6 +143,8 @@
     <string name="week_ghost_legend">Çerçeveler geçen haftanın aynı gününü gösterir.</string>
     <string name="week_average_busiest">Günde yaklaşık %1$s · en çok: %2$s</string>
     <string name="week_empty">Son 7 günde bir şey kaydedilmedi.</string>
+    <string name="week_share">Bu haftayı paylaş</string>
+    <string name="week_share_text">%1$s haftam: toplam %2$s, günde yaklaşık %3$s</string>
     <string name="try_again">Tekrar dene</string>
     <string name="week_day_cd">%1$s: %2$s</string>
     <string name="week_day_cd_last">%1$s: %2$s. Geçen hafta: %3$s</string>

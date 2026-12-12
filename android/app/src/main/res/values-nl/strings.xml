@@ -143,6 +143,8 @@
     <string name="week_ghost_legend">Omlijningen tonen dezelfde dag vorige week.</string>
     <string name="week_average_busiest">Ongeveer %1$s per dag · meeste op %2$s</string>
     <string name="week_empty">Niets vastgelegd in de afgelopen 7 dagen.</string>
+    <string name="week_share">Deze week delen</string>
+    <string name="week_share_text">Mijn week in %1$s: %2$s in totaal, ongeveer %3$s per dag</string>
     <string name="try_again">Opnieuw proberen</string>
     <string name="week_day_cd">%1$s: %2$s</string>
     <string name="week_day_cd_last">%1$s: %2$s. Vorige week: %3$s</string>

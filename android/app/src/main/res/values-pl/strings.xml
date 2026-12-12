@@ -153,6 +153,8 @@
     <string name="week_ghost_legend">Kontury pokazują ten sam dzień w zeszłym tygodniu.</string>
     <string name="week_average_busiest">Około %1$s dziennie · najwięcej: %2$s</string>
     <string name="week_empty">Nic nie zapisano w ostatnich 7 dniach.</string>
+    <string name="week_share">Udostępnij ten tydzień</string>
+    <string name="week_share_text">Mój tydzień w %1$s: łącznie %2$s, około %3$s dziennie</string>
     <string name="try_again">Spróbuj ponownie</string>
     <string name="week_day_cd">%1$s: %2$s</string>
     <string name="week_day_cd_last">%1$s: %2$s. Zeszły tydzień: %3$s</string>

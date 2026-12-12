@@ -154,6 +154,8 @@
     <string name="week_ghost_legend">Outlines show the same day last week.</string>
     <string name="week_average_busiest">About %1$s a day · most on %2$s</string>
     <string name="week_empty">Nothing recorded in the last 7 days.</string>
+    <string name="week_share">Share this week</string>
+    <string name="week_share_text">My week on %1$s: %2$s in total, about %3$s a day</string>
     <string name="try_again">Try again</string>
     <string name="week_day_cd">%1$s: %2$s</string>
     <string name="week_day_cd_last">%1$s: %2$s. Last week: %3$s</string>

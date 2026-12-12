@@ -143,6 +143,8 @@
     <string name="week_ghost_legend">Garis tepi menunjukkan hari yang sama minggu lalu.</string>
     <string name="week_average_busiest">Sekitar %1$s sehari · terbanyak pada %2$s</string>
     <string name="week_empty">Tidak ada yang tercatat dalam 7 hari terakhir.</string>
+    <string name="week_share">Bagikan minggu ini</string>
+    <string name="week_share_text">Mingguku di %1$s: total %2$s, sekitar %3$s per hari</string>
     <string name="try_again">Coba lagi</string>
     <string name="week_day_cd">%1$s: %2$s</string>
     <string name="week_day_cd_last">%1$s: %2$s. Minggu lalu: %3$s</string>

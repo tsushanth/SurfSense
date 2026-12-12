@@ -127,6 +127,8 @@
     <string name="week_ghost_legend">Contururile arată aceeași zi din săptămâna trecută.</string>
     <string name="week_average_busiest">Cam %1$s pe zi · cel mai mult: %2$s</string>
     <string name="week_empty">Nu s-a înregistrat nimic în ultimele 7 zile.</string>
+    <string name="week_share">Distribuie săptămâna aceasta</string>
+    <string name="week_share_text">Săptămâna mea în %1$s: %2$s în total, cam %3$s pe zi</string>
     <string name="try_again">Încearcă din nou</string>
     <string name="week_day_cd">%1$s: %2$s</string>
     <string name="week_day_cd_last">%1$s: %2$s. Săptămâna trecută: %3$s</string>

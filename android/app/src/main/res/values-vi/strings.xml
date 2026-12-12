@@ -143,6 +143,8 @@
     <string name="week_ghost_legend">Đường viền thể hiện cùng ngày của tuần trước.</string>
     <string name="week_average_busiest">Khoảng %1$s mỗi ngày · nhiều nhất vào %2$s</string>
     <string name="week_empty">Không ghi nhận gì trong 7 ngày qua.</string>
+    <string name="week_share">Chia sẻ tuần này</string>
+    <string name="week_share_text">Tuần của tôi trên %1$s: tổng %2$s, khoảng %3$s mỗi ngày</string>
     <string name="try_again">Thử lại</string>
     <string name="week_day_cd">%1$s: %2$s</string>
     <string name="week_day_cd_last">%1$s: %2$s. Tuần trước: %3$s</string>

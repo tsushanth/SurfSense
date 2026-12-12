@@ -125,6 +125,8 @@
     <string name="week_ghost_legend">Konturerna visar samma dag förra veckan.</string>
     <string name="week_average_busiest">Cirka %1$s per dag · mest på %2$s</string>
     <string name="week_empty">Inget har registrerats de senaste 7 dagarna.</string>
+    <string name="week_share">Dela den här veckan</string>
+    <string name="week_share_text">Min vecka i %1$s: %2$s totalt, cirka %3$s per dag</string>
     <string name="try_again">Försök igen</string>
     <string name="week_day_cd">%1$s: %2$s</string>
     <string name="week_day_cd_last">%1$s: %2$s. Förra veckan: %3$s</string>

@@ -125,6 +125,8 @@
     <string name="week_ghost_legend">خطوط دورِ ستون‌ها همان روز در هفتهٔ گذشته را نشان می‌دهند.</string>
     <string name="week_average_busiest">حدود %1$s در روز · بیشترین: %2$s</string>
     <string name="week_empty">در ۷ روز گذشته چیزی ثبت نشده است.</string>
+    <string name="week_share">اشتراک‌گذاری این هفته</string>
+    <string name="week_share_text">هفتهٔ من در %1$s: در مجموع %2$s، حدود %3$s در روز</string>
     <string name="try_again">تلاش دوباره</string>
     <string name="week_day_cd">%1$s: %2$s</string>
     <string name="week_day_cd_last">%1$s: %2$s. هفتهٔ گذشته: %3$s</string>

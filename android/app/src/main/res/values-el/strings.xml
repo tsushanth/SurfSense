@@ -125,6 +125,8 @@
     <string name="week_ghost_legend">Τα περιγράμματα δείχνουν την ίδια ημέρα της προηγούμενης εβδομάδας.</string>
     <string name="week_average_busiest">Περίπου %1$s την ημέρα · περισσότερο: %2$s</string>
     <string name="week_empty">Δεν έχει καταγραφεί τίποτα τις τελευταίες 7 ημέρες.</string>
+    <string name="week_share">Κοινοποίηση αυτής της εβδομάδας</string>
+    <string name="week_share_text">Η εβδομάδα μου στο %1$s: %2$s συνολικά, περίπου %3$s την ημέρα</string>
     <string name="try_again">Δοκίμασε ξανά</string>
     <string name="week_day_cd">%1$s: %2$s</string>
     <string name="week_day_cd_last">%1$s: %2$s. Προηγούμενη εβδομάδα: %3$s</string>

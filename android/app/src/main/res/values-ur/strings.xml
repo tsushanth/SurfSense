@@ -125,6 +125,8 @@
     <string name="week_ghost_legend">خاکے پچھلے ہفتے کا وہی دن دکھاتے ہیں۔</string>
     <string name="week_average_busiest">روزانہ تقریباً %1$s · سب سے زیادہ: %2$s</string>
     <string name="week_empty">پچھلے 7 دنوں میں کچھ ریکارڈ نہیں ہوا۔</string>
+    <string name="week_share">یہ ہفتہ شیئر کریں</string>
+    <string name="week_share_text">%1$s پر میرا ہفتہ: کل %2$s، روزانہ تقریباً %3$s</string>
     <string name="try_again">دوبارہ کوشش کریں</string>
     <string name="week_day_cd">%1$s: %2$s</string>
     <string name="week_day_cd_last">%1$s: %2$s۔ پچھلا ہفتہ: %3$s</string>
