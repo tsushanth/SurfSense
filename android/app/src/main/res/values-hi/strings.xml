@@ -147,6 +147,8 @@
     <string name="week_total">इस सप्ताह %1$s</string>
     <string name="week_more">पिछले सप्ताह से %1$d%% ज़्यादा</string>
     <string name="week_less">पिछले सप्ताह से %1$d%% कम</string>
+    <string name="week_cat_more">पिछले सप्ताह से %1$s ज़्यादा</string>
+    <string name="week_cat_less">पिछले सप्ताह से %1$s कम</string>
     <string name="week_same">पिछले सप्ताह जितना</string>
     <string name="week_ghost_legend">रूपरेखाएँ पिछले सप्ताह का वही दिन दिखाती हैं।</string>
     <string name="week_average_busiest">लगभग %1$s प्रतिदिन · सबसे ज़्यादा: %2$s</string>

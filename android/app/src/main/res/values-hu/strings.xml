@@ -119,6 +119,8 @@
     <string name="week_total">%1$s a héten</string>
     <string name="week_more">%1$d%%-kal több, mint a múlt héten</string>
     <string name="week_less">%1$d%%-kal kevesebb, mint a múlt héten</string>
+    <string name="week_cat_more">Múlt héthez képest több: %1$s</string>
+    <string name="week_cat_less">Múlt héthez képest kevesebb: %1$s</string>
     <string name="week_same">Ugyanannyi, mint a múlt héten</string>
     <string name="week_ghost_legend">A körvonalak a múlt heti ugyanazon napot mutatják.</string>
     <string name="week_average_busiest">Kb. napi %1$s · a legtöbb: %2$s</string>

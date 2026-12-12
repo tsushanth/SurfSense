@@ -119,6 +119,8 @@
     <string name="week_total">%1$s αυτή την εβδομάδα</string>
     <string name="week_more">%1$d%% περισσότερο από την προηγούμενη εβδομάδα</string>
     <string name="week_less">%1$d%% λιγότερο από την προηγούμενη εβδομάδα</string>
+    <string name="week_cat_more">%1$s περισσότερο από την προηγούμενη εβδομάδα</string>
+    <string name="week_cat_less">%1$s λιγότερο από την προηγούμενη εβδομάδα</string>
     <string name="week_same">Ίδια με την προηγούμενη εβδομάδα</string>
     <string name="week_ghost_legend">Τα περιγράμματα δείχνουν την ίδια ημέρα της προηγούμενης εβδομάδας.</string>
     <string name="week_average_busiest">Περίπου %1$s την ημέρα · περισσότερο: %2$s</string>

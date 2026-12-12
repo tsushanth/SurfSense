@@ -137,6 +137,8 @@
     <string name="week_total">%1$s deze week</string>
     <string name="week_more">%1$d%% meer dan vorige week</string>
     <string name="week_less">%1$d%% minder dan vorige week</string>
+    <string name="week_cat_more">%1$s meer dan vorige week</string>
+    <string name="week_cat_less">%1$s minder dan vorige week</string>
     <string name="week_same">Hetzelfde als vorige week</string>
     <string name="week_ghost_legend">Omlijningen tonen dezelfde dag vorige week.</string>
     <string name="week_average_busiest">Ongeveer %1$s per dag · meeste op %2$s</string>

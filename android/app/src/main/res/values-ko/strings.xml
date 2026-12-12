@@ -147,6 +147,8 @@
     <string name="week_total">이번 주 %1$s</string>
     <string name="week_more">지난주보다 %1$d%% 많음</string>
     <string name="week_less">지난주보다 %1$d%% 적음</string>
+    <string name="week_cat_more">지난주보다 %1$s 많음</string>
+    <string name="week_cat_less">지난주보다 %1$s 적음</string>
     <string name="week_same">지난주와 같음</string>
     <string name="week_ghost_legend">윤곽선은 지난주 같은 요일을 나타냅니다.</string>
     <string name="week_average_busiest">하루 평균 약 %1$s · 가장 많은 날: %2$s</string>

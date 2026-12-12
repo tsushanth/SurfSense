@@ -124,7 +124,23 @@ fun WeekScreen(week: WeekState, onLoad: () -> Unit, modifier: Modifier = Modifie
             if (selectedDay == null) item { Hairline(Modifier.padding(vertical = 12.dp)) }
             val total = cats.sumOf { it.value }
             items(cats, key = { it.key }) { (cat, secs) ->
-                CategoryRow(cat, secs, if (total > 0) secs.toFloat() / total else 0f)
+                Column {
+                    CategoryRow(cat, secs, if (total > 0) secs.toFloat() / total else 0f)
+                    // Hidden while some days failed to load: a change over partial data would mislead.
+                    val delta = if (week.failedDays == 0) WeekModel.categoryDelta(view, cat, selected) else null
+                    if (delta != null) {
+                        Text(
+                            when {
+                                delta > 0 -> stringResource(R.string.week_cat_more, formatDuration(delta))
+                                delta < 0 -> stringResource(R.string.week_cat_less, formatDuration(-delta))
+                                else -> stringResource(R.string.week_same)
+                            },
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            modifier = Modifier.padding(bottom = 4.dp),
+                        )
+                    }
+                }
             }
         }
     }
