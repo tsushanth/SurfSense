@@ -141,6 +141,8 @@
     <string name="change_category">カテゴリを変更</string>
     <string name="use_automatic_category">自動カテゴリを使用</string>
     <string name="category_unknown">カテゴリ不明</string>
+    <string name="dont_count_app">このアプリを集計しない</string>
+    <string name="category_not_counted">集計対象外</string>
     <string name="category_set_by_you">%1$s(自分で設定)</string>
     <string name="week_total">今週は%1$s</string>
     <string name="week_more">先週より%1$d%%多い</string>

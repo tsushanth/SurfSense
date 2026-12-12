@@ -24,7 +24,10 @@ class CategoryOverrides(private val store: Store) {
         if (pkg in current) store.save(current - pkg)
     }
 
-    /** Overrides win; packages in neither [mapping] nor overrides are omitted. Stale overrides are ignored. */
+    /**
+     * Overrides win; packages in neither [mapping] nor overrides are omitted. Stale overrides are ignored.
+     * Excluded packages map to [EXCLUDED] so [UsageSyncer] leaves them out instead of counting them as Other.
+     */
     fun apply(mapping: Map<String, String>, packages: Collection<String>): Map<String, String> {
         val overrides = store.load()
         val out = HashMap<String, String>()
@@ -36,6 +39,9 @@ class CategoryOverrides(private val store: Store) {
     }
 
     companion object {
+        /** Reserved override value meaning "don't count this app". No category name uses brackets. */
+        const val EXCLUDED = "[surfsense:excluded]"
+
         /** The function [UsageSyncer] takes as `applyOverrides`, reading [store] at sync time. */
         fun applier(store: Store): (Map<String, String>, Collection<String>) -> Map<String, String> =
             { mapping, packages -> CategoryOverrides(store).apply(mapping, packages) }

@@ -54,6 +54,7 @@ import com.kreativekoala.surfsense.insights.DailyGoal
 import com.kreativekoala.surfsense.ui.components.categoryName
 import com.kreativekoala.surfsense.ui.components.formatDuration
 import com.kreativekoala.surfsense.ui.theme.SurfSenseTheme
+import com.kreativekoala.surfsense.usage.CategoryOverrides
 import com.kreativekoala.surfsense.viewmodel.ExportOutcome
 import com.kreativekoala.surfsense.viewmodel.ExportState
 import com.kreativekoala.surfsense.viewmodel.MainUiState
@@ -374,7 +375,9 @@ private fun OverrideRow(appName: String, category: String, onRemove: () -> Unit)
     ) {
         Column(Modifier.weight(1f)) {
             Text(appName, style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onSurface)
-            Text(categoryName(category), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            Text(
+                if (category == CategoryOverrides.EXCLUDED) stringResource(R.string.category_not_counted) else categoryName(category),
+                style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
         TextButton(
             onClick = onRemove,

@@ -131,6 +131,8 @@
     <string name="change_category">เปลี่ยนหมวดหมู่</string>
     <string name="use_automatic_category">ใช้หมวดหมู่อัตโนมัติ</string>
     <string name="category_unknown">ไม่ทราบหมวดหมู่</string>
+    <string name="dont_count_app">ไม่นับแอปนี้</string>
+    <string name="category_not_counted">ไม่นับ</string>
     <string name="category_set_by_you">%1$s (คุณเลือกเอง)</string>
     <string name="week_total">สัปดาห์นี้ %1$s</string>
     <string name="week_more">มากกว่าสัปดาห์ที่แล้ว %1$d%%</string>

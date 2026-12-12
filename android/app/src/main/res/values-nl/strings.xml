@@ -131,6 +131,8 @@
     <string name="change_category">Categorie wijzigen</string>
     <string name="use_automatic_category">Automatische categorie gebruiken</string>
     <string name="category_unknown">Categorie onbekend</string>
+    <string name="dont_count_app">Deze app niet meetellen</string>
+    <string name="category_not_counted">Niet meegeteld</string>
     <string name="category_set_by_you">%1$s (door jou gekozen)</string>
     <string name="week_total">%1$s deze week</string>
     <string name="week_more">%1$d%% meer dan vorige week</string>

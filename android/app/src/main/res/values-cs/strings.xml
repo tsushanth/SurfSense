@@ -117,6 +117,8 @@
     <string name="change_category">Změnit kategorii</string>
     <string name="use_automatic_category">Použít automatickou kategorii</string>
     <string name="category_unknown">Neznámá kategorie</string>
+    <string name="dont_count_app">Nezapočítávat tuto aplikaci</string>
+    <string name="category_not_counted">Nezapočítáno</string>
     <string name="category_set_by_you">%1$s (nastaveno tebou)</string>
     <string name="week_total">%1$s tento týden</string>
     <string name="week_more">O %1$d %% více než minulý týden</string>

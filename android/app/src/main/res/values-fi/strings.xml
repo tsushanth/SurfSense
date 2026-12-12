@@ -113,6 +113,8 @@
     <string name="change_category">Vaihda luokka</string>
     <string name="use_automatic_category">Käytä automaattista luokkaa</string>
     <string name="category_unknown">Luokka tuntematon</string>
+    <string name="dont_count_app">Älä laske tätä sovellusta</string>
+    <string name="category_not_counted">Ei laskettu</string>
     <string name="category_set_by_you">%1$s (määrittämäsi)</string>
     <string name="week_total">%1$s tällä viikolla</string>
     <string name="week_more">%1$d %% enemmän kuin viime viikolla</string>

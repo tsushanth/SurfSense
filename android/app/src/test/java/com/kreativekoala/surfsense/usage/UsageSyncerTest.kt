@@ -118,4 +118,20 @@ class UsageSyncerTest {
         f.syncer.run()
         assertEquals("2026-10-12" to mapOf("News" to 150, "Other" to 25), f.submitted)
     }
+
+    @Test fun excludedAppsAreLeftOutOfTheSummary() = runBlocking {
+        val store = object : CategoryOverrides.Store {
+            var data = emptyMap<String, String>()
+            override fun load() = data
+            override fun save(map: Map<String, String>) { data = map }
+        }
+        CategoryOverrides(store).set("com.a", CategoryOverrides.EXCLUDED)
+        CategoryOverrides(store).set("com.c", CategoryOverrides.EXCLUDED)
+        val f = Fixture(applyOverrides = CategoryOverrides.applier(store))
+        f.syncer.run()
+        assertEquals("2026-10-12" to mapOf("News" to 50), f.submitted)
+        CategoryOverrides(store).remove("com.a")
+        f.syncer.run()
+        assertEquals("2026-10-12" to mapOf("News" to 150), f.submitted)
+    }
 }

@@ -113,6 +113,8 @@
     <string name="change_category">زمرہ بدلیں</string>
     <string name="use_automatic_category">خودکار زمرہ استعمال کریں</string>
     <string name="category_unknown">زمرہ نامعلوم</string>
+    <string name="dont_count_app">اس ایپ کو شمار نہ کریں</string>
+    <string name="category_not_counted">شمار نہیں ہوتی</string>
     <string name="category_set_by_you">%1$s (آپ نے مقرر کیا)</string>
     <string name="week_total">اس ہفتے %1$s</string>
     <string name="week_more">پچھلے ہفتے سے %1$d%% زیادہ</string>

@@ -131,6 +131,8 @@
     <string name="change_category">Kategoriyi değiştir</string>
     <string name="use_automatic_category">Otomatik kategoriyi kullan</string>
     <string name="category_unknown">Kategori bilinmiyor</string>
+    <string name="dont_count_app">Bu uygulamayı sayma</string>
+    <string name="category_not_counted">Sayılmıyor</string>
     <string name="category_set_by_you">%1$s (sizin seçiminiz)</string>
     <string name="week_total">Bu hafta %1$s</string>
     <string name="week_more">Geçen haftadan %%%1$d fazla</string>

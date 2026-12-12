@@ -141,6 +141,8 @@
     <string name="change_category">카테고리 변경</string>
     <string name="use_automatic_category">자동 카테고리 사용</string>
     <string name="category_unknown">카테고리 알 수 없음</string>
+    <string name="dont_count_app">이 앱은 집계하지 않기</string>
+    <string name="category_not_counted">집계 안 함</string>
     <string name="category_set_by_you">%1$s(직접 지정)</string>
     <string name="week_total">이번 주 %1$s</string>
     <string name="week_more">지난주보다 %1$d%% 많음</string>

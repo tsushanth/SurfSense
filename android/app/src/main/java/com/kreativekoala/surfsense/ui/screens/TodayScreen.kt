@@ -58,6 +58,7 @@ import com.kreativekoala.surfsense.ui.components.TideLine
 import com.kreativekoala.surfsense.ui.components.formatDuration
 import com.kreativekoala.surfsense.ui.theme.SurfSenseTheme
 import com.kreativekoala.surfsense.usage.AppUsage
+import com.kreativekoala.surfsense.usage.CategoryOverrides
 import com.kreativekoala.surfsense.viewmodel.MainUiState
 import kotlinx.coroutines.launch
 
@@ -322,6 +323,7 @@ private fun AppsHeader() {
 @Composable
 private fun categoryLabel(category: String?, overridden: Boolean): String = when {
     category == null -> stringResource(R.string.category_unknown)
+    category == CategoryOverrides.EXCLUDED -> stringResource(R.string.category_not_counted)
     overridden -> stringResource(R.string.category_set_by_you, categoryName(category))
     else -> categoryName(category)
 }
@@ -366,7 +368,11 @@ private fun AppRow(app: AppUsage, category: String?, overridden: Boolean, onClic
 
 @Composable
 private fun CategoryDot(category: String?) {
-    val color = if (category == null) MaterialTheme.colorScheme.outlineVariant else CategoryPalette.colorFor(category)
+    val color = if (category == null || category == CategoryOverrides.EXCLUDED) {
+        MaterialTheme.colorScheme.outlineVariant
+    } else {
+        CategoryPalette.colorFor(category)
+    }
     Box(Modifier.size(8.dp).background(color, CircleShape))
 }
 
@@ -403,7 +409,7 @@ private fun CategorySheet(
                 )
             }
             items(TideModel.CANONICAL) { cat ->
-                val selected = current != null && TideModel.canonicalCategory(current) == cat
+                val selected = current != null && current != CategoryOverrides.EXCLUDED && TideModel.canonicalCategory(current) == cat
                 Row(
                     Modifier
                         .fillMaxWidth()
@@ -415,6 +421,20 @@ private fun CategorySheet(
                     RadioButton(selected = selected, onClick = null)
                     CategoryDot(cat)
                     Text(categoryName(cat), style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onSurface)
+                }
+            }
+            item {
+                val excluded = current == CategoryOverrides.EXCLUDED
+                Row(
+                    Modifier
+                        .fillMaxWidth()
+                        .heightIn(min = 48.dp)
+                        .selectable(selected = excluded, role = Role.RadioButton, onClick = { choose(CategoryOverrides.EXCLUDED) }),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(12.dp),
+                ) {
+                    RadioButton(selected = excluded, onClick = null)
+                    Text(stringResource(R.string.dont_count_app), style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onSurface)
                 }
             }
             if (overridden) {

@@ -141,6 +141,8 @@
     <string name="change_category">Kategorie ändern</string>
     <string name="use_automatic_category">Automatische Kategorie verwenden</string>
     <string name="category_unknown">Kategorie unbekannt</string>
+    <string name="dont_count_app">Diese App nicht mitzählen</string>
+    <string name="category_not_counted">Nicht gezählt</string>
     <string name="category_set_by_you">%1$s (von dir gewählt)</string>
     <string name="week_total">%1$s diese Woche</string>
     <string name="week_more">%1$d %% mehr als letzte Woche</string>

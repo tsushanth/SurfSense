@@ -131,6 +131,8 @@
     <string name="change_category">تغيير الفئة</string>
     <string name="use_automatic_category">استخدام الفئة التلقائية</string>
     <string name="category_unknown">الفئة غير معروفة</string>
+    <string name="dont_count_app">عدم احتساب هذا التطبيق</string>
+    <string name="category_not_counted">غير محتسب</string>
     <string name="category_set_by_you">%1$s (من اختيارك)</string>
     <string name="week_total">%1$s هذا الأسبوع</string>
     <string name="week_more">أكثر بنسبة %1$d%% من الأسبوع الماضي</string>

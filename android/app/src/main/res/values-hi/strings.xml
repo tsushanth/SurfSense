@@ -141,6 +141,8 @@
     <string name="change_category">श्रेणी बदलें</string>
     <string name="use_automatic_category">स्वचालित श्रेणी इस्तेमाल करें</string>
     <string name="category_unknown">श्रेणी अज्ञात</string>
+    <string name="dont_count_app">इस ऐप को न गिनें</string>
+    <string name="category_not_counted">गिना नहीं गया</string>
     <string name="category_set_by_you">%1$s (आपकी चुनी हुई)</string>
     <string name="week_total">इस सप्ताह %1$s</string>
     <string name="week_more">पिछले सप्ताह से %1$d%% ज़्यादा</string>

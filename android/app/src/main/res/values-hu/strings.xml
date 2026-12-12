@@ -113,6 +113,8 @@
     <string name="change_category">Kategória módosítása</string>
     <string name="use_automatic_category">Automatikus kategória használata</string>
     <string name="category_unknown">Ismeretlen kategória</string>
+    <string name="dont_count_app">Ne számolja ezt az alkalmazást</string>
+    <string name="category_not_counted">Nem számolva</string>
     <string name="category_set_by_you">%1$s (általad megadva)</string>
     <string name="week_total">%1$s a héten</string>
     <string name="week_more">%1$d%%-kal több, mint a múlt héten</string>
