@@ -5,6 +5,7 @@ import android.app.usage.UsageStatsManager
 import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
+import android.os.Build
 import java.util.TimeZone
 
 /** One app's foreground time today, with its user-facing name (the package name when it can't be read). */
@@ -29,6 +30,21 @@ class UsageCollector(private val context: Context) {
 
         val excluded = systemSurfaces()
         return ForegroundTime.secondsByPackage(list, start, nowMs).filterKeys { it !in excluded }
+    }
+
+    /** Times the lock screen was dismissed since local midnight; null below Android 9 (no KEYGUARD_HIDDEN event). */
+    fun unlocksToday(nowMs: Long = System.currentTimeMillis(), zone: TimeZone = TimeZone.getDefault()): Int? {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.P) return null
+        val manager = context.getSystemService(Context.USAGE_STATS_SERVICE) as UsageStatsManager
+        val start = Day.startOfDayMs(nowMs, zone)
+        val events = manager.queryEvents(start, nowMs) ?: return null
+        val list = ArrayList<Pair<Int, Long>>()
+        val event = UsageEvents.Event()
+        while (events.hasNextEvent()) {
+            events.getNextEvent(event)
+            if (event.eventType == UsageEvents.Event.KEYGUARD_HIDDEN) list.add(event.eventType to event.timeStamp)
+        }
+        return Unlocks.count(list, start, nowMs)
     }
 
     /** [todaySeconds] joined with app labels, longest first. */

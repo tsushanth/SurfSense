@@ -158,6 +158,7 @@
     <string name="settings_daily_goal_off">Pois päältä</string>
     <string name="today_goal_progress">%1$s tavoitteestasi %2$s</string>
     <string name="today_goal_over">%1$s yli tavoitteesi %2$s</string>
+    <string name="today_unlocks">Lukituksen avaukset tänään: %1$d</string>
     <string name="settings_section_device">Tämä laite</string>
     <string name="settings_device_name">Laitteen nimi</string>
     <string name="settings_device_id">Laitteen tunnus</string>

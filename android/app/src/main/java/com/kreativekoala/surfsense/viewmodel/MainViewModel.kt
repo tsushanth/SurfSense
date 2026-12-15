@@ -135,6 +135,8 @@ data class MainUiState(
     val export: ExportState = ExportState(),
     /** Daily screen-time goal in minutes; 0 = no goal. */
     val dailyGoalMinutes: Int = 0,
+    /** Unlocks on this phone today; null below Android 9, without Usage Access, or when reading failed. */
+    val unlocksToday: Int? = null,
 )
 
 class MainViewModel(application: Application) : AndroidViewModel(application) {
@@ -584,7 +586,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         appsJob = viewModelScope.launch {
             val app = getApplication<Application>()
             val granted = UsageAccess.isGranted(app)
-            val (apps, saved) = withContext(Dispatchers.IO) {
+            val (apps, saved, unlocks) = withContext(Dispatchers.IO) {
                 val list = if (granted) {
                     try {
                         UsageCollector(app).todayApps().take(APPS_SHOWN)
@@ -593,9 +595,19 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
                         emptyList()
                     }
                 } else emptyList()
-                list to overrides.all()
+                val unlockCount = if (granted) {
+                    try {
+                        UsageCollector(app).unlocksToday()
+                    } catch (e: Exception) {
+                        Timber.e(e, "Reading unlocks failed")
+                        null
+                    }
+                } else null
+                Triple(list, overrides.all(), unlockCount)
             }
-            _uiState.update { it.copy(usageAccessGranted = granted, appsToday = apps, categoryOverrides = saved) }
+            _uiState.update {
+                it.copy(usageAccessGranted = granted, appsToday = apps, categoryOverrides = saved, unlocksToday = unlocks)
+            }
 
             val known = _uiState.value.appCategories
             val missing = apps.map { it.packageName }.filter { it !in known }

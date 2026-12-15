@@ -196,6 +196,7 @@
     <string name="settings_daily_goal_off">बंद</string>
     <string name="today_goal_progress">आपके %2$s के लक्ष्य में से %1$s</string>
     <string name="today_goal_over">आपके %2$s के लक्ष्य से %1$s अधिक</string>
+    <string name="today_unlocks">आज अनलॉक: %1$d</string>
     <string name="settings_section_device">यह डिवाइस</string>
     <string name="settings_device_name">डिवाइस का नाम</string>
     <string name="settings_device_id">डिवाइस ID</string>
