@@ -151,6 +151,21 @@ class DashboardTest {
         assertNull(WeekModel.busiestDay(emptyList()))
     }
 
+    @Test fun daysWithinGoalCountsDaysWithDataAtOrUnderGoal() {
+        val days = listOf(day("2026-10-07", 7200), day("2026-10-08", 0), day("2026-10-09", 14400), day("2026-10-10", 3600))
+        assertEquals(2 to 3, WeekModel.daysWithinGoal(days, 180))
+        // A total exactly equal to the goal counts as within.
+        assertEquals(1 to 1, WeekModel.daysWithinGoal(listOf(day("2026-10-13", 10800)), 180))
+        assertEquals(0 to 1, WeekModel.daysWithinGoal(listOf(day("2026-10-13", 10801)), 180))
+    }
+
+    @Test fun daysWithinGoalNullWhenGoalOffOrNoData() {
+        val days = listOf(day("2026-10-07", 3600))
+        assertNull(WeekModel.daysWithinGoal(days, 0))
+        assertNull(WeekModel.daysWithinGoal(WeekModel.build(emptyList(), "2026-03-01").days, 180))
+        assertNull(WeekModel.daysWithinGoal(emptyList(), 180))
+    }
+
     private val summary = { total: Int, average: Int -> "My week: $total total, about $average a day" }
     private val change = { delta: Int -> "delta $delta" }
 

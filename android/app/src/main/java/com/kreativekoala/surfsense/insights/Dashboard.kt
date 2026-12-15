@@ -123,6 +123,18 @@ object WeekModel {
     fun busiestDay(days: List<WeekDay>): WeekDay? = days.filter { it.total > 0 }.maxByOrNull { it.total }
 
     /**
+     * (days at or under the daily goal, days with data), counting only days with data; null when the goal is
+     * off (0) or no day has data.
+     */
+    fun daysWithinGoal(days: List<WeekDay>, goalMinutes: Int): Pair<Int, Int>? {
+        if (goalMinutes <= 0) return null
+        val withData = days.filter { it.total > 0 }
+        if (withData.isEmpty()) return null
+        val goal = goalMinutes * 60
+        return withData.count { it.total <= goal } to withData.size
+    }
+
+    /**
      * One-line plain-text summary to share: aggregate numbers only (week total, daily average and, when there is
      * one, the change from last week), never device or app names. [summary] gets (total, average) in seconds and
      * [change] gets deltaPercent. Null when the week is empty, so there is nothing to share.

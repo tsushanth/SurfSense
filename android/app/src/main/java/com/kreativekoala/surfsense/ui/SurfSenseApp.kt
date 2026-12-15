@@ -125,7 +125,7 @@ fun SurfSenseApp(viewModel: MainViewModel) {
                     onSetCategory = viewModel::setCategoryOverride,
                     onOpenUsageAccess = { viewModel.openUsageAccess(context) },
                 )
-                Tab.Week -> WeekScreen(uiState.week, onLoad = viewModel::loadWeek)
+                Tab.Week -> WeekScreen(uiState.week, onLoad = viewModel::loadWeek, dailyGoalMinutes = uiState.dailyGoalMinutes)
                 Tab.Devices -> DevicesScreen(
                     state = uiState,
                     onLink = viewModel::linkDevice,

@@ -152,6 +152,7 @@
     <string name="week_same">Gleich wie letzte Woche</string>
     <string name="week_ghost_legend">Umrisse zeigen denselben Tag letzte Woche.</string>
     <string name="week_average_busiest">Etwa %1$s pro Tag · am meisten am %2$s</string>
+    <string name="week_goal_days">An %1$d von %2$d Tagen im Tagesziel</string>
     <string name="week_empty">In den letzten 7 Tagen nichts erfasst.</string>
     <string name="week_share">Diese Woche teilen</string>
     <string name="week_share_text">Meine Woche in %1$s: insgesamt %2$s, etwa %3$s pro Tag</string>

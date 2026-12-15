@@ -152,6 +152,7 @@
     <string name="week_same">Igual que la semana pasada</string>
     <string name="week_ghost_legend">Los contornos muestran el mismo día de la semana pasada.</string>
     <string name="week_average_busiest">Unos %1$s al día · día con más uso: %2$s</string>
+    <string name="week_goal_days">Dentro de tu objetivo %1$d de %2$d días</string>
     <string name="week_empty">Nada registrado en los últimos 7 días.</string>
     <string name="week_share">Compartir esta semana</string>
     <string name="week_share_text">Mi semana en %1$s: %2$s en total, unos %3$s al día</string>

@@ -124,6 +124,7 @@
     <string name="week_same">مانند هفتهٔ گذشته</string>
     <string name="week_ghost_legend">خطوط دورِ ستون‌ها همان روز در هفتهٔ گذشته را نشان می‌دهند.</string>
     <string name="week_average_busiest">حدود %1$s در روز · بیشترین: %2$s</string>
+    <string name="week_goal_days">در محدوده هدف شما در %1$d از %2$d روز</string>
     <string name="week_empty">در ۷ روز گذشته چیزی ثبت نشده است.</string>
     <string name="week_share">اشتراک‌گذاری این هفته</string>
     <string name="week_share_text">هفتهٔ من در %1$s: در مجموع %2$s، حدود %3$s در روز</string>
