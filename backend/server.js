@@ -21,7 +21,8 @@ import {
     LinkingError,
 } from './linkingFunctions.js';
 import { canReadSummary, isPartyToLink } from './authz.js';
-import { reportRouteError, reportFailure, reportCrash } from './failureReporter.js';
+import { reportRouteError, reportFailure, reportUserFailure, reportCrash } from './failureReporter.js';
+import { createUserFailures } from './userFailures.js';
 import { createOutageMonitor } from './outageMonitor.js';
 import { touchLastActive } from './lastActive.js';
 import { normalizeClientType } from './clientType.js';
@@ -57,6 +58,15 @@ app.use(cors({
 
 // --- Body parsing (Express 5 built-in, replaces body-parser) ---
 app.use(express.json({ limit: '1mb' }));
+
+// Per device: refused and failing requests, and the success after them, for the owner's daily digest. A synced summary also proves that
+// Usage Access is on, which ends an earlier refusal of it. The device id goes out only with REPORT_USER_REF=1 (see failureReporter.js).
+app.use(createUserFailures({
+    report: reportUserFailure,
+    userOf: (req) => req.clientId,
+    tell5xx: true,
+    ends: { 'POST /submit-category-summary': ['usage_access_refused'] },
+}).express());
 
 // --- Rate Limiting ---
 const generalLimiter = rateLimit({
@@ -439,7 +449,7 @@ app.post('/usage-access-refused', authenticateClient, usageAccessLimiter, (req, 
     if (!report) {
         return res.status(400).json({ error: 'Valid reason is required', code: 'INVALID_REASON' });
     }
-    reportFailure('usage_access_refused', new Error(`Usage access not granted: ${report.reason}`), report.context);
+    reportFailure('usage_access_refused', new Error(`Usage access not granted: ${report.reason}`), report.context, req.clientId);
     res.status(202).json({ status: 'recorded' });
 });
 
