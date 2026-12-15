@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
-import { reportBackendError, reportRouteError, reportFailure, isEnabled } from '../failureReporter.js';
+import { reportBackendError, reportRouteError, reportFailure, reportUserFailure, isEnabled } from '../failureReporter.js';
 import { createOutageMonitor } from '../outageMonitor.js';
 
 const flush = () => new Promise((r) => setTimeout(r, 0));
@@ -42,6 +42,18 @@ describe('failureReporter', () => {
         expect(init.headers['X-Report-Key']).toBe('k');
         expect(body).toMatchObject({ kind: 'backend_error', platform: 'backend', flow: 'GET /client/:id', context: { status: '500' } });
         expect(JSON.stringify(body)).not.toContain('abcdef123456');
+    });
+
+    it('names the device only when REPORT_USER_REF=1', async () => {
+        vi.stubEnv('NODE_ENV', 'production'); vi.stubEnv('FAILURE_REPORTER_FORCE', '1'); vi.stubEnv('FAILURE_REPORTER_KEY', 'k');
+        reportFailure('usage_access_refused', new Error('x'), {}, 'device-0001');
+        vi.stubEnv('REPORT_USER_REF', '1');
+        reportFailure('usage_access_refused', new Error('x'), {}, 'device-0001');
+        reportUserFailure({ kind: 'recovered', flow: 'usage_access_refused', message: 'worked after failing', context: {}, userRef: 'device-0001' });
+        await flush();
+        const bodies = fetchSpy.mock.calls.map(([, init]) => JSON.parse(init.body));
+        expect(bodies.map((b) => b.user?.ref)).toEqual([undefined, 'device-0001', 'device-0001']);
+        expect(bodies[2]).toMatchObject({ kind: 'recovered', stack: '' });
     });
 
     it('ignores non-5xx and never throws when the reporter is down', async () => {
