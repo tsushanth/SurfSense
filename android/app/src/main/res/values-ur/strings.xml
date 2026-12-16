@@ -158,6 +158,7 @@
     <string name="settings_daily_goal_off">بند</string>
     <string name="today_goal_progress">آپ کے %2$s کے ہدف میں سے %1$s</string>
     <string name="today_goal_over">آپ کے %2$s کے ہدف سے %1$s زیادہ</string>
+    <string name="today_unlocks">آج ان لاک: %1$d</string>
     <string name="settings_section_device">یہ ڈیوائس</string>
     <string name="settings_device_name">ڈیوائس کا نام</string>
     <string name="settings_device_id">ڈیوائس آئی ڈی</string>

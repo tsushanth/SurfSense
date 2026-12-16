@@ -108,7 +108,7 @@ fun TodayScreen(
             ) }
             else -> {
                 if (!state.usageAccessGranted) item { UsageAccessNotice(state.usageAccessStillOff, onOpenUsageAccess) }
-                item { Column { TodayHeader(devices, scope, thisId, state.dailyGoalMinutes) } }
+                item { Column { TodayHeader(devices, scope, thisId, state.dailyGoalMinutes, state.unlocksToday) } }
                 if (multi) {
                     item { ScopeChips(devices, scope, onSelectScope) }
                 }
@@ -178,7 +178,7 @@ fun TodayScreen(
 }
 
 @Composable
-private fun TodayHeader(devices: List<DeviceToday>, scope: String?, thisId: String?, goalMinutes: Int) {
+private fun TodayHeader(devices: List<DeviceToday>, scope: String?, thisId: String?, goalMinutes: Int, unlocks: Int?) {
     val total = TodayModel.scopeCategories(devices, scope).values.sum()
     val duration = formatDuration(total)
     val resources = LocalContext.current.resources
@@ -197,6 +197,14 @@ private fun TodayHeader(devices: List<DeviceToday>, scope: String?, thisId: Stri
                 formatDuration(p.shownSeconds),
                 formatDuration(p.goalSeconds),
             ),
+            style = MaterialTheme.typography.bodyMedium,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            modifier = Modifier.padding(top = 4.dp),
+        )
+    }
+    TodayModel.shownUnlocks(unlocks, scope, thisId, devices.size)?.let { n ->
+        Text(
+            stringResource(R.string.today_unlocks, n),
             style = MaterialTheme.typography.bodyMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             modifier = Modifier.padding(top = 4.dp),

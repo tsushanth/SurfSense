@@ -31,6 +31,16 @@ class DashboardTest {
         assertEquals(emptyMap<String, Int>(), TodayModel.scopeCategories(devices, "t"))
     }
 
+    @Test fun unlocksShowOnlyForThisPhoneAndWhenPositive() {
+        assertEquals(5, TodayModel.shownUnlocks(5, "p", "p", 3))
+        assertEquals(5, TodayModel.shownUnlocks(5, null, "p", 1))
+        assertNull(TodayModel.shownUnlocks(5, null, "p", 3))
+        assertNull(TodayModel.shownUnlocks(5, null, null, 3))
+        assertNull(TodayModel.shownUnlocks(5, "l", "p", 3))
+        assertNull(TodayModel.shownUnlocks(0, "p", "p", 1))
+        assertNull(TodayModel.shownUnlocks(null, "p", "p", 1))
+    }
+
     @Test fun emptyDevicesHaveNoDataAndZeroWidthRows() {
         assertFalse(TodayModel.hasAnyData(listOf(idle, idle.copy(id = "x", byCategory = mapOf("News" to 0)))))
         assertTrue(TodayModel.hasAnyData(devices))
