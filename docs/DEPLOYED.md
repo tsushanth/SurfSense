@@ -2,6 +2,9 @@
 
 Newest entries first. Backend deploys come from a clean worktree of origin/main.
 
+## Android 10.2.5 (20) 2026-12-16: production inProgress 20% (staged by the release-approvals engine; 10.2.4 (19) stays completed)
+- Source: origin/main `25c4065`, tag `play/10.2.5-20`. AAB sha256 `96721b83cda35e7ff9bfe9c40a1d719d4ee739d044f9bdd8ae51245c079cc23e`. [ra-staged play/10.2.5-20]
+- Every step of the rollout (time at each fraction, gate results, who changed it) is in the release-approvals ledger on the Mac mini; the earlier entry for this versionCode below records the internal upload and its checks.
 ## 2026-12-15 Backend v10: refused and failing syncs are recorded, without the device id (#60)
 - `usage-tracker-backend` v10, image `registry.fly.io/usage-tracker-backend:deployment-01M9XXS771GEMAHEKXSFYS6DXR`, from a clean checkout of origin/main `bc039af` (`backend/` tree `1aeee37aedf8f52fc9a1e35d5c53bd86549a4a19`). Before it, the 18 running .js files of v9 were hash-equal to `backend/` on main. No secret, `fly.toml` or schema change.
 - Refusals (4xx) of registered devices' requests go to app-failure-reporter, which mails none of them. `REPORT_USER_REF` is NOT set, so no device id is sent: the privacy text must name it first.
