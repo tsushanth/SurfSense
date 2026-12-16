@@ -1,5 +1,10 @@
 package com.kreativekoala.surfsense.viewmodel
 
+import android.icu.text.MeasureFormat
+import android.icu.util.Measure
+import android.icu.util.MeasureUnit
+import android.icu.util.ULocale
+import java.util.Locale
 import com.kreativekoala.surfsense.R
 import android.app.Application
 import android.net.Uri
@@ -675,7 +680,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
             totalTime = formatSeconds(totalSeconds),
             categories = categories,
             mostUsedCategory = mostUsed?.category ?: "None",
-            mostUsedTime = mostUsed?.let { formatSeconds(it.seconds) } ?: "0m"
+            mostUsedTime = formatSeconds(mostUsed?.seconds ?: 0)
         )
     }
 
@@ -687,15 +692,30 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         private const val RESUME_REFRESH_AFTER_MS = 60_000L
         private const val SYNC_NOW_WORK = "surfsense-sync-now"
 
-        fun formatSeconds(totalSeconds: Int): String {
+        /**
+         * Hours and minutes in the app language with the platform's unit format (ICU MeasureFormat). A zero part is left out.
+         * English keeps the narrow form it always had ("3h 15m"). Other languages use the short form, because the narrow
+         * one falls back to Latin "h"/"m" in several of them (Japanese "3h15m", Persian "۳h ۱۵m"): German "3 Std., 15 Min.",
+         * Japanese "3 時間 15 分", Russian "3 ч 15 мин", Arabic "٣ س و١٥ د".
+         */
+        fun formatSeconds(totalSeconds: Int, locale: Locale = Locale.getDefault()): String {
             val hours = totalSeconds / 3600
             val minutes = (totalSeconds % 3600) / 60
-            return when {
-                hours > 0 && minutes > 0 -> "${hours}h ${minutes}m"
-                hours > 0 -> "${hours}h"
-                else -> "${minutes}m"
+            val parts = buildList {
+                if (hours > 0) add(Measure(hours, MeasureUnit.HOUR))
+                if (minutes > 0 || hours == 0) add(Measure(minutes, MeasureUnit.MINUTE))
             }
+            return durationFormat(locale).formatMeasures(*parts.toTypedArray())
         }
+
+        /** "<1m" in the app language: under a minute of use, which must not read as zero. */
+        fun formatUnderAMinute(locale: Locale = Locale.getDefault()): String =
+            "<" + durationFormat(locale).formatMeasures(Measure(1, MeasureUnit.MINUTE))
+
+        private fun durationFormat(locale: Locale): MeasureFormat = MeasureFormat.getInstance(
+            ULocale.forLocale(locale),
+            if (locale.language == "en") MeasureFormat.FormatWidth.NARROW else MeasureFormat.FormatWidth.SHORT,
+        )
 
         fun categoryColor(category: String): String {
             return when (category.lowercase()) {

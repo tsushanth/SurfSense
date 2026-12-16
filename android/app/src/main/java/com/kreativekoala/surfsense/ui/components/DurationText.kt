@@ -10,8 +10,8 @@ import androidx.compose.ui.text.style.TextAlign
 import com.kreativekoala.surfsense.ui.theme.tabularFigures
 import com.kreativekoala.surfsense.viewmodel.MainViewModel
 
-/** Same shape as [MainViewModel.formatSeconds], except 1..59 seconds reads "<1m", never "0m". */
-fun formatDuration(seconds: Int, lessThanMinute: String = "<1m"): String =
+/** Same as [MainViewModel.formatSeconds] in the app language, except 1..59 seconds reads "<1m", never "0m". */
+fun formatDuration(seconds: Int, lessThanMinute: String = MainViewModel.formatUnderAMinute()): String =
     if (seconds in 1..59) lessThanMinute else MainViewModel.formatSeconds(seconds)
 
 @Composable
@@ -21,7 +21,7 @@ fun DurationText(
     style: TextStyle = LocalTextStyle.current,
     color: Color = Color.Unspecified,
     textAlign: TextAlign? = null,
-    lessThanMinute: String = "<1m",
+    lessThanMinute: String = MainViewModel.formatUnderAMinute(),
 ) {
     Text(
         text = formatDuration(seconds, lessThanMinute),

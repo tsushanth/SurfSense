@@ -1,5 +1,6 @@
 package com.kreativekoala.surfsense.ui.components
 
+import com.kreativekoala.surfsense.viewmodel.MainViewModel
 import android.provider.Settings
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
@@ -42,7 +43,7 @@ fun rememberReduceMotion(): Boolean {
 /** "Social Media 2h 10m, Work/Productivity 1h 48m" for TalkBack. */
 fun tideDescription(
     segments: List<TideSegment>,
-    lessThanMinute: String = "<1m",
+    lessThanMinute: String = MainViewModel.formatUnderAMinute(),
     categoryName: (String) -> String = { it },
 ): String =
     segments.joinToString(", ") { "${categoryName(it.category)} ${formatDuration(it.seconds, lessThanMinute)}" }
