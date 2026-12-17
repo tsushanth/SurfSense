@@ -2,6 +2,13 @@
 
 Newest entries first. Backend deploys come from a clean worktree of origin/main.
 
+## Android 10.2.6 (21) 2026-12-16: production completed 100% and internal completed
+- Uploaded by hand through the Play edit API on the owner's instruction of 2026-12-17 ("complete all rollouts now and start the new builds immediately after", "just go 100 we will fix forward"). Straight to production completed 100%, no staged rollout. Play read-back after both commits: production 10.2.6 (21) completed, internal 10.2.6 (21) completed (replaced 20 on both).
+- Contains (since `play/10.2.5-20`): #59 the Today screen shows how many times this phone was unlocked today (Android 9+, with Usage Access, this phone in scope; counted on the phone from KEYGUARD_HIDDEN usage events, not synced); #62 durations follow the app language (ICU MeasureFormat; English unchanged). Other commits since 20 are backend (#60, deployed separately as v10) and docs.
+- Release note (en-US; machine translated into the other 30 listing languages): "The Today screen now shows how many times you unlocked this phone today. Durations are now written in the app's language." Release name "10.2.6 (21)".
+- Built on this Mac from a clean worktree of origin/main `0dd0379` plus the version bump (20 -> 21, 10.2.5 -> 10.2.6), `ratingkit` from RatingKit-Android `c7509a0`. `:app:testDebugUnitTest :app:bundleRelease`: 193 tests, 0 failures, 0 skipped.
+- AAB 14,495,214 bytes, sha256 `ec1467970fbc4e6d4d1b609b19c2e49b2546965afebbdb6399fd986eb034d1fd` (Play reported the same). Signing certificate SHA-256 ED:D1:37:83:69:02:CD:88:8B:BF:97:4D:E4:BC:68:11:58:73:BC:A7:DB:F6:66:A3:CF:4D:86:AB:C8:75:52:F7 (upload key). Manifest: versionCode 21, versionName 10.2.6.
+- Not verified: the app on a device (the unlock count needs a phone with Usage Access; claudevin #59 check left open).
 ## Android 10.2.5 (20) 2026-12-16: production completed 100% (raised by the release-approvals engine on its normal 48 h ladder)
 - Source: origin/main `25c4065`, tag `play/10.2.5-20`. AAB sha256 `96721b83cda35e7ff9bfe9c40a1d719d4ee739d044f9bdd8ae51245c079cc23e`. [ra-completed play/10.2.5-20]
 - Every step of the rollout (time at each fraction, gate results, who changed it) is in the release-approvals ledger on the Mac mini; the earlier entry for this versionCode below records the internal upload and its checks.
