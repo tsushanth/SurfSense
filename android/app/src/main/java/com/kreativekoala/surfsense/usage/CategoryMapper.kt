@@ -9,7 +9,8 @@ class CategoryMapper(
 ) {
     sealed interface Outcome {
         data class Mapped(val categories: Map<String, String>) : Outcome
-        data class Failed(val retryable: Boolean) : Outcome
+        /** [status] is the HTTP status when the server answered with an error, else null (offline, empty body). */
+        data class Failed(val retryable: Boolean, val status: Int? = null) : Outcome
     }
 
     suspend fun map(packages: List<String>): Outcome {
@@ -22,7 +23,7 @@ class CategoryMapper(
             }
             if (!response.isSuccessful) {
                 val code = response.code()
-                return Outcome.Failed(retryable = code == 429 || code >= 500)
+                return Outcome.Failed(retryable = code == 429 || code >= 500, status = code)
             }
             val body = response.body() ?: return Outcome.Failed(retryable = true)
             result.putAll(body)

@@ -32,7 +32,7 @@ class CategoryMapperTest {
     @Test fun retryableFailuresAre429Server5xxAndIo() = runBlocking {
         for (code in listOf(429, 500, 503)) {
             val m = CategoryMapper { Response.error(code, "".toResponseBody(null)) }
-            assertEquals(CategoryMapper.Outcome.Failed(retryable = true), m.map(pkgs(1)))
+            assertEquals(CategoryMapper.Outcome.Failed(retryable = true, status = code), m.map(pkgs(1)))
         }
         val io = CategoryMapper { throw IOException("offline") }
         assertEquals(CategoryMapper.Outcome.Failed(retryable = true), io.map(pkgs(1)))
@@ -41,7 +41,7 @@ class CategoryMapperTest {
     @Test fun clientErrorsAreNotRetryable() = runBlocking {
         for (code in listOf(400, 401, 403)) {
             val m = CategoryMapper { Response.error(code, "".toResponseBody(null)) }
-            assertEquals(CategoryMapper.Outcome.Failed(retryable = false), m.map(pkgs(1)))
+            assertEquals(CategoryMapper.Outcome.Failed(retryable = false, status = code), m.map(pkgs(1)))
         }
     }
 
