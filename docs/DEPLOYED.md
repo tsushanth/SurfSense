@@ -2,6 +2,9 @@
 
 Newest entries first. Backend deploys come from a clean worktree of origin/main.
 
+## Android 10.2.5 (20) 2026-12-16: production completed 100% (raised by the release-approvals engine on its normal 48 h ladder)
+- Source: origin/main `25c4065`, tag `play/10.2.5-20`. AAB sha256 `96721b83cda35e7ff9bfe9c40a1d719d4ee739d044f9bdd8ae51245c079cc23e`. [ra-completed play/10.2.5-20]
+- Every step of the rollout (time at each fraction, gate results, who changed it) is in the release-approvals ledger on the Mac mini; the earlier entry for this versionCode below records the internal upload and its checks.
 ## Android 10.2.5 (20) 2026-12-16: production inProgress 20% (staged by the release-approvals engine; 10.2.4 (19) stays completed)
 - Source: origin/main `25c4065`, tag `play/10.2.5-20`. AAB sha256 `96721b83cda35e7ff9bfe9c40a1d719d4ee739d044f9bdd8ae51245c079cc23e`. [ra-staged play/10.2.5-20]
 - Every step of the rollout (time at each fraction, gate results, who changed it) is in the release-approvals ledger on the Mac mini; the earlier entry for this versionCode below records the internal upload and its checks.
