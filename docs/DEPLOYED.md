@@ -2,6 +2,11 @@
 
 Newest entries first. Backend deploys come from a clean worktree of origin/main.
 
+## 2026-12-18 Play store listing: en-US full description (committed)
+- Play store listing, en-US full description updated (committed). Prior text of every locale and the exact change: docs/play-listing-history/2026-12-18-before.json and 2026-12-18-change.md. No build or track change.
+- committed through the Android Publisher API on 2026-12-18 (edit 05889015587732553052, commit with changesInReviewBehavior=ERROR_IF_IN_REVIEW); en-US read back from Play equal to the new text, every other locale unchanged. Google reviews listing changes before the store shows them.
+- Only the main store listing's en-US fullDescription was written (one short-lived edit, nothing else in it). Custom store listings were not touched.
+
 ## Android 10.2.8 (23) 2026-12-18: production completed 100% (exit and check-in questions)
 - Contains (since `play/10.2.7-22`): #68 only (owner request 2026-12-18). Exit and check-in questions through UserSignalKit-Android: Settings > About > Send feedback (always opens); "Welcome back. What kept you away?" once after 14+ days away, 25 s into the session. Answers go to Supabase ScribeAI `app_lifecycle.feedback`, app `surfsense`, with no install id and no usage or account data. Off below Android 8 (the kit needs java.time); English only (i18n baseline accepted).
 - Source: origin/main `6b7ae254f4a65f0953e2bf533c929cf6ae52374b` (`android/` tree `8074e2a0f752724b00072db012a05f893ad865a0`, identical to the built branch), tag `play/10.2.8-23`. `:app:testDebugUnitTest :app:bundleRelease --no-build-cache`: 205 tests, 0 failures.
