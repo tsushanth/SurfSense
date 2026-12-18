@@ -143,6 +143,8 @@ fun SettingsScreen(
         Section(stringResource(R.string.section_about)) {
             ClickRow(stringResource(R.string.about), onClick = { showAbout = true })
             Hairline()
+            ClickRow("Send feedback", onClick = { com.kreativekoala.surfsense.feedback.ExitFeedback.onSettingsFeedback(context) })
+            Hairline()
             ValueRow(stringResource(R.string.version), versionName)
             Hairline()
             LinkRow(stringResource(R.string.privacy_policy_label), Config.privacyPolicyURL)

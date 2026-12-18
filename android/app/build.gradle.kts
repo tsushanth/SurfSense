@@ -12,8 +12,11 @@ android {
         applicationId = "com.kreativekoala.surfsense"
         minSdk = 24
         targetSdk = 36
-        versionCode = 22
-        versionName = "10.2.7"
+        versionCode = 23
+        versionName = "10.2.8"
+        // Exit and check-in questions (feedback/ExitFeedback.kt): the per-app key for the lifecycle server. Blank = nothing is sent.
+        // Release: ORG_GRADLE_PROJECT_exitFeedbackKey="$(security find-generic-password -s LIFECYCLE_KEY_SURFSENSE -a app-lifecycle -w)"
+        buildConfigField("String", "EXIT_FEEDBACK_KEY", "\"${(project.findProperty("exitFeedbackKey") as String?) ?: ""}\"")
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
@@ -71,6 +74,8 @@ android {
 }
 
 dependencies {
+    // UserSignalKit: the exit and check-in questions (feedback/ExitFeedback.kt)
+    implementation(project(":usersignal"))
     implementation(project(":ratingkit"))
     // AndroidX Core
     implementation(libs.androidx.core.ktx)
@@ -126,4 +131,12 @@ dependencies {
     androidTestImplementation(libs.androidx.ui.test.junit4)
     debugImplementation(libs.androidx.ui.tooling)
     debugImplementation(libs.androidx.ui.test.manifest)
+}
+
+// A release bundle without the exit-feedback key would ship the questions switched off: refuse to build it.
+val exitFeedbackKeyForRelease = (project.findProperty("exitFeedbackKey") as String?).orEmpty()
+tasks.matching { it.name == "bundleRelease" }.configureEach {
+    doFirst {
+        if (exitFeedbackKeyForRelease.isBlank()) throw GradleException("exitFeedbackKey is not set (Keychain LIFECYCLE_KEY_SURFSENSE, account app-lifecycle)")
+    }
 }
