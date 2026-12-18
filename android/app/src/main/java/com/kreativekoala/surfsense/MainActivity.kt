@@ -24,6 +24,8 @@ class MainActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         if (savedInstanceState == null) com.kreativekoala.ratingkit.RatingKit.trackAppOpen(this) // records the first launch; never asks
+        // "What kept you away?" after 14+ days away (asked once, dismissible).
+        if (savedInstanceState == null) com.kreativekoala.surfsense.feedback.ExitFeedback.onColdStart(this)
 
         viewModel = ViewModelProvider(this)[MainViewModel::class.java]
 
@@ -35,6 +37,7 @@ class MainActivity : AppCompatActivity() {
         setContent {
             SurfSenseTheme {
                 SurfSenseApp(viewModel = viewModel)
+                com.kreativekoala.surfsense.feedback.ExitFeedbackHost()
             }
         }
     }
@@ -51,6 +54,16 @@ class MainActivity : AppCompatActivity() {
             .setNegativeButton(R.string.usage_access_not_now) { _, _ -> viewModel.declineUsageAccess() }
             .setOnCancelListener { viewModel.declineUsageAccess() }
             .show()
+    }
+
+    override fun onResume() {
+        super.onResume()
+        com.kreativekoala.surfsense.feedback.ExitFeedback.onVisible(this, true)
+    }
+
+    override fun onPause() {
+        com.kreativekoala.surfsense.feedback.ExitFeedback.onVisible(this, false)
+        super.onPause()
     }
 
     override fun onDestroy() {
