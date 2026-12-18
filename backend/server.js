@@ -227,7 +227,7 @@ app.post('/register-client', async (req, res) => {
                     .update({ last_active: new Date().toISOString(), api_key_hash: apiKeyHash })
                     .eq('client_id', clientId);
 
-                logger.info({ clientId }, 'Generated API key for pre-existing client');
+                logger.info('Generated API key for pre-existing client');
 
                 return res.json({
                     success: true,
@@ -279,7 +279,7 @@ app.post('/register-client', async (req, res) => {
 
         if (insertError) throw insertError;
 
-        logger.info({ clientId, clientType: resolvedType }, 'New client registered');
+        logger.info({ clientType: resolvedType }, 'New client registered');
 
         return res.status(201).json({
             success: true,
@@ -294,7 +294,7 @@ app.post('/register-client', async (req, res) => {
         });
 
     } catch (error) {
-        logger.error({ err: error.message, clientId: req.body?.clientId }, 'Client registration error');
+        logger.error({ err: error.message }, 'Client registration error');
         reportRouteError(req, error);
         res.status(500).json({ error: 'Failed to register client' });
     }
@@ -339,7 +339,7 @@ app.get('/client/:id', async (req, res) => {
 
             if (insertError) throw insertError;
 
-            logger.info({ clientId: id, clientType: resolvedType }, 'New client registered via legacy endpoint');
+            logger.info({ clientType: resolvedType }, 'New client registered via legacy endpoint');
 
             return res.status(201).json({
                 success: true,
@@ -364,7 +364,7 @@ app.get('/client/:id', async (req, res) => {
                 .update({ last_active: new Date().toISOString(), api_key_hash: apiKeyHash })
                 .eq('client_id', id);
 
-            logger.info({ clientId: id }, 'Generated API key for pre-existing client via legacy endpoint');
+            logger.info('Generated API key for pre-existing client via legacy endpoint');
 
             return res.json({
                 success: true,
@@ -389,7 +389,7 @@ app.get('/client/:id', async (req, res) => {
         });
 
     } catch (error) {
-        logger.error({ err: error.message, clientId: req.params.id }, 'Client fetch error');
+        logger.error({ err: error.message }, 'Client fetch error');
         reportRouteError(req, error);
         res.status(500).json({ error: 'Failed to fetch client data' });
     }
@@ -493,7 +493,7 @@ app.post('/submit-category-summary', authenticateClient, async (req, res) => {
         await touchLastActive(supabase, req.clientId, logger);
         res.json({ status: 'success' });
     } catch (err) {
-        logger.error({ err: err.message, userId }, 'Failed to submit category summary');
+        logger.error({ err: err.message }, 'Failed to submit category summary');
         reportRouteError(req, err);
         res.status(500).json({ error: 'Failed to save summary' });
     }
@@ -533,7 +533,7 @@ app.get('/get-summary-history', authenticateClient, async (req, res) => {
             summary: data.summary
         }]);
     } catch (err) {
-        logger.error({ err: err.message, userId, day }, 'Failed to fetch summary history');
+        logger.error({ err: err.message, day }, 'Failed to fetch summary history');
         reportRouteError(req, err);
         res.status(500).json({ error: 'Failed to retrieve summary data' });
     }
@@ -576,7 +576,7 @@ app.post('/track-usage', authenticateClient, async (req, res) => {
         await touchLastActive(supabase, req.clientId, logger);
         res.json({ status: 'success', userId });
     } catch (error) {
-        logger.error({ err: error.message, userId }, 'Failed to track usage');
+        logger.error({ err: error.message }, 'Failed to track usage');
         reportRouteError(req, error);
         res.status(500).json({ error: 'Failed to track usage' });
     }
@@ -604,7 +604,7 @@ app.get('/usage', authenticateClient, async (req, res) => {
             id: data.tracking_id
         });
     } catch (error) {
-        logger.error({ err: error.message, clientId: req.clientId }, 'Failed to fetch usage');
+        logger.error({ err: error.message }, 'Failed to fetch usage');
         reportRouteError(req, error);
         res.status(500).json({ error: 'Failed to retrieve usage data' });
     }
@@ -704,7 +704,7 @@ app.get('/get-linked-clients', authenticateClient, async (req, res) => {
             }
         });
     } catch (error) {
-        logger.error({ err: error.message, clientId: req.query.clientId }, 'Failed to fetch linked clients');
+        logger.error({ err: error.message }, 'Failed to fetch linked clients');
         reportRouteError(req, error);
         res.status(500).json({ success: false, error: 'Failed to fetch linked clients' });
     }

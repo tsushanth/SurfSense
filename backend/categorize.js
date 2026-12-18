@@ -23,7 +23,7 @@ export function createCategorizer({ cache, local, curatedPackage, patternPackage
         try {
             return await cache.get(key);
         } catch (err) {
-            logger.warn({ key, err: err.message }, 'category cache read failed');
+            logger.warn({ err: err.message }, 'category cache read failed');
             return null;
         }
     }
@@ -32,7 +32,7 @@ export function createCategorizer({ cache, local, curatedPackage, patternPackage
         try {
             await cache.set(key, category);
         } catch (err) {
-            logger.warn({ key, err: err.message }, 'category cache write failed');
+            logger.warn({ err: err.message }, 'category cache write failed');
         }
     }
 
@@ -53,7 +53,7 @@ export function createCategorizer({ cache, local, curatedPackage, patternPackage
         try {
             result = await play(key);
         } catch (err) {
-            logger.warn({ key, err: err.message }, 'play lookup threw');
+            logger.warn({ err: err.message }, 'play lookup threw');
             return pattern(key) || 'Other';
         }
 
