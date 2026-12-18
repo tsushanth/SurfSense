@@ -46,6 +46,7 @@ class UsageSummaryWorker(appContext: Context, workerParams: WorkerParameters) :
             throw e
         } catch (e: Exception) {
             Timber.e(e, "Usage sync crashed")
+            FailureReports.report("Usage sync", e)
             if (runAttemptCount < MAX_RETRIES) Result.retry() else Result.failure()
         }
     }

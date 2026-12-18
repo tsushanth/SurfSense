@@ -36,6 +36,8 @@ object ApiClient {
             .connectTimeout(Config.CONNECT_TIMEOUT, TimeUnit.SECONDS)
             .readTimeout(Config.READ_TIMEOUT, TimeUnit.SECONDS)
             .writeTimeout(Config.WRITE_TIMEOUT, TimeUnit.SECONDS)
+        // Outermost, so a 5xx is reported once, after the retries.
+        clientBuilder.addInterceptor(FailureReporterInterceptor())
         clientBuilder.addInterceptor(RetryInterceptor())
         if (Config.ENABLE_NETWORK_LOGGING) {
             clientBuilder.addInterceptor(loggingInterceptor())
@@ -73,6 +75,9 @@ object ApiClient {
             .connectTimeout(Config.CONNECT_TIMEOUT, TimeUnit.SECONDS)
             .readTimeout(Config.READ_TIMEOUT, TimeUnit.SECONDS)
             .writeTimeout(Config.WRITE_TIMEOUT, TimeUnit.SECONDS)
+
+        // Outermost, so a 5xx is reported once, after the retries.
+        clientBuilder.addInterceptor(FailureReporterInterceptor())
 
         // Auth interceptor: attach the current API key (read per request, so a fresh key is picked up)
         clientBuilder.addInterceptor { chain ->

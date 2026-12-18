@@ -173,5 +173,8 @@ data class UsageAccessRefusedRequest(
     @SerializedName("android")
     val android: String,
     @SerializedName("appVersion")
-    val appVersion: String
+    val appVersion: String,
+    /** true on Firebase Test Lab / Play pre-launch devices, else null (Gson leaves nulls out). The backend does not read it yet. */
+    @SerializedName("test_lab")
+    val testLab: Boolean? = null,
 )
