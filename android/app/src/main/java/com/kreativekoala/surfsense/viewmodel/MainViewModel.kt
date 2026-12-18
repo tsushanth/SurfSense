@@ -45,6 +45,8 @@ import com.kreativekoala.surfsense.usage.AccessRefusal
 import com.kreativekoala.surfsense.usage.UsageAccessReports
 import com.kreativekoala.surfsense.UsageAccessRefusedRequest
 import com.kreativekoala.surfsense.BuildConfig
+import com.kreativekoala.surfsense.FailureReporter
+import com.kreativekoala.surfsense.FailureReports
 import android.content.Context
 import android.os.Build
 import com.kreativekoala.surfsense.usage.UsageCollector
@@ -155,7 +157,10 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     private val accessReports by lazy {
         UsageAccessReports(UsageAccessReports.PrefsStore(application)) { reason ->
             Identity.registrar().ensureRegistered() && apiService.reportUsageAccessRefused(
-                UsageAccessRefusedRequest(reason, "${Build.MANUFACTURER} ${Build.MODEL}", Build.VERSION.RELEASE.orEmpty(), BuildConfig.VERSION_NAME)
+                UsageAccessRefusedRequest(
+                    reason, "${Build.MANUFACTURER} ${Build.MODEL}", Build.VERSION.RELEASE.orEmpty(), BuildConfig.VERSION_NAME,
+                    testLab = if (FailureReporter.isTestLab(application)) true else null,
+                )
             ).isSuccessful
         }
     }
@@ -200,6 +205,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
             Identity.registrar().ensureRegistered()
         } catch (e: Exception) {
             Timber.e(e, "Device registration failed")
+            FailureReports.report("Register device", e)
         }
     }
 
@@ -312,6 +318,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
                 throw e
             } catch (e: Exception) {
                 Timber.e(e, "Error refreshing data")
+                FailureReports.report("Load Today", e)
                 _uiState.value = _uiState.value.copy(
                     isLoading = false,
                     todayLoaded = true,
@@ -536,6 +543,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
                 throw e
             } catch (e: Exception) {
                 Timber.e(e, "Export load failed")
+                FailureReports.report("Export load", e)
                 ExportState(outcome = ExportOutcome.LoadFailed)
             }
             _uiState.update { it.copy(export = next) }
@@ -564,6 +572,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
                     true
                 } catch (e: Exception) {
                     Timber.e(e, "Export write failed")
+                    FailureReports.report("Export save", e, network = false)
                     false
                 }
             }
@@ -597,6 +606,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
                         UsageCollector(app).todayApps().take(APPS_SHOWN)
                     } catch (e: Exception) {
                         Timber.e(e, "Reading app usage failed")
+                        FailureReports.report("Read app usage", e)
                         emptyList()
                     }
                 } else emptyList()

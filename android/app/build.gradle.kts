@@ -12,8 +12,8 @@ android {
         applicationId = "com.kreativekoala.surfsense"
         minSdk = 24
         targetSdk = 36
-        versionCode = 21
-        versionName = "10.2.6"
+        versionCode = 22
+        versionName = "10.2.7"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
