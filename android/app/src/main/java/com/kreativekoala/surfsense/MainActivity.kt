@@ -13,6 +13,7 @@ import androidx.work.PeriodicWorkRequestBuilder
 import androidx.work.WorkManager
 import com.kreativekoala.surfsense.ui.SurfSenseApp
 import com.kreativekoala.surfsense.ui.theme.SurfSenseTheme
+import com.kreativekoala.surfsense.update.InAppUpdater
 import com.kreativekoala.surfsense.viewmodel.MainViewModel
 import java.util.concurrent.TimeUnit
 
@@ -20,12 +21,14 @@ class MainActivity : AppCompatActivity() {
 
     private var usageAccessDialog: androidx.appcompat.app.AlertDialog? = null
     private lateinit var viewModel: MainViewModel
+    private lateinit var inAppUpdater: InAppUpdater
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         if (savedInstanceState == null) com.kreativekoala.ratingkit.RatingKit.trackAppOpen(this) // records the first launch; never asks
 
         viewModel = ViewModelProvider(this)[MainViewModel::class.java]
+        inAppUpdater = InAppUpdater(this, canInterrupt = ::isGoodMomentForUpdatePrompt)
 
         if (savedInstanceState == null) requestUsageAccessPermission()
         schedulePeriodicWork()
@@ -53,7 +56,25 @@ class MainActivity : AppCompatActivity() {
             .show()
     }
 
+    override fun onResume() {
+        super.onResume()
+        inAppUpdater.onResume()
+    }
+
+    override fun onPause() {
+        inAppUpdater.onPause()
+        super.onPause()
+    }
+
+    /** No update prompt while the usage-access dialog is up, a device-linking request is running, or a CSV export is being prepared. */
+    private fun isGoodMomentForUpdatePrompt(): Boolean {
+        if (usageAccessDialog?.isShowing == true) return false
+        val state = viewModel.uiState.value
+        return !state.isLinking && !state.export.preparing && !state.export.pickerRequested
+    }
+
     override fun onDestroy() {
+        inAppUpdater.onDestroy()
         usageAccessDialog?.dismiss()
         usageAccessDialog = null
         super.onDestroy()
