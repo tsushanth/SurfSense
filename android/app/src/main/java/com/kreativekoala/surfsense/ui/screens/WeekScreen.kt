@@ -53,7 +53,7 @@ import kotlin.math.abs
 
 /** This week (the 7 days ending today) against the 7 days before, every device combined. */
 @Composable
-fun WeekScreen(week: WeekState, onLoad: () -> Unit, modifier: Modifier = Modifier) {
+fun WeekScreen(week: WeekState, onLoad: () -> Unit, modifier: Modifier = Modifier, dailyGoalMinutes: Int = 0) {
     LaunchedEffect(Unit) { if (!week.loaded && !week.loading) onLoad() }
     val view = week.view
     // Selected column index; null shows the whole week. Resets when the week data reloads.
@@ -73,7 +73,7 @@ fun WeekScreen(week: WeekState, onLoad: () -> Unit, modifier: Modifier = Modifie
             return@LazyColumn
         }
 
-        item { WeekHeader(view, showSummary = week.failedDays == 0) }
+        item { WeekHeader(view, showSummary = week.failedDays == 0, dailyGoalMinutes) }
         // Hidden while some days failed to load, like the summary: partial numbers should not be shared.
         if (view.comparison.thisWeekSeconds > 0 && week.failedDays == 0) item { ShareWeekButton(view) }
         if (view.comparison.thisWeekSeconds == 0) {
@@ -150,7 +150,7 @@ fun WeekScreen(week: WeekState, onLoad: () -> Unit, modifier: Modifier = Modifie
 }
 
 @Composable
-private fun WeekHeader(view: WeekView, showSummary: Boolean) {
+private fun WeekHeader(view: WeekView, showSummary: Boolean, dailyGoalMinutes: Int) {
     val c = view.comparison
     val duration = formatDuration(c.thisWeekSeconds)
     Text(
@@ -167,6 +167,15 @@ private fun WeekHeader(view: WeekView, showSummary: Boolean) {
                 formatDuration(average),
                 WeekModel.weekdayName(busiest.date, Locale.getDefault()),
             ),
+            style = MaterialTheme.typography.bodyMedium,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            modifier = Modifier.padding(top = 4.dp),
+        )
+    }
+    val withinGoal = WeekModel.daysWithinGoal(view.days, dailyGoalMinutes)
+    if (showSummary && withinGoal != null) {
+        Text(
+            stringResource(R.string.week_goal_days, withinGoal.first, withinGoal.second),
             style = MaterialTheme.typography.bodyMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             modifier = Modifier.padding(top = 4.dp),

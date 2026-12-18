@@ -124,6 +124,7 @@
     <string name="week_same">Ugyanannyi, mint a múlt héten</string>
     <string name="week_ghost_legend">A körvonalak a múlt heti ugyanazon napot mutatják.</string>
     <string name="week_average_busiest">Kb. napi %1$s · a legtöbb: %2$s</string>
+    <string name="week_goal_days">%2$d napból %1$d napon a célon belül</string>
     <string name="week_empty">Az elmúlt 7 napban semmi nincs rögzítve.</string>
     <string name="week_share">A hét megosztása</string>
     <string name="week_share_text">A hetem (%1$s): összesen %2$s, naponta kb. %3$s</string>
