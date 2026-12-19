@@ -6,6 +6,7 @@ import { createTracker } from './lib/tracker.js';
 import { flushDirty } from './lib/sync.js';
 import { localDate } from './lib/dates.js';
 import { ACTIONS } from './lib/messages.js';
+import './uninstall-url.js'; // uninstall survey URL (kreativekoala.llc/uninstalled), set on install/update and startup
 
 const ALARM = 'tick';
 const FLUSH_INTERVAL_MS = 5 * 60 * 1000;
