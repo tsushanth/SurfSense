@@ -7,6 +7,10 @@ import java.util.Locale
 
 /** At most one rating "moment" per calendar day, however often Today or Week is opened. */
 object RatingMoments {
+    /** Where "Enjoying SurfSense?" was offered (sent with every answer and event). */
+    const val PLACEMENT_TODAY = "today"
+    const val PLACEMENT_WEEK = "week"
+
     private const val PREFS = "surfsense_rating"
     private const val KEY_LAST_DAY = "last_moment_day"
 

@@ -226,10 +226,16 @@ object ExitFeedback {
         flushAsync()
     }
 
+    /** True once the "What kept you away?" check-in was granted in this process ("Enjoying SurfSense?" then stays away). */
+    @Volatile var returnPromptThisProcess = false
+        private set
+
     private fun tryReturn() {
         if (!returnDue || !visible) return
+        // One automatic question per session: not after "Enjoying SurfSense?" (or another portfolio prompt) showed.
+        if (com.kreativekoala.ratingkit.RatingKit.otherPromptShownThisSession()) return
         when (val r = request(TRIGGER_RETURN, FormFamily.RETURN, Origin.AUTOMATIC)) {
-            is PromptResult.Granted -> returnDue = false
+            is PromptResult.Granted -> { returnDue = false; returnPromptThisProcess = true }
             is PromptResult.Denied -> if (r.reason !in TRANSIENT) returnDue = false
             null -> returnDue = false
         }
