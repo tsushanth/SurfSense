@@ -442,3 +442,9 @@ document.getElementById("refreshButton").addEventListener("click", async () => {
   renderTopSites();
   renderAllDeviceCharts();
 });
+
+// Rating card or "Enjoying SurfSense?" question (kk-rate.js, loaded by popup.html): due only after finished days of tracking reached
+// the backend (background.js countFinishedDays). The "Rate us" link is permanent, at the bottom.
+const KKR = { id: 'nlgjllhhcmkejpegdiocdekhdimbfehe', name: 'SurfSense', placement: 'popup_after_success' };
+globalThis.KKRate.mount(document.getElementById('kkr'), KKR);
+globalThis.KKRate.rateLink(document.getElementById('kkr-footer'), KKR);
