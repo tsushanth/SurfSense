@@ -1,5 +1,6 @@
 package com.kreativekoala.surfsense.ui.screens
 
+import com.kreativekoala.surfsense.RatingMoments
 import android.content.Intent
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
@@ -60,7 +61,7 @@ fun WeekScreen(week: WeekState, onLoad: () -> Unit, modifier: Modifier = Modifie
     var selected by rememberSaveable(view) { mutableStateOf<Int?>(null) }
 
     // Ratings: the user is looking at a real week of their own data. A failed day load silences the ask for a while.
-    RatingMomentWhenSeen(hasData = (view?.comparison?.thisWeekSeconds ?: 0) > 0, failed = week.failedDays > 0)
+    RatingMomentWhenSeen(hasData = (view?.comparison?.thisWeekSeconds ?: 0) > 0, failed = week.failedDays > 0, placement = RatingMoments.PLACEMENT_WEEK)
 
     LazyColumn(
         modifier.fillMaxSize(),

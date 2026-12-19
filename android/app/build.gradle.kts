@@ -12,8 +12,8 @@ android {
         applicationId = "com.kreativekoala.surfsense"
         minSdk = 24
         targetSdk = 36
-        versionCode = 23
-        versionName = "10.2.8"
+        versionCode = 24
+        versionName = "10.2.9"
         // Exit and check-in questions (feedback/ExitFeedback.kt): the per-app key for the lifecycle server. Blank = nothing is sent.
         // Release: ORG_GRADLE_PROJECT_exitFeedbackKey="$(security find-generic-password -s LIFECYCLE_KEY_SURFSENSE -a app-lifecycle -w)"
         buildConfigField("String", "EXIT_FEEDBACK_KEY", "\"${(project.findProperty("exitFeedbackKey") as String?) ?: ""}\"")
@@ -77,6 +77,7 @@ dependencies {
     // UserSignalKit: the exit and check-in questions (feedback/ExitFeedback.kt)
     implementation(project(":usersignal"))
     implementation(project(":ratingkit"))
+    implementation(project(":enjoy"))
     // AndroidX Core
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.appcompat)

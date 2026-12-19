@@ -1,5 +1,6 @@
 package com.kreativekoala.surfsense.ui.screens
 
+import com.kreativekoala.surfsense.RatingMoments
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
@@ -89,6 +90,7 @@ fun TodayScreen(
         hasData = state.todayLoaded && !state.isLoading && state.usageAccessGranted && TodayModel.hasAnyData(devices) &&
             sheetPkg == null,
         failed = state.error != null,
+        placement = RatingMoments.PLACEMENT_TODAY,
     )
 
     LazyColumn(
