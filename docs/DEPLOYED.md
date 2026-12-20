@@ -1,5 +1,12 @@
 # Deployed state
 
+## 2026-12-19 Android 10.2.9 (24) submitted to Play production
+
+- Full rollout requested with ERROR_IF_IN_REVIEW. The production track returned completed for build 24. Google review and storefront availability are separate.
+- In-app feedback question from #73, commit `9bf03368ef`, tag `play/10.2.9-24`.
+- Bundle SHA-256 `c64d1dbabf1e33f4618da69eb9018c2338c6132cc64b50fb8a6e0a4b5a7e4cac`.
+- Signed release launched on the emulator. Isolated S22 today feedback verified, deleted by ID, zero remaining.
+
 Newest entries first. Backend deploys come from a clean worktree of origin/main.
 
 ## 2026-12-18 Play store listing: en-US full description (committed)
