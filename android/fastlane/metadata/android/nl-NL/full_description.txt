@@ -1,0 +1,34 @@
+SurfSense - Schermtijd- en browserfocustracker
+
+Waar is je dag gebleven? SurfSense laat zien waar je tijd op je telefoon en in je browser naartoe gaat, zodat je patronen herkent en echte focusgewoontes opbouwt.
+
+Gemaakt voor:
+• Kenniswerkers die worstelen met de gewoonte om steeds van tabblad te wisselen
+• Studenten met ADHD die uren verliezen aan YouTube en social media
+• Thuiswerkers die merken dat hun dag verdampt zonder resultaat
+• Iedereen die wil weten waar zijn of haar aandacht echt naartoe gaat
+
+Wat je kunt doen
+• Vandaag bekijken: hoe lang je je telefoon hebt gebruikt en in welke apps je die tijd hebt doorgebracht, gegroepeerd in categorieën.
+• Weken vergelijken: de weekweergave toont elke dag naast dezelfde dag van vorige week.
+• Categorieën aanpassen: tik op een app om de categorie te wijzigen als de automatische categorie niet klopt.
+• Apparaten koppelen: maak een code op het ene apparaat, voer die in op een ander apparaat en bekijk telefoon- en browsertijd samen. Verwijder een apparaat wanneer je maar wilt.
+• Je browser bijhouden: de Chrome-extensie sorteert de websites die je bezoekt in categorieën zoals Social media, Werk, Nieuws, Onderwijs en Entertainment.
+• Je gegevens exporteren: sla de laatste 30 dagen van al je apparaten op als CSV-bestand.
+
+ADHD-vriendelijk ontwerp
+• Visuele rapporten die aandachtspatronen duidelijk maken
+• Categoriseren zonder oordeel: je ziet feiten, geen "je doet het slecht"
+
+Wat we verzamelen
+SurfSense verstuurt wel enkele gegevens naar onze server om je rapporten te maken.
+- Browserextensie: de domeinen van de websites die je bezoekt (alleen het domein, niet het volledige paginaadres of de inhoud van de pagina) worden verstuurd zodat ze in categorieën zoals Social media of Nieuws kunnen worden gesorteerd.
+- Android-app: als je Toegang tot gebruiksgegevens aanzet, leest de app hoe lang elke app op je telefoon vandaag open is geweest en verstuurt de app-ID's (pakketnamen) zodat ze in categorieën kunnen worden gesorteerd.
+- Je dagtotalen per categorie worden opgeslagen onder een willekeurige ID en de naam van je apparaat, zodat je andere apparaten ze kunnen tonen. SurfSense vraagt niet om je naam of e-mailadres.
+
+Zo werkt het:
+1. Installeer SurfSense op je telefoon en geef Toegang tot gebruiksgegevens
+2. Optioneel: installeer de browserextensie op je computer
+3. Koppel apparaten met een eenmalige code en bekijk je activiteitenrapporten
+
+Stop met gissen waar je tijd blijft. Zie het.

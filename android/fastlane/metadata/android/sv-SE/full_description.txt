@@ -1,0 +1,34 @@
+SurfSense - Skärmtid och fokusspårare för webbläsaren
+
+Vart tog dagen vägen? SurfSense visar vart din tid på mobilen och i webbläsaren går, så att du kan upptäcka mönster och bygga riktiga fokusvanor.
+
+Byggd för:
+• Kunskapsarbetare som kämpar mot vanan att hoppa mellan flikar
+• Studenter med ADHD som tappar timmar till YouTube och sociala medier
+• Distansarbetare som märker att dagen försvinner utan resultat
+• Alla som vill veta vart uppmärksamheten faktiskt tar vägen
+
+Det här kan du göra
+• Se idag: hur länge du har använt mobilen och i vilka appar du har lagt tiden, grupperat i kategorier.
+• Jämför veckor: en veckovy visar varje dag mot samma dag förra veckan.
+• Rätta kategorier: tryck på en app för att ändra dess kategori när den automatiska är fel.
+• Länka dina enheter: skapa en kod på en enhet, ange den på en annan och se mobil- och webbläsartid tillsammans. Ta bort en enhet när du vill.
+• Följ din webbläsare: Chrome-tillägget sorterar webbplatserna du besöker i kategorier som sociala medier, arbete, nyheter, utbildning och underhållning.
+• Exportera dina data: spara de senaste 30 dagarna från alla dina enheter som en CSV-fil.
+
+ADHD-vänlig design
+• Visuella rapporter som gör uppmärksamhetsmönster tydliga
+• Kategorisering utan dömande: se fakta, inte "du är dålig"
+
+Vad vi samlar in
+SurfSense skickar en del data till vår server för att bygga dina rapporter.
+- Webbläsartillägg: domänerna för de webbplatser du besöker (bara domänen, inte fullständiga sidadresser eller sidinnehåll) skickas så att de kan sorteras i kategorier som sociala medier eller nyheter.
+- Android-appen: om du aktiverar Åtkomst till användningsdata läser appen hur länge varje app på mobilen är öppen i dag och skickar app-ID:n (paketnamn) så att de kan sorteras i kategorier.
+- Dina dagliga tidssummor per kategori sparas under ett slumpmässigt ID och enhetens namn, så att dina andra enheter kan visa dem. SurfSense frågar inte efter ditt namn eller din e-postadress.
+
+Så fungerar det:
+1. Installera SurfSense på mobilen och tillåt åtkomst till användningsdata
+2. Valfritt: installera webbläsartillägget på datorn
+3. Länka enheter med en engångskod och se dina aktivitetsrapporter
+
+Sluta gissa vart tiden tar vägen. Se det.

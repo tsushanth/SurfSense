@@ -1,4 +1,4 @@
-SurfSense - Bildschirmzeit- und Fokus-Tracker für Handy und Browser
+SurfSense - Bildschirmzeit-Tracker: Handynutzung und Browser-Fokus im Blick
 
 Wo ist dein Tag geblieben? SurfSense zeigt dir, wohin die Zeit an Handy und Browser geht, damit du Muster erkennst und echte Fokus-Gewohnheiten aufbaust.
 

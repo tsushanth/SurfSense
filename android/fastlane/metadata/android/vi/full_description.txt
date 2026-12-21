@@ -1,0 +1,34 @@
+SurfSense - Theo dõi thời gian dùng màn hình và độ tập trung trên trình duyệt
+
+Một ngày của bạn trôi đi đâu? SurfSense cho bạn thấy thời gian dùng điện thoại và trình duyệt đi về đâu, để bạn nhận ra các quy luật và xây dựng thói quen tập trung thực sự.
+
+Dành cho:
+• Người làm việc trí óc đang vật lộn với thói quen chuyển tab liên tục
+• Sinh viên mắc ADHD mất hàng giờ cho YouTube và mạng xã hội
+• Người làm việc từ xa thấy ngày của mình tan biến mà không có thành quả
+• Bất kỳ ai muốn biết sự chú ý của mình thực sự đang đi đâu
+
+Bạn có thể làm gì
+• Xem hôm nay: bạn đã dùng điện thoại bao lâu và dành thời gian đó cho những ứng dụng nào, được nhóm theo danh mục.
+• So sánh các tuần: chế độ xem tuần cho thấy từng ngày so với cùng ngày của tuần trước.
+• Sửa danh mục: chạm vào một ứng dụng để đổi danh mục khi danh mục tự động bị sai.
+• Liên kết thiết bị: tạo mã trên một thiết bị, nhập vào thiết bị khác, rồi xem thời gian dùng điện thoại và trình duyệt cùng nhau. Bạn có thể xóa thiết bị bất cứ lúc nào.
+• Theo dõi trình duyệt: tiện ích mở rộng Chrome phân loại các trang web bạn truy cập vào những danh mục như Mạng xã hội, Công việc, Tin tức, Giáo dục và Giải trí.
+• Xuất dữ liệu: lưu 30 ngày gần nhất từ tất cả thiết bị của bạn dưới dạng tệp CSV.
+
+Thiết kế thân thiện với người mắc ADHD
+• Báo cáo trực quan giúp các quy luật chú ý hiện rõ
+• Phân loại không phán xét: bạn thấy sự thật, không phải "bạn tệ"
+
+Chúng tôi thu thập gì
+SurfSense có gửi một số dữ liệu đến máy chủ của chúng tôi để tạo báo cáo cho bạn.
+- Tiện ích mở rộng trình duyệt: tên miền của các trang web bạn truy cập (chỉ tên miền, không phải địa chỉ trang đầy đủ hay nội dung trang) được gửi đi để phân loại vào các danh mục như Mạng xã hội hoặc Tin tức.
+- Ứng dụng Android: nếu bạn bật Quyền truy cập dữ liệu sử dụng, ứng dụng sẽ đọc xem mỗi ứng dụng trên điện thoại được mở trong bao lâu hôm nay và gửi mã ứng dụng (tên gói) để phân loại vào các danh mục.
+- Tổng thời gian mỗi ngày theo từng danh mục được lưu dưới một ID ngẫu nhiên và tên thiết bị của bạn, để các thiết bị khác của bạn có thể hiển thị. SurfSense không yêu cầu tên hoặc email của bạn.
+
+Cách hoạt động:
+1. Cài SurfSense trên điện thoại và cho phép Quyền truy cập dữ liệu sử dụng
+2. Tùy chọn: cài tiện ích mở rộng trình duyệt trên máy tính
+3. Liên kết thiết bị bằng mã dùng một lần và xem báo cáo hoạt động của bạn
+
+Đừng đoán thời gian của bạn đi đâu nữa. Hãy nhìn thấy nó.

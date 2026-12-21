@@ -1,0 +1,34 @@
+SurfSense - Timp de ecran și focus în browser
+
+Unde ți-a dispărut ziua? SurfSense îți arată unde se duce timpul tău pe telefon și în browser, ca să observi tipare și să-ți construiești obiceiuri reale de concentrare.
+
+Creat pentru:
+• Persoane care lucrează cu informația și se luptă cu obiceiul de a schimba mereu filele
+• Studenți cu ADHD care pierd ore întregi pe YouTube și pe rețelele sociale
+• Angajați care lucrează de la distanță și văd cum li se evaporă ziua fără rezultate
+• Oricine vrea să știe unde se duce de fapt atenția sa
+
+Ce poți face
+• Vezi ziua de azi: cât timp ai folosit telefonul și în ce aplicații l-ai petrecut, grupate pe categorii.
+• Compară săptămânile: vizualizarea pe săptămână arată fiecare zi în comparație cu aceeași zi din săptămâna trecută.
+• Corectează categoriile: atinge o aplicație pentru a-i schimba categoria atunci când cea automată este greșită.
+• Leagă-ți dispozitivele: creează un cod pe un dispozitiv, introdu-l pe altul și vezi împreună timpul de pe telefon și din browser. Poți elimina un dispozitiv oricând.
+• Urmărește-ți browserul: extensia pentru Chrome sortează site-urile pe care le vizitezi în categorii precum Rețele sociale, Muncă, Știri, Educație și Divertisment.
+• Exportă-ți datele: salvează ultimele 30 de zile de pe toate dispozitivele tale ca fișier CSV.
+
+Design prietenos cu ADHD
+• Rapoarte vizuale care fac tiparele de atenție evidente
+• Categorisire fără judecată: vezi fapte, nu "ești slab"
+
+Ce colectăm
+SurfSense trimite unele date către serverul nostru pentru a-ți crea rapoartele.
+- Extensia de browser: sunt trimise domeniile site-urilor pe care le vizitezi (doar domeniul, nu adresele complete ale paginilor și nici conținutul lor), pentru a fi sortate în categorii precum Rețele sociale sau Știri.
+- Aplicația Android: dacă activezi Acces la date de utilizare, aplicația citește cât timp a fost deschisă azi fiecare aplicație de pe telefon și trimite ID-urile aplicațiilor (numele pachetelor), pentru a fi sortate în categorii.
+- Totalurile tale zilnice de timp pe categorii sunt stocate sub un ID aleatoriu și numele dispozitivului tău, astfel încât celelalte dispozitive ale tale să le poată afișa. SurfSense nu îți cere numele sau adresa de e-mail.
+
+Cum funcționează:
+1. Instalează SurfSense pe telefon și permite Acces la date de utilizare
+2. Opțional: instalează extensia de browser pe computer
+3. Leagă dispozitivele cu un cod unic și vezi rapoartele tale de activitate
+
+Nu mai ghici unde se duce timpul tău. Vezi-l.

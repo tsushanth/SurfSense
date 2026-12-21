@@ -1,0 +1,34 @@
+SurfSense - Pelacak Waktu Layar dan Fokus Browser
+
+Ke mana perginya hari Anda? SurfSense menunjukkan ke mana waktu ponsel dan browser Anda pergi, sehingga Anda bisa mengenali pola dan membangun kebiasaan fokus yang nyata.
+
+Dibuat Untuk:
+• Pekerja pengetahuan yang bergulat dengan kebiasaan berpindah-pindah tab
+• Pelajar dengan ADHD yang kehilangan berjam-jam di YouTube dan media sosial
+• Pekerja jarak jauh yang merasa harinya menguap tanpa hasil
+• Siapa pun yang ingin tahu ke mana perhatiannya sebenarnya tertuju
+
+Yang Bisa Anda Lakukan
+• Lihat hari ini: berapa lama Anda memakai ponsel dan di aplikasi apa waktu itu dihabiskan, dikelompokkan ke dalam kategori.
+• Bandingkan minggu: tampilan mingguan menunjukkan setiap hari dibandingkan dengan hari yang sama minggu lalu.
+• Perbaiki kategori: ketuk aplikasi untuk mengubah kategorinya saat kategori otomatis keliru.
+• Tautkan perangkat Anda: buat kode di satu perangkat, masukkan di perangkat lain, dan lihat waktu ponsel dan browser bersama-sama. Hapus perangkat kapan saja.
+• Lacak browser Anda: ekstensi Chrome mengelompokkan situs web yang Anda kunjungi ke dalam kategori seperti Media Sosial, Pekerjaan, Berita, Pendidikan, dan Hiburan.
+• Ekspor data Anda: simpan 30 hari terakhir dari semua perangkat Anda sebagai file CSV.
+
+Desain Ramah ADHD
+• Laporan visual yang membuat pola perhatian terlihat jelas
+• Pengategorian tanpa menghakimi: lihat fakta, bukan "Anda buruk"
+
+Data yang Kami Kumpulkan
+SurfSense memang mengirim sebagian data ke server kami untuk membuat laporan Anda.
+- Ekstensi browser: domain situs web yang Anda kunjungi (hanya domain, bukan alamat halaman lengkap atau isi halaman) dikirim agar bisa dikelompokkan ke dalam kategori seperti Media Sosial atau Berita.
+- Aplikasi Android: jika Anda mengaktifkan Akses penggunaan, aplikasi membaca berapa lama setiap aplikasi di ponsel Anda terbuka hari ini dan mengirim ID aplikasi (nama paket) agar bisa dikelompokkan ke dalam kategori.
+- Total waktu harian Anda per kategori disimpan dengan ID acak dan nama perangkat Anda, sehingga perangkat Anda yang lain bisa menampilkannya. SurfSense tidak meminta nama atau email Anda.
+
+Cara Kerjanya:
+1. Pasang SurfSense di ponsel Anda dan izinkan Akses penggunaan
+2. Opsional: pasang ekstensi browser di komputer Anda
+3. Tautkan perangkat dengan kode sekali pakai dan lihat laporan aktivitas Anda
+
+Berhenti menebak ke mana waktu Anda pergi. Lihatlah.

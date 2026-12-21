@@ -1,0 +1,34 @@
+SurfSense - Screen Time at Browser Focus Tracker
+
+Saan napunta ang araw mo? Ipinapakita ng SurfSense kung saan napupunta ang oras mo sa phone at browser, para makita mo ang mga pattern at makabuo ng tunay na focus habits.
+
+Para Sa:
+• Mga knowledge worker na nahihirapang tigilan ang pabalik-balik na pagpapalit ng tab
+• Mga estudyanteng may ADHD na nauubusan ng oras sa YouTube at social media
+• Mga remote worker na napapansing nauubos ang araw nila nang walang naisasagawa
+• Sinumang gustong malaman kung saan talaga napupunta ang atensyon nila
+
+Ano ang Magagawa Mo
+• Tingnan ang ngayon: gaano katagal mo ginamit ang phone mo at sa anong mga app napunta ang oras, naka-group sa mga kategorya.
+• Ihambing ang mga linggo: ipinapakita ng week view ang bawat araw kumpara sa parehong araw noong nakaraang linggo.
+• Itama ang mga kategorya: i-tap ang isang app para palitan ang kategorya nito kapag mali ang awtomatiko.
+• I-link ang mga device mo: gumawa ng code sa isang device, ilagay ito sa isa pa, at makita nang magkasama ang oras sa phone at browser. Mag-alis ng device anumang oras.
+• Subaybayan ang browser mo: inaayos ng Chrome extension ang mga website na binibisita mo sa mga kategorya tulad ng Social Media, Trabaho, Balita, Edukasyon, at Libangan.
+• I-export ang data mo: i-save ang huling 30 araw mula sa lahat ng device mo bilang CSV file.
+
+Disenyong Angkop sa ADHD
+• Mga visual na ulat na nagpapalinaw sa mga pattern ng atensyon
+• Pagkakategorya nang walang paghusga: katotohanan ang makikita mo, hindi "ang sama mo"
+
+Ano ang Kinokolekta Namin
+Nagpapadala ang SurfSense ng ilang data sa server namin para buuin ang mga ulat mo.
+- Browser extension: ipinapadala ang mga domain ng website na binibisita mo (domain lang, hindi ang buong address ng page o ang laman ng page) para maiayos sa mga kategorya tulad ng Social Media o Balita.
+- Android app: kung i-on mo ang Usage Access, binabasa ng app kung gaano katagal bukas ang bawat app sa phone mo ngayong araw at ipinapadala ang mga app ID (package name) para maiayos sa mga kategorya.
+- Ang mga kabuuang oras mo kada araw sa bawat kategorya ay naka-store sa ilalim ng random na ID at ng pangalan ng device mo, para maipakita ito ng iba mong device. Hindi hinihingi ng SurfSense ang pangalan o email mo.
+
+Paano Ito Gumagana:
+1. I-install ang SurfSense sa phone mo at payagan ang Usage Access
+2. Opsyonal: i-install ang browser extension sa computer mo
+3. I-link ang mga device gamit ang isang beses na code at tingnan ang mga ulat ng aktibidad mo
+
+Tigilan na ang paghula kung saan napupunta ang oras mo. Tingnan ito.

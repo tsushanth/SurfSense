@@ -1,0 +1,34 @@
+SurfSense - Ekran Süresi ve Tarayıcı Odak Takibi
+
+Gününüz nereye gitti? SurfSense, telefonunuzda ve tarayıcınızda geçirdiğiniz sürenin nereye gittiğini göstererek örüntüleri fark etmenize ve gerçek odaklanma alışkanlıkları oluşturmanıza yardımcı olur.
+
+Kimler İçin:
+• Sekmeler arasında geçiş yapma alışkanlığıyla mücadele eden bilgi çalışanları
+• YouTube ve sosyal medyada saatlerini kaybeden ADHD'li öğrenciler
+• Günün hiçbir çıktı üretmeden buharlaştığını fark eden uzaktan çalışanlar
+• Dikkatinin gerçekte nereye gittiğini bilmek isteyen herkes
+
+Neler Yapabilirsiniz
+• Bugünü görün: telefonunuzu ne kadar kullandığınızı ve bu süreyi hangi uygulamalarda geçirdiğinizi kategorilere ayrılmış şekilde görün.
+• Haftaları karşılaştırın: haftalık görünüm, her günü geçen haftanın aynı günüyle karşılaştırır.
+• Kategorileri düzeltin: otomatik kategori yanlış olduğunda, kategorisini değiştirmek için bir uygulamaya dokunun.
+• Cihazlarınızı bağlayın: bir cihazda kod oluşturun, başka bir cihazda girin ve telefon ile tarayıcı süresini birlikte görün. Dilediğiniz zaman bir cihazı kaldırın.
+• Tarayıcınızı takip edin: Chrome uzantısı, ziyaret ettiğiniz web sitelerini Sosyal Medya, İş, Haberler, Eğitim ve Eğlence gibi kategorilere ayırır.
+• Verilerinizi dışa aktarın: tüm cihazlarınızdaki son 30 günü CSV dosyası olarak kaydedin.
+
+ADHD Dostu Tasarım
+• Dikkat örüntülerini ortaya koyan görsel raporlar
+• Yargılamadan kategorilere ayırma: gerçekleri görün, "kötüsün" demeyin
+
+Neleri Topluyoruz
+SurfSense, raporlarınızı oluşturmak için sunucumuza bazı veriler gönderir.
+- Tarayıcı uzantısı: ziyaret ettiğiniz web sitelerinin alan adları (yalnızca alan adı; tam sayfa adresleri veya sayfa içeriği değil), Sosyal Medya veya Haberler gibi kategorilere ayrılabilmesi için gönderilir.
+- Android uygulaması: Kullanım erişimini açarsanız uygulama, telefonunuzdaki her uygulamanın bugün ne kadar süre açık kaldığını okur ve kategorilere ayrılabilmesi için uygulama kimliklerini (paket adlarını) gönderir.
+- Kategori başına günlük süre toplamlarınız, diğer cihazlarınız gösterebilsin diye rastgele bir kimlik ve cihazınızın adı altında saklanır. SurfSense adınızı veya e-posta adresinizi istemez.
+
+Nasıl Çalışır:
+1. SurfSense'i telefonunuza yükleyin ve Kullanım erişimine izin verin
+2. İsteğe bağlı: tarayıcı uzantısını bilgisayarınıza yükleyin
+3. Cihazları tek kullanımlık bir kodla bağlayın ve etkinlik raporlarınızı görün
+
+Zamanınızın nereye gittiğini tahmin etmeyi bırakın. Görün.
