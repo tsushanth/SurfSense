@@ -17,5 +17,7 @@ class SurfSenseApp : Application() {
         // "Enjoying SurfSense?" (RatingKit-Android :enjoy): answers go to kreativekoala.llc/api/feedback; never decides whether
         // Play's review card shows.
         com.kreativekoala.enjoy.Enjoy.init(this, com.kreativekoala.enjoy.Enjoy.Config(appName = getString(R.string.app_name)))
+        // Review card and "Enjoying?" events as id-free daily counters (app_lifecycle.prompt_counters): is the card ever reached?
+        com.kreativekoala.surfsense.feedback.RatingCounters.init(this)
     }
 }
