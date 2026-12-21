@@ -11,6 +11,8 @@ Built For:
 What You Can Do
 • See today: how long you used your phone and which apps you spent it in, grouped into categories.
 • Compare weeks: a week view shows each day against the same day last week.
+• Set a daily goal: pick a daily screen-time limit and watch your progress on the Today screen.
+• Leave apps out: exclude an app you do not want counted, and share a plain-text summary of your week.
 • Correct categories: tap an app to change its category when the automatic one is wrong.
 • Link your devices: create a code on one device, enter it on another, and see phone and browser time together. Remove a device whenever you like.
 • Track your browser: the Chrome extension sorts the websites you visit into categories like Social Media, Work, News, Education and Entertainment.
