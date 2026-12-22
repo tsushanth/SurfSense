@@ -89,7 +89,7 @@ fun TodayScreen(
     RatingMomentWhenSeen(
         hasData = state.todayLoaded && !state.isLoading && state.usageAccessGranted && TodayModel.hasAnyData(devices) &&
             sheetPkg == null,
-        failed = state.error != null,
+        failures = if (state.error != null) 1 else 0,
         placement = RatingMoments.PLACEMENT_TODAY,
     )
 

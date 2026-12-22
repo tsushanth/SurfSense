@@ -1,5 +1,6 @@
 package com.kreativekoala.surfsense
 
+import com.kreativekoala.ratingkit.RatingPolicy
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import java.io.File
@@ -28,5 +29,24 @@ class RatingWiringTest {
         for (p in listOf(RatingMoments.PLACEMENT_TODAY, RatingMoments.PLACEMENT_WEEK)) {
             assertTrue(p, Regex("[a-z0-9_]{1,40}").matches(p))
         }
+    }
+
+    /** 2026-12-22 audit: Week reported an error on every visit while any day in view had failed. Only a rise counts now. */
+    @Test fun onlyANewFailureSilencesTheAsk() {
+        assertTrue(RatingMoments.failureIsNew(0, 1))
+        assertTrue(RatingMoments.failureIsNew(1, 2))
+        assertTrue(!RatingMoments.failureIsNew(1, 1))
+        assertTrue(!RatingMoments.failureIsNew(2, 1))
+        assertTrue(!RatingMoments.failureIsNew(0, 0))
+        val effect = screen("RatingMomentWhenSeen.kt")
+        assertTrue(effect.contains("if (RatingMoments.isNewFailure(context, placement, failures)) RatingKit.reportError()"))
+        assertTrue(!effect.contains("if (failed) {"))
+    }
+
+    @Test fun cardNeedsOneDataDayAfterTheFirstDay() {
+        val now = 1_800_000_000_000L
+        val day = 86_400_000L
+        assertTrue(RatingPolicy.decide(RatingPolicy.State(firstOpenAt = now - day - 1, moments = 1), now, RATING_CONFIG, RatingPolicy.Trigger.MOMENT) == RatingPolicy.Decision.Ask)
+        assertTrue(RatingPolicy.decide(RatingPolicy.State(firstOpenAt = now - 60_000, moments = 1), now, RATING_CONFIG, RatingPolicy.Trigger.MOMENT) != RatingPolicy.Decision.Ask)
     }
 }
