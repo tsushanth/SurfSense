@@ -268,9 +268,9 @@ private fun EmptyToday(
     }
 }
 
-/** Shown above linked-device data when this phone itself is not being counted. */
+/** Shown above linked-device data (Today) and above the week (Week) when this phone itself is not being counted. */
 @Composable
-private fun UsageAccessNotice(stillOff: Boolean, onOpenUsageAccess: () -> Unit) {
+internal fun UsageAccessNotice(stillOff: Boolean, onOpenUsageAccess: () -> Unit) {
     Column(Modifier.padding(bottom = 16.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
         Text(
             stringResource(R.string.usage_access_off_notice),
