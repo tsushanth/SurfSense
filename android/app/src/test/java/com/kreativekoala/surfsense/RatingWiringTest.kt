@@ -1,5 +1,6 @@
 package com.kreativekoala.surfsense
 
+import com.kreativekoala.ratingkit.RatingPolicy
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import java.io.File
@@ -45,8 +46,7 @@ class RatingWiringTest {
     @Test fun cardNeedsOneDataDayAfterTheFirstDay() {
         val now = 1_800_000_000_000L
         val day = 86_400_000L
-        val p = com.kreativekoala.ratingkit.RatingPolicy
-        assertTrue(p.decide(p.State(firstOpenAt = now - day - 1, moments = 1), now, RATING_CONFIG, p.Trigger.MOMENT) == p.Decision.Ask)
-        assertTrue(p.decide(p.State(firstOpenAt = now - 60_000, moments = 1), now, RATING_CONFIG, p.Trigger.MOMENT) != p.Decision.Ask)
+        assertTrue(RatingPolicy.decide(RatingPolicy.State(firstOpenAt = now - day - 1, moments = 1), now, RATING_CONFIG, RatingPolicy.Trigger.MOMENT) == RatingPolicy.Decision.Ask)
+        assertTrue(RatingPolicy.decide(RatingPolicy.State(firstOpenAt = now - 60_000, moments = 1), now, RATING_CONFIG, RatingPolicy.Trigger.MOMENT) != RatingPolicy.Decision.Ask)
     }
 }
