@@ -29,4 +29,24 @@ class RatingWiringTest {
             assertTrue(p, Regex("[a-z0-9_]{1,40}").matches(p))
         }
     }
+
+    /** 2026-12-22 audit: Week reported an error on every visit while any day in view had failed. Only a rise counts now. */
+    @Test fun onlyANewFailureSilencesTheAsk() {
+        assertTrue(RatingMoments.failureIsNew(0, 1))
+        assertTrue(RatingMoments.failureIsNew(1, 2))
+        assertTrue(!RatingMoments.failureIsNew(1, 1))
+        assertTrue(!RatingMoments.failureIsNew(2, 1))
+        assertTrue(!RatingMoments.failureIsNew(0, 0))
+        val effect = screen("RatingMomentWhenSeen.kt")
+        assertTrue(effect.contains("if (RatingMoments.isNewFailure(context, placement, failures)) RatingKit.reportError()"))
+        assertTrue(!effect.contains("if (failed) {"))
+    }
+
+    @Test fun cardNeedsOneDataDayAfterTheFirstDay() {
+        val now = 1_800_000_000_000L
+        val day = 86_400_000L
+        val p = com.kreativekoala.ratingkit.RatingPolicy
+        assertTrue(p.decide(p.State(firstOpenAt = now - day - 1, moments = 1), now, RATING_CONFIG, p.Trigger.MOMENT) == p.Decision.Ask)
+        assertTrue(p.decide(p.State(firstOpenAt = now - 60_000, moments = 1), now, RATING_CONFIG, p.Trigger.MOMENT) != p.Decision.Ask)
+    }
 }

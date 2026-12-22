@@ -67,8 +67,8 @@ fun WeekScreen(
     // Selected column index; null shows the whole week. Resets when the week data reloads.
     var selected by rememberSaveable(view) { mutableStateOf<Int?>(null) }
 
-    // Ratings: the user is looking at a real week of their own data. A failed day load silences the ask for a while.
-    RatingMomentWhenSeen(hasData = (view?.comparison?.thisWeekSeconds ?: 0) > 0, failed = week.failedDays > 0, placement = RatingMoments.PLACEMENT_WEEK)
+    // Ratings: the user is looking at a real week of their own data. A newly failed day load silences the ask for a while.
+    RatingMomentWhenSeen(hasData = (view?.comparison?.thisWeekSeconds ?: 0) > 0, failures = week.failedDays, placement = RatingMoments.PLACEMENT_WEEK)
 
     LazyColumn(
         modifier.fillMaxSize(),

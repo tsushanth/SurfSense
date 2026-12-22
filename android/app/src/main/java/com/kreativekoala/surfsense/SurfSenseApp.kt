@@ -13,7 +13,7 @@ class SurfSenseApp : Application() {
         }
         com.kreativekoala.surfsense.identity.Identity.init(this)
         // Ratings (RatingKit v2): asked rarely, only after the user has looked at real usage data on several days; never at launch.
-        com.kreativekoala.ratingkit.RatingKit.init(this, appId = "surfsense")
+        com.kreativekoala.ratingkit.RatingKit.init(this, appId = "surfsense", config = RATING_CONFIG)
         // "Enjoying SurfSense?" (RatingKit-Android :enjoy): answers go to kreativekoala.llc/api/feedback; never decides whether
         // Play's review card shows.
         com.kreativekoala.enjoy.Enjoy.init(this, com.kreativekoala.enjoy.Enjoy.Config(appName = getString(R.string.app_name), replyEmail = "support@kreativekoala.llc"))
@@ -21,3 +21,10 @@ class SurfSenseApp : Application() {
         com.kreativekoala.surfsense.feedback.RatingCounters.init(this)
     }
 }
+
+/**
+ * Review card: 1 data day is enough once a day has passed since the first open (library default: 2 moments, 2 days). Moments
+ * are at most 1 a day, so in practice the ask comes on the 2nd day the person looks at their data, before "Enjoying
+ * SurfSense?" (3 days) can be due. Gaps (60, then 120 days), 3 lifetime asks and the error quiet period stay the defaults.
+ */
+val RATING_CONFIG = com.kreativekoala.ratingkit.RatingPolicy.Config(minMoments = 1, minDaysSinceFirstOpen = 1)
