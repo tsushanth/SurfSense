@@ -21,8 +21,10 @@ private const val RATING_DELAY_MS = 1_500L
  * RatingKit decides whether to ask (2 such days, the 2nd at least a day after the first open). [failures] (errors on the
  * screen) silence it for a while, but only when they are new (see [RatingMoments.isNewFailure]).
  *
- * The same day counts towards "Enjoying SurfSense?" (RatingKit-Android :enjoy, 3 days), offered right after the review ask
- * on the same calm screen ([placement]). It stays away if the review flow was requested or the "What kept you away?" check-in
+ * For "Enjoying SurfSense?" (RatingKit-Android :enjoy) every time real usage data is on screen is a success this session
+ * (not just the first of the day: the library needs one in the session and owns the rest of eligibility, from the first
+ * success, at most once per session, 14 days after Yes, 3 after No). It is offered right after the review ask on the same
+ * calm screen ([placement]). It stays away if the review flow was requested or the "What kept you away?" check-in
  * showed this session. Feedback only: the answer never decides whether Play's review card shows.
  */
 @Composable
@@ -35,10 +37,8 @@ internal fun RatingMomentWhenSeen(hasData: Boolean, failures: Int, placement: St
         val activity = context.findRatingActivity() ?: return@LaunchedEffect
         activity.lifecycle.repeatOnLifecycle(Lifecycle.State.RESUMED) {
             delay(RATING_DELAY_MS)
-            if (RatingMoments.markToday(context)) {
-                Enjoy.recordSuccess(context)
-                RatingKit.trackAction(activity)
-            }
+            if (RatingMoments.markToday(context)) RatingKit.trackAction(activity)
+            Enjoy.recordSuccess(context)
             if (!ExitFeedback.returnPromptThisProcess) Enjoy.maybeShow(activity, placement)
         }
     }

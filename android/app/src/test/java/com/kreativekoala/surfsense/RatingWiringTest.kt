@@ -49,4 +49,11 @@ class RatingWiringTest {
         assertTrue(RatingPolicy.decide(RatingPolicy.State(firstOpenAt = now - day - 1, moments = 1), now, RATING_CONFIG, RatingPolicy.Trigger.MOMENT) == RatingPolicy.Decision.Ask)
         assertTrue(RatingPolicy.decide(RatingPolicy.State(firstOpenAt = now - 60_000, moments = 1), now, RATING_CONFIG, RatingPolicy.Trigger.MOMENT) != RatingPolicy.Decision.Ask)
     }
+
+    /** Every time data settles on screen counts for "Enjoying?" (once a day only for the review card). */
+    @Test fun enjoySuccessRecordedEveryTimeDataIsSeen() {
+        val effect = screen("RatingMomentWhenSeen.kt")
+        assertTrue(effect.contains("if (RatingMoments.markToday(context)) RatingKit.trackAction(activity)\n            Enjoy.recordSuccess(context)"))
+        assertTrue(effect.indexOf("Enjoy.recordSuccess(context)") < effect.indexOf("Enjoy.maybeShow"))
+    }
 }
