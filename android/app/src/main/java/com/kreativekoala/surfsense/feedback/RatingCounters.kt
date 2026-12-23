@@ -32,12 +32,16 @@ object RatingCounters {
         is RatingEvent.MomentRecorded, is RatingEvent.Eligible, is RatingEvent.Blocked -> null
     }
 
-    /** (trigger, event) for a RatingKit-Android :enjoy event name, or null when it is not counted. */
-    fun forEnjoy(name: String): Pair<String, LifecycleEvent>? = when (name) {
+    /** (trigger, event) for a RatingKit-Android :enjoy event, or null when it is not counted. [params] carries `step` for enjoy_abandoned. */
+    fun forEnjoy(name: String, params: Map<String, String> = emptyMap()): Pair<String, LifecycleEvent>? = when (name) {
         "enjoy_prompt_shown" -> "enjoy" to LifecycleEvent.SHOWN
         "enjoy_yes" -> "enjoy_yes" to LifecycleEvent.ANSWERED
         "enjoy_no" -> "enjoy_no" to LifecycleEvent.ANSWERED
         "enjoy_dismissed" -> "enjoy" to LifecycleEvent.DISMISSED
+        "enjoy_skip" -> "enjoy_feedback" to LifecycleEvent.DISMISSED
+        "enjoy_feedback_sent" -> "enjoy_feedback_sent" to LifecycleEvent.ANSWERED
+        "enjoy_email_opened" -> "enjoy_email_opened" to LifecycleEvent.ANSWERED
+        "enjoy_abandoned" -> (if (params["step"] == "feedback") "enjoy_feedback" else "enjoy") to LifecycleEvent.IGNORED
         else -> null
     }
 
@@ -49,7 +53,7 @@ object RatingCounters {
         enabled = !BuildConfig.DEBUG && Build.VERSION.SDK_INT >= 26 && BuildConfig.EXIT_FEEDBACK_KEY.isNotBlank() &&
             !FailureReporter.isTestLab(context)
         com.kreativekoala.ratingkit.RatingKit.setEventListener { e -> forRating(e)?.let { send(it) } }
-        com.kreativekoala.enjoy.Enjoy.setEventListener { name, _ -> forEnjoy(name)?.let { send(it) } }
+        com.kreativekoala.enjoy.Enjoy.setEventListener { name, params -> forEnjoy(name, params)?.let { send(it) } }
     }
 
     private fun send(counter: Pair<String, LifecycleEvent>) {
