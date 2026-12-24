@@ -36,11 +36,13 @@ object FailureReporter {
     @Volatile private var version = ""
     @Volatile private var userRef: String? = null
     @Volatile private var testLab = false
+    @Volatile private var installer = ""
 
     fun init(context: Context, appName: String, ingestKey: String, versionName: String) {
         appCtx = context.applicationContext
         app = appName; key = ingestKey; version = versionName
         testLab = isTestLab(context)
+        installer = installerOf(context)
         flushPendingCrash()
         val previous = Thread.getDefaultUncaughtExceptionHandler()
         Thread.setDefaultUncaughtExceptionHandler { thread, t ->
@@ -64,6 +66,15 @@ object FailureReporter {
         userRef = ref?.takeIf { Regex("^[A-Za-z0-9._-]{8,64}$").matches(it) }
     }
 
+    /** The store that installed this app ("com.android.vending" is Google Play), or "" for adb, sideload and Test Lab. The Worker tags
+     *  context.robot from it and from the device; never throws. */
+    @Suppress("DEPRECATION")
+    fun installerOf(context: Context): String = try {
+        val pm = context.packageManager
+        if (Build.VERSION.SDK_INT >= 30) pm.getInstallSourceInfo(context.packageName).installingPackageName.orEmpty()
+        else pm.getInstallerPackageName(context.packageName).orEmpty()
+    } catch (_: Throwable) { "" }
+
     /** True on Firebase Test Lab and Google Play pre-launch report devices. Never throws. */
     fun isTestLab(context: Context): Boolean = try {
         Settings.System.getString(context.contentResolver, "firebase.test.lab") == "true"
@@ -71,11 +82,13 @@ object FailureReporter {
 
     /** A handled failure: a user-facing flow broke but the app did not crash. */
     fun failure(flow: String, t: Throwable? = null, message: String? = null, context: Map<String, String> = emptyMap()) {
+        noteEnjoyError(flow)
         send("failure", flow, message ?: t?.toString() ?: "failure", t?.stackTraceToString().orEmpty(), context)
     }
 
     /** A backend call returned 5xx. Used by the OkHttp interceptor. */
     fun backendError(flow: String, message: String, context: Map<String, String> = emptyMap()) {
+        noteEnjoyError(flow)
         send("backend_error", flow, message, "", context)
     }
 
@@ -93,7 +106,7 @@ object FailureReporter {
     }
 
     private fun build(kind: String, flow: String, message: String, stack: String, ctx: Map<String, String>): String {
-        val base = mapOf("device" to "${Build.MANUFACTURER} ${Build.MODEL}", "android" to Build.VERSION.RELEASE)
+        val base = mapOf("device" to "${Build.MANUFACTURER} ${Build.MODEL}", "android" to Build.VERSION.RELEASE, "installer" to installer)
         val c = JSONObject(ctx + base + (if (testLab) mapOf("test_lab" to "true") else emptyMap()))
         return JSONObject()
             .put("kind", kind).put("platform", "android").put("version", version)
@@ -119,5 +132,10 @@ object FailureReporter {
     private fun flushPendingCrash() {
         val pending = prefs()?.getString(PENDING, null) ?: return
         io.execute { try { if (post(pending, 8000)) prefs()?.edit()?.remove(PENDING)?.apply() } catch (_: Throwable) {} }
+    }
+
+    /** The failed flow as a short code for the "Enjoying?" No step (attached only if the person sends feedback within 10 minutes). */
+    private fun noteEnjoyError(flow: String) {
+        try { com.kreativekoala.enjoy.Enjoy.noteError(flow.replace(Regex("[^A-Za-z0-9_.:-]"), "_").take(40)) } catch (_: Throwable) {}
     }
 }

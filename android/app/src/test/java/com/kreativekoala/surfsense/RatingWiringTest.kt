@@ -39,7 +39,7 @@ class RatingWiringTest {
         assertTrue(!RatingMoments.failureIsNew(2, 1))
         assertTrue(!RatingMoments.failureIsNew(0, 0))
         val effect = screen("RatingMomentWhenSeen.kt")
-        assertTrue(effect.contains("if (RatingMoments.isNewFailure(context, placement, failures)) RatingKit.reportError()"))
+        assertTrue(effect.contains("if (RatingMoments.isNewFailure(context, placement, failures)) { RatingKit.reportError(); Enjoy.noteError(\"stats_failed\") }"))
         assertTrue(!effect.contains("if (failed) {"))
     }
 
@@ -53,7 +53,7 @@ class RatingWiringTest {
     /** Every time data settles on screen counts for "Enjoying?" (once a day only for the review card). */
     @Test fun enjoySuccessRecordedEveryTimeDataIsSeen() {
         val effect = screen("RatingMomentWhenSeen.kt")
-        assertTrue(effect.contains("if (RatingMoments.markToday(context)) RatingKit.trackAction(activity)\n            Enjoy.recordSuccess(context)"))
-        assertTrue(effect.indexOf("Enjoy.recordSuccess(context)") < effect.indexOf("Enjoy.maybeShow"))
+        assertTrue(effect.contains("if (RatingMoments.markToday(context)) RatingKit.trackAction(activity)\n            Enjoy.recordSuccess(context, \"stats_seen\")"))
+        assertTrue(effect.indexOf("Enjoy.recordSuccess(context, \"stats_seen\")") < effect.indexOf("Enjoy.maybeShow"))
     }
 }
