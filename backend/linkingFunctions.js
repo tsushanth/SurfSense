@@ -44,7 +44,7 @@ async function initiateLinking(clientId) {
 
     if (error) throw new Error(`Failed to create linking request: ${error.message}`);
 
-    logger.info({ clientId }, 'Linking code generated');
+    logger.info('Linking code generated');
     return code;
 }
 
@@ -107,7 +107,7 @@ async function completeLinking(otherClientId, code) {
         .delete()
         .eq('client_id', initiatorClientId);
 
-    logger.info({ initiatorClientId, otherClientId }, 'Devices linked');
+    logger.info('Devices linked');
     return { success: true, linkedWith: initiatorClientId };
 }
 
@@ -125,7 +125,7 @@ async function unlinkClients(clientId1, clientId2) {
 
     if (error) throw new Error(`Failed to unlink clients: ${error.message}`);
 
-    logger.info({ clientA, clientB }, 'Devices unlinked');
+    logger.info('Devices unlinked');
 }
 
 const LINK_TOUCH_DEADLINE_MS = 3000;
