@@ -31,14 +31,14 @@ private const val RATING_DELAY_MS = 1_500L
 internal fun RatingMomentWhenSeen(hasData: Boolean, failures: Int, placement: String) {
     val context = LocalContext.current
     LaunchedEffect(hasData, failures) {
-        if (RatingMoments.isNewFailure(context, placement, failures)) RatingKit.reportError()
+        if (RatingMoments.isNewFailure(context, placement, failures)) { RatingKit.reportError(); Enjoy.noteError("stats_failed") }
         if (failures > 0) return@LaunchedEffect
         if (!hasData) return@LaunchedEffect
         val activity = context.findRatingActivity() ?: return@LaunchedEffect
         activity.lifecycle.repeatOnLifecycle(Lifecycle.State.RESUMED) {
             delay(RATING_DELAY_MS)
             if (RatingMoments.markToday(context)) RatingKit.trackAction(activity)
-            Enjoy.recordSuccess(context)
+            Enjoy.recordSuccess(context, "stats_seen")
             if (!ExitFeedback.returnPromptThisProcess) Enjoy.maybeShow(activity, placement)
         }
     }
