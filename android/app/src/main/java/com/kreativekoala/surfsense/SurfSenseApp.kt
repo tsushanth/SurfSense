@@ -23,8 +23,7 @@ class SurfSenseApp : Application() {
 }
 
 /**
- * Review card: 1 data day is enough once a day has passed since the first open (library default: 2 moments, 2 days). Moments
- * are at most 1 a day, so in practice the ask comes on the 2nd day the person looks at their data, before "Enjoying
- * SurfSense?" (3 days) can be due. Gaps (60, then 120 days), 3 lifetime asks and the error quiet period stay the defaults.
+ * Review card: the first time real usage data is on screen, on the first day too (owner 2026-12-23/24: ask at the first
+ * success, minDays 0). Android keeps usage history from before install, so day 0 already shows real data. Gaps (60, then 120 days), 3 lifetime asks and the error quiet period stay the defaults.
  */
-val RATING_CONFIG = com.kreativekoala.ratingkit.RatingPolicy.Config(minMoments = 1, minDaysSinceFirstOpen = 1)
+val RATING_CONFIG = com.kreativekoala.ratingkit.RatingPolicy.Config(minMoments = 1, minDaysSinceFirstOpen = 0)

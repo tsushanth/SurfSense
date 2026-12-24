@@ -43,11 +43,11 @@ class RatingWiringTest {
         assertTrue(!effect.contains("if (failed) {"))
     }
 
-    @Test fun cardNeedsOneDataDayAfterTheFirstDay() {
+    @Test fun cardAsksAtTheFirstDataDayFromDayZero() {
         val now = 1_800_000_000_000L
         val day = 86_400_000L
         assertTrue(RatingPolicy.decide(RatingPolicy.State(firstOpenAt = now - day - 1, moments = 1), now, RATING_CONFIG, RatingPolicy.Trigger.MOMENT) == RatingPolicy.Decision.Ask)
-        assertTrue(RatingPolicy.decide(RatingPolicy.State(firstOpenAt = now - 60_000, moments = 1), now, RATING_CONFIG, RatingPolicy.Trigger.MOMENT) != RatingPolicy.Decision.Ask)
+        assertTrue(RatingPolicy.decide(RatingPolicy.State(firstOpenAt = now - 60_000, moments = 1), now, RATING_CONFIG, RatingPolicy.Trigger.MOMENT) == RatingPolicy.Decision.Ask)
     }
 
     /** Every time data settles on screen counts for "Enjoying?" (once a day only for the review card). */

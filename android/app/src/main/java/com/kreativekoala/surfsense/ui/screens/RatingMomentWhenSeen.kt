@@ -18,7 +18,7 @@ private const val RATING_DELAY_MS = 1_500L
 
 /**
  * One rating moment a day, from whichever screen first shows real usage data for about 1.5 s (Today or Week).
- * RatingKit decides whether to ask (2 such days, the 2nd at least a day after the first open). [failures] (errors on the
+ * RatingKit decides whether to ask (from the first such moment, on the first day too). [failures] (errors on the
  * screen) silence it for a while, but only when they are new (see [RatingMoments.isNewFailure]).
  *
  * For "Enjoying SurfSense?" (RatingKit-Android :enjoy) every time real usage data is on screen is a success this session
