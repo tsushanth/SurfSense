@@ -1,0 +1,34 @@
+SurfSense - Képernyőidő- és böngészőfókusz-követő
+
+Hová lett a napod? A SurfSense megmutatja, hová megy a telefonon és a böngészőben töltött időd, hogy felismerd a mintákat, és valódi fókuszálási szokásokat alakíts ki.
+
+Ezeknek készült:
+• Tudásmunkásoknak, akik a fülek közötti folyamatos váltogatással küzdenek
+• ADHD-s diákoknak, akiknek órák mennek el a YouTube-on és a közösségi médiában
+• Távmunkásoknak, akiknek a napja eredmény nélkül elpárolog
+• Mindenkinek, aki tudni akarja, hová megy valójában a figyelme
+
+Mit tehetsz
+• Nézd meg a mai napot: mennyi ideig használtad a telefonod, és mely alkalmazásokban töltötted el, kategóriákba csoportosítva.
+• Hasonlítsd össze a heteket: a heti nézet minden napot az előző hét ugyanazon napjához képest mutat.
+• Javítsd a kategóriákat: koppints egy alkalmazásra, hogy módosítsd a kategóriáját, ha az automatikus téves.
+• Társítsd az eszközeidet: hozz létre egy kódot az egyik eszközön, add meg a másikon, és lásd együtt a telefonon és a böngészőben töltött időt. Bármikor eltávolíthatsz egy eszközt.
+• Kövesd a böngésződet: a Chrome-bővítmény kategóriákba sorolja a meglátogatott weboldalakat, például Közösségi média, Munka, Hírek, Oktatás és Szórakozás.
+• Exportáld az adataidat: mentsd el az összes eszközöd elmúlt 30 napját CSV-fájlként.
+
+ADHD-barát kialakítás
+• Vizuális jelentések, amelyek nyilvánvalóvá teszik a figyelmi mintákat
+• Ítélkezésmentes kategorizálás: tényeket látsz, nem azt, hogy „rossz vagy”
+
+Mit gyűjtünk
+A SurfSense bizonyos adatokat elküld a szerverünkre a jelentéseid elkészítéséhez.
+- Böngészőbővítmény: a meglátogatott weboldalak domainjei (csak a domain, nem a teljes oldalcímek vagy az oldalak tartalma) kerülnek elküldésre, hogy kategóriákba lehessen sorolni őket, például Közösségi média vagy Hírek.
+- Android-alkalmazás: ha bekapcsolod a Használati adatokhoz való hozzáférést, az alkalmazás kiolvassa, mennyi ideig volt ma nyitva a telefonod egyes alkalmazásai, és elküldi az alkalmazásazonosítókat (csomagneveket), hogy kategóriákba lehessen sorolni őket.
+- A kategóriánkénti napi időösszesítéseid egy véletlenszerű azonosító és az eszközöd neve alatt tárolódnak, hogy a többi eszközöd megjeleníthesse őket. A SurfSense nem kéri a nevedet vagy az e-mail-címedet.
+
+Hogyan működik:
+1. Telepítsd a SurfSense-t a telefonodra, és engedélyezd a Használati adatokhoz való hozzáférést
+2. Opcionális: telepítsd a böngészőbővítményt a számítógépedre
+3. Társítsd az eszközöket egyszer használható kóddal, és nézd meg a tevékenységi jelentéseidet
+
+Ne találgass, hová megy az időd. Lásd.

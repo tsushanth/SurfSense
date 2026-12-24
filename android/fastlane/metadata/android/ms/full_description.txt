@@ -1,0 +1,34 @@
+SurfSense - Penjejak Masa Skrin dan Fokus Pelayar
+
+Ke mana perginya hari anda? SurfSense menunjukkan ke mana masa telefon dan pelayar anda pergi, supaya anda dapat mengenal pasti corak dan membina tabiat fokus yang sebenar.
+
+Dibina Untuk:
+• Pekerja pengetahuan yang bergelut dengan tabiat bertukar-tukar tab
+• Pelajar ADHD yang kehilangan berjam-jam kepada YouTube dan media sosial
+• Pekerja jarak jauh yang perasan hari mereka berlalu tanpa hasil
+• Sesiapa sahaja yang ingin tahu ke mana sebenarnya perhatian mereka pergi
+
+Apa Yang Anda Boleh Lakukan
+• Lihat hari ini: berapa lama anda menggunakan telefon dan dalam aplikasi mana masa itu dihabiskan, dikumpulkan mengikut kategori.
+• Bandingkan minggu: paparan mingguan menunjukkan setiap hari berbanding hari yang sama minggu lalu.
+• Betulkan kategori: ketik aplikasi untuk menukar kategorinya apabila kategori automatik tidak tepat.
+• Pautkan peranti anda: cipta kod pada satu peranti, masukkannya pada peranti lain, dan lihat masa telefon serta pelayar bersama-sama. Alih keluar peranti pada bila-bila masa.
+• Jejak pelayar anda: sambungan Chrome mengelaskan laman web yang anda lawati kepada kategori seperti Media Sosial, Kerja, Berita, Pendidikan dan Hiburan.
+• Eksport data anda: simpan 30 hari terakhir daripada semua peranti anda sebagai fail CSV.
+
+Reka Bentuk Mesra ADHD
+• Laporan visual yang menjadikan corak perhatian jelas
+• Pengkategorian tanpa menghakimi: lihat fakta, bukan "anda teruk"
+
+Apa Yang Kami Kumpulkan
+SurfSense menghantar sebahagian data ke pelayan kami untuk membina laporan anda.
+- Sambungan pelayar: domain laman web yang anda lawati (domain sahaja, bukan alamat halaman penuh atau kandungan halaman) dihantar supaya dapat dikelaskan kepada kategori seperti Media Sosial atau Berita.
+- Aplikasi Android: jika anda menghidupkan Akses penggunaan, aplikasi membaca berapa lama setiap aplikasi pada telefon anda dibuka hari ini dan menghantar ID aplikasi (nama pakej) supaya dapat dikelaskan kepada kategori.
+- Jumlah masa harian anda bagi setiap kategori disimpan di bawah ID rawak dan nama peranti anda, supaya peranti anda yang lain boleh memaparkannya. SurfSense tidak meminta nama atau e-mel anda.
+
+Cara Ia Berfungsi:
+1. Pasang SurfSense pada telefon anda dan benarkan Akses penggunaan
+2. Pilihan: pasang sambungan pelayar pada komputer anda
+3. Pautkan peranti dengan kod sekali guna dan lihat laporan aktiviti anda
+
+Berhenti meneka ke mana masa anda pergi. Lihatlah.

@@ -35,6 +35,12 @@ object TodayModel {
 
     fun hasAnyData(devices: List<DeviceToday>): Boolean = devices.any { d -> d.byCategory.values.any { it > 0 } }
 
+    /** Unlocks to show for the scope: only this phone's own count, only when it is positive. */
+    fun shownUnlocks(unlocks: Int?, scope: String?, thisId: String?, deviceCount: Int): Int? {
+        val thisPhone = (scope != null && scope == thisId) || (scope == null && deviceCount <= 1)
+        return unlocks?.takeIf { thisPhone && it > 0 }
+    }
+
     /** Tide row for the scope header: its own total is the scale, so it is full width whenever it has data. */
     fun scopeRow(devices: List<DeviceToday>, scope: String?): TideRow {
         val cats = scopeCategories(devices, scope)

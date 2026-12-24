@@ -1,5 +1,10 @@
 package com.kreativekoala.surfsense.viewmodel
 
+import android.icu.text.MeasureFormat
+import android.icu.util.Measure
+import android.icu.util.MeasureUnit
+import android.icu.util.ULocale
+import java.util.Locale
 import com.kreativekoala.surfsense.R
 import android.app.Application
 import android.net.Uri
@@ -40,6 +45,8 @@ import com.kreativekoala.surfsense.usage.AccessRefusal
 import com.kreativekoala.surfsense.usage.UsageAccessReports
 import com.kreativekoala.surfsense.UsageAccessRefusedRequest
 import com.kreativekoala.surfsense.BuildConfig
+import com.kreativekoala.surfsense.FailureReporter
+import com.kreativekoala.surfsense.FailureReports
 import android.content.Context
 import android.os.Build
 import com.kreativekoala.surfsense.usage.UsageCollector
@@ -135,6 +142,8 @@ data class MainUiState(
     val export: ExportState = ExportState(),
     /** Daily screen-time goal in minutes; 0 = no goal. */
     val dailyGoalMinutes: Int = 0,
+    /** Unlocks on this phone today; null below Android 9, without Usage Access, or when reading failed. */
+    val unlocksToday: Int? = null,
 )
 
 class MainViewModel(application: Application) : AndroidViewModel(application) {
@@ -148,7 +157,10 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     private val accessReports by lazy {
         UsageAccessReports(UsageAccessReports.PrefsStore(application)) { reason ->
             Identity.registrar().ensureRegistered() && apiService.reportUsageAccessRefused(
-                UsageAccessRefusedRequest(reason, "${Build.MANUFACTURER} ${Build.MODEL}", Build.VERSION.RELEASE.orEmpty(), BuildConfig.VERSION_NAME)
+                UsageAccessRefusedRequest(
+                    reason, "${Build.MANUFACTURER} ${Build.MODEL}", Build.VERSION.RELEASE.orEmpty(), BuildConfig.VERSION_NAME,
+                    testLab = if (FailureReporter.isTestLab(application)) true else null,
+                )
             ).isSuccessful
         }
     }
@@ -193,6 +205,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
             Identity.registrar().ensureRegistered()
         } catch (e: Exception) {
             Timber.e(e, "Device registration failed")
+            FailureReports.report("Register device", e)
         }
     }
 
@@ -305,6 +318,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
                 throw e
             } catch (e: Exception) {
                 Timber.e(e, "Error refreshing data")
+                FailureReports.report("Load Today", e)
                 _uiState.value = _uiState.value.copy(
                     isLoading = false,
                     todayLoaded = true,
@@ -529,6 +543,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
                 throw e
             } catch (e: Exception) {
                 Timber.e(e, "Export load failed")
+                FailureReports.report("Export load", e)
                 ExportState(outcome = ExportOutcome.LoadFailed)
             }
             _uiState.update { it.copy(export = next) }
@@ -557,6 +572,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
                     true
                 } catch (e: Exception) {
                     Timber.e(e, "Export write failed")
+                    FailureReports.report("Export save", e, network = false)
                     false
                 }
             }
@@ -584,18 +600,29 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         appsJob = viewModelScope.launch {
             val app = getApplication<Application>()
             val granted = UsageAccess.isGranted(app)
-            val (apps, saved) = withContext(Dispatchers.IO) {
+            val (apps, saved, unlocks) = withContext(Dispatchers.IO) {
                 val list = if (granted) {
                     try {
                         UsageCollector(app).todayApps().take(APPS_SHOWN)
                     } catch (e: Exception) {
                         Timber.e(e, "Reading app usage failed")
+                        FailureReports.report("Read app usage", e)
                         emptyList()
                     }
                 } else emptyList()
-                list to overrides.all()
+                val unlockCount = if (granted) {
+                    try {
+                        UsageCollector(app).unlocksToday()
+                    } catch (e: Exception) {
+                        Timber.e(e, "Reading unlocks failed")
+                        null
+                    }
+                } else null
+                Triple(list, overrides.all(), unlockCount)
             }
-            _uiState.update { it.copy(usageAccessGranted = granted, appsToday = apps, categoryOverrides = saved) }
+            _uiState.update {
+                it.copy(usageAccessGranted = granted, appsToday = apps, categoryOverrides = saved, unlocksToday = unlocks)
+            }
 
             val known = _uiState.value.appCategories
             val missing = apps.map { it.packageName }.filter { it !in known }
@@ -663,7 +690,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
             totalTime = formatSeconds(totalSeconds),
             categories = categories,
             mostUsedCategory = mostUsed?.category ?: "None",
-            mostUsedTime = mostUsed?.let { formatSeconds(it.seconds) } ?: "0m"
+            mostUsedTime = formatSeconds(mostUsed?.seconds ?: 0)
         )
     }
 
@@ -675,15 +702,30 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         private const val RESUME_REFRESH_AFTER_MS = 60_000L
         private const val SYNC_NOW_WORK = "surfsense-sync-now"
 
-        fun formatSeconds(totalSeconds: Int): String {
+        /**
+         * Hours and minutes in the app language with the platform's unit format (ICU MeasureFormat). A zero part is left out.
+         * English keeps the narrow form it always had ("3h 15m"). Other languages use the short form, because the narrow
+         * one falls back to Latin "h"/"m" in several of them (Japanese "3h15m", Persian "۳h ۱۵m"): German "3 Std., 15 Min.",
+         * Japanese "3 時間 15 分", Russian "3 ч 15 мин", Arabic "٣ س و١٥ د".
+         */
+        fun formatSeconds(totalSeconds: Int, locale: Locale = Locale.getDefault()): String {
             val hours = totalSeconds / 3600
             val minutes = (totalSeconds % 3600) / 60
-            return when {
-                hours > 0 && minutes > 0 -> "${hours}h ${minutes}m"
-                hours > 0 -> "${hours}h"
-                else -> "${minutes}m"
+            val parts = buildList {
+                if (hours > 0) add(Measure(hours, MeasureUnit.HOUR))
+                if (minutes > 0 || hours == 0) add(Measure(minutes, MeasureUnit.MINUTE))
             }
+            return durationFormat(locale).formatMeasures(*parts.toTypedArray())
         }
+
+        /** "<1m" in the app language: under a minute of use, which must not read as zero. */
+        fun formatUnderAMinute(locale: Locale = Locale.getDefault()): String =
+            "<" + durationFormat(locale).formatMeasures(Measure(1, MeasureUnit.MINUTE))
+
+        private fun durationFormat(locale: Locale): MeasureFormat = MeasureFormat.getInstance(
+            ULocale.forLocale(locale),
+            if (locale.language == "en") MeasureFormat.FormatWidth.NARROW else MeasureFormat.FormatWidth.SHORT,
+        )
 
         fun categoryColor(category: String): String {
             return when (category.lowercase()) {

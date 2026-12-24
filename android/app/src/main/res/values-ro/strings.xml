@@ -161,6 +161,7 @@
     <string name="settings_daily_goal_off">Dezactivat</string>
     <string name="today_goal_progress">%1$s din obiectivul tău de %2$s</string>
     <string name="today_goal_over">%1$s peste obiectivul tău de %2$s</string>
+    <string name="today_unlocks">Deblocări azi: %1$d</string>
     <string name="settings_section_device">Acest dispozitiv</string>
     <string name="settings_device_name">Numele dispozitivului</string>
     <string name="settings_device_id">ID dispozitiv</string>

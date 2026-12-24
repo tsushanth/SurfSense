@@ -199,6 +199,7 @@
     <string name="settings_daily_goal_off">Desativada</string>
     <string name="today_goal_progress">%1$s da sua meta de %2$s</string>
     <string name="today_goal_over">%1$s acima da sua meta de %2$s</string>
+    <string name="today_unlocks">Desbloqueios hoje: %1$d</string>
     <string name="settings_section_device">Este dispositivo</string>
     <string name="settings_device_name">Nome do dispositivo</string>
     <string name="settings_device_id">ID do dispositivo</string>

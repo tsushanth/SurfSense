@@ -1,0 +1,34 @@
+SurfSense - Tempo de ecrã e foco no navegador
+
+Para onde foi o seu dia? O SurfSense mostra para onde vai o seu tempo no telemóvel e no navegador, para que possa identificar padrões e criar hábitos de foco a sério.
+
+Pensado para:
+• Profissionais do conhecimento que lutam contra o hábito de andar a mudar de separador
+• Estudantes com PHDA que perdem horas no YouTube e nas redes sociais
+• Quem trabalha à distância e sente que o dia se evapora sem resultados
+• Qualquer pessoa que queira saber para onde vai realmente a sua atenção
+
+O que pode fazer
+• Ver o dia de hoje: quanto tempo usou o telemóvel e em que aplicações o passou, agrupadas por categorias.
+• Comparar semanas: a vista semanal mostra cada dia ao lado do mesmo dia da semana anterior.
+• Corrigir categorias: toque numa aplicação para mudar a categoria quando a automática estiver errada.
+• Associar os seus dispositivos: crie um código num dispositivo, introduza-o noutro e veja o tempo do telemóvel e do navegador em conjunto. Remova um dispositivo quando quiser.
+• Acompanhar o seu navegador: a extensão do Chrome organiza os sites que visita em categorias como Redes sociais, Trabalho, Notícias, Educação e Entretenimento.
+• Exportar os seus dados: guarde os últimos 30 dias de todos os seus dispositivos num ficheiro CSV.
+
+Design adequado à PHDA
+• Relatórios visuais que tornam evidentes os padrões de atenção
+• Categorização sem julgamentos: veja factos, não "é um fracasso"
+
+O que recolhemos
+O SurfSense envia alguns dados para o nosso servidor para criar os seus relatórios.
+- Extensão do navegador: os domínios dos sites que visita (apenas o domínio, não os endereços completos nem o conteúdo das páginas) são enviados para serem organizados em categorias como Redes sociais ou Notícias.
+- Aplicação Android: se ativar o Acesso à utilização, a aplicação lê durante quanto tempo cada aplicação do seu telemóvel esteve aberta hoje e envia os ID das aplicações (nomes de pacote) para serem organizados em categorias.
+- Os seus totais diários de tempo por categoria são armazenados com um ID aleatório e o nome do seu dispositivo, para que os seus outros dispositivos os possam mostrar. O SurfSense não pede o seu nome nem o seu e-mail.
+
+Como funciona:
+1. Instale o SurfSense no telemóvel e permita o Acesso à utilização
+2. Opcional: instale a extensão do navegador no computador
+3. Associe os dispositivos com um código de utilização única e veja os seus relatórios de atividade
+
+Deixe de adivinhar para onde vai o seu tempo. Veja-o.

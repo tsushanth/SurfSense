@@ -411,6 +411,23 @@ test('the previous day is flushed right after midnight even when the last flush 
   assert.equal(e.backend.submitAttempts.filter((d) => d === d2).length, 0);
 });
 
+test('rating card: a finished day that reached the backend counts one success, once; a flush of today does not', async () => {
+  const start = new Date(2026, 9, 13, 23, 50, 0).getTime();
+  const e = await boot({ start });
+  const d1 = localDate(start);
+  await e.onInstalled.emit({});
+  await e.openTab(3, YT);
+  for (let i = 0; i < 4; i++) await e.tick(MIN);
+  await e.flushAll(); // 23:54: only today's day so far
+  assert.equal(e.data.kkRate, undefined, 'a flush of today is not a success');
+  for (let i = 0; i < 8; i++) await e.tick(MIN); // past midnight: d1 is flushed as a finished day
+  assert.equal(e.data.kkRate.wins, 1);
+  assert.equal(e.data.kkrDay, d1);
+  await e.flushAll();
+  await e.tick(10 * MIN);
+  assert.equal(e.data.kkRate.wins, 1, 'the same day is not counted twice');
+});
+
 test('startup restores the session before registration finishes', async () => {
   const e = await boot({ setup: (env, b) => {
     env.tabs.push({ id: 5, url: YT, active: true, windowId: 1 });

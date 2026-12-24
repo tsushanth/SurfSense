@@ -1,0 +1,34 @@
+SurfSense - Näyttöajan ja selaimen keskittymisen seuranta
+
+Mihin päiväsi katosi? SurfSense näyttää, mihin puhelimen ja selaimen käyttöaikasi kuluu, jotta huomaat toistuvat kaavat ja rakennat aidosti keskittymistä tukevia tapoja.
+
+Tarkoitettu:
+• Tietotyöntekijöille, jotka kamppailevat välilehdeltä toiselle hyppimisen kanssa
+• ADHD-opiskelijoille, joilta tunnit katoavat YouTubeen ja sosiaaliseen mediaan
+• Etätyöntekijöille, joiden päivä haihtuu ilman tuloksia
+• Kaikille, jotka haluavat tietää, minne heidän huomionsa todella menee
+
+Mitä voit tehdä
+• Katso tämä päivä: kuinka kauan käytit puhelinta ja missä sovelluksissa aika kului, ryhmiteltynä luokkiin.
+• Vertaa viikkoja: viikkonäkymä näyttää jokaisen päivän suhteessa viime viikon samaan päivään.
+• Korjaa luokat: napauta sovellusta vaihtaaksesi sen luokkaa, kun automaattinen luokka on väärä.
+• Yhdistä laitteesi: luo koodi yhdellä laitteella, syötä se toisella ja näe puhelimen ja selaimen aika yhdessä. Voit poistaa laitteen milloin tahansa.
+• Seuraa selaintasi: Chrome-laajennus lajittelee käymäsi verkkosivustot luokkiin, kuten Sosiaalinen media, Työ, Uutiset, Koulutus ja Viihde.
+• Vie tietosi: tallenna viimeisten 30 päivän tiedot kaikilta laitteiltasi CSV-tiedostona.
+
+ADHD-ystävällinen suunnittelu
+• Visuaaliset raportit, jotka tekevät huomion kaavoista selviä
+• Luokittelu ilman tuomitsemista: näet faktat, et "olet huono"
+
+Mitä keräämme
+SurfSense lähettää palvelimellemme joitakin tietoja raporttiesi muodostamiseksi.
+- Selainlaajennus: käymiesi verkkosivustojen verkkotunnukset (vain verkkotunnus, ei täydellisiä sivuosoitteita eikä sivujen sisältöä) lähetetään, jotta ne voidaan lajitella luokkiin, kuten Sosiaalinen media tai Uutiset.
+- Android-sovellus: jos otat käyttöön Käyttötietojen käyttöoikeuden, sovellus lukee, kuinka kauan kukin puhelimesi sovellus on tänään auki, ja lähettää sovellusten tunnukset (pakettinimet), jotta ne voidaan lajitella luokkiin.
+- Päivittäiset aikasummasi luokittain tallennetaan satunnaisen tunnuksen ja laitteesi nimen alle, jotta muut laitteesi voivat näyttää ne. SurfSense ei kysy nimeäsi tai sähköpostiosoitettasi.
+
+Miten se toimii:
+1. Asenna SurfSense puhelimeesi ja salli Käyttötietojen käyttöoikeus
+2. Valinnainen: asenna selainlaajennus tietokoneellesi
+3. Yhdistä laitteet kertakäyttöisellä koodilla ja katso toimintaraporttisi
+
+Lopeta arvailu, mihin aikasi menee. Näe se.

@@ -1,6 +1,53 @@
 # Deployed state
 
+## 2026-12-19 Android 10.2.9 (24) submitted to Play production
+
+- Full rollout requested with ERROR_IF_IN_REVIEW. The production track returned completed for build 24. Google review and storefront availability are separate.
+- In-app feedback question from #73, commit `9bf03368ef`, tag `play/10.2.9-24`.
+- Bundle SHA-256 `c64d1dbabf1e33f4618da69eb9018c2338c6132cc64b50fb8a6e0a4b5a7e4cac`.
+- Signed release launched on the emulator. Isolated S22 today feedback verified, deleted by ID, zero remaining.
+
 Newest entries first. Backend deploys come from a clean worktree of origin/main.
+
+## 2026-12-18 Play store listing: en-US full description (committed)
+- Play store listing, en-US full description updated (committed). Prior text of every locale and the exact change: docs/play-listing-history/2026-12-18-before.json and 2026-12-18-change.md. No build or track change.
+- committed through the Android Publisher API on 2026-12-18 (edit 05889015587732553052, commit with changesInReviewBehavior=ERROR_IF_IN_REVIEW); en-US read back from Play equal to the new text, every other locale unchanged. Google reviews listing changes before the store shows them.
+- Only the main store listing's en-US fullDescription was written (one short-lived edit, nothing else in it). Custom store listings were not touched.
+
+## Android 10.2.8 (23) 2026-12-18: production completed 100% (exit and check-in questions)
+- Contains (since `play/10.2.7-22`): #68 only (owner request 2026-12-18). Exit and check-in questions through UserSignalKit-Android: Settings > About > Send feedback (always opens); "Welcome back. What kept you away?" once after 14+ days away, 25 s into the session. Answers go to Supabase ScribeAI `app_lifecycle.feedback`, app `surfsense`, with no install id and no usage or account data. Off below Android 8 (the kit needs java.time); English only (i18n baseline accepted).
+- Source: origin/main `6b7ae254f4a65f0953e2bf533c929cf6ae52374b` (`android/` tree `8074e2a0f752724b00072db012a05f893ad865a0`, identical to the built branch), tag `play/10.2.8-23`. `:app:testDebugUnitTest :app:bundleRelease --no-build-cache`: 205 tests, 0 failures.
+- AAB sha256 `92ae1bf110a2ee5ddeff82d8df75a9bf9b2e4510524062ecda7030d11a9374e4` (Play reported the same). Upload certificate ED:D1:37:83:...:52:F7. BuildConfig differs from Play's 10.2.7 (22) universal APK only in VERSION_CODE, VERSION_NAME and the new EXIT_FEEDBACK_KEY (sha256 prefix 1a6d990c54c8, matches the registered app).
+- Uploaded through the Play edit API straight to production, completed 100% (the first edit was deleted by Play mid-upload; a fresh edit succeeded). Read-back: production `10.2.8 (23)` completed; internal `10.2.8 (23)` completed. Release note (en-US): "New: a quick, optional question when you leave or come back after a while, and Send feedback in Settings. Tell us what is not working so we can fix it." claudevin deploy-notes: nothing else riding.
+- Not verified: the release build on a device. Data safety needs feedback answers (App activity, collected, not shared, optional) added in Play Console.
+- Rollback: a fix ships as versionCode 24.
+
+## Android 10.2.7 (22) 2026-12-18: production completed 100% (crash and handled-failure reports)
+- Contains (since `play/10.2.6-21`): #66 only. FailureReporter sends crashes and handled failures to app-failure-reporter as `surfsense` (key in source, a public identifier). Handled-failure flows: Register device, Load Today, Usage sync, Export load, Export save, Read app usage; only the flow name, exception class names and the first SurfSense frame are sent, never exception messages, usage data, device names or the device id. FailureReporterInterceptor on both OkHttp clients reports backend 5xx with method and redacted path (`/client/:id`). Test Lab / pre-launch reports carry `test_lab=true`; usage-access-refused requests send `test_lab: true` (backend ignores it for now). No permission change (bundle: INTERNET, PACKAGE_USAGE_STATS, WAKE_LOCK, ACCESS_NETWORK_STATE, RECEIVE_BOOT_COMPLETED, FOREGROUND_SERVICE).
+- Source: origin/main `569aac035b04c093b0601117bbd1a560adfb659b` (`android/` tree `8fe235deeacfee931d23032233c5a0790207647b`), tag `play/10.2.7-22`, `ratingkit` from RatingKit-Android `c7509a0`. Built from a clean detached worktree: `clean :app:testDebugUnitTest :app:bundleRelease :app:assembleDebug --no-daemon`: 200 tests, 0 failures, 0 skipped (193 before plus 7 in FailureReportsTest).
+- AAB 14,499,089 bytes, sha256 `a97d94f40078b7062f4bf7949f4641f6d4fe16af034dc6ab831d028f2ba9f7a4` (Play reported the same). jarsigner: jar verified; certificate SHA-256 ED:D1:37:83:69:02:CD:88:8B:BF:97:4D:E4:BC:68:11:58:73:BC:A7:DB:F6:66:A3:CF:4D:86:AB:C8:75:52:F7 (upload key). Manifest versionCode 22, versionName 10.2.7.
+- Uploaded through the Play edit API straight to production, completed 100% (owner rule: fix forward). Edit 02094902064264097564. Read-back: production `10.2.7 (22)` completed. Release note (en-US): "Stability: crash reports now reach us so we can fix problems faster."
+- Verified: the debug build of this commit on the shared emulator (Android 14): `am crash` produced a D1 row in app-failure-reporter (app surfsense, kind crash, platform android, version 10.2.7, ts 1797617098276).
+- Not verified: the handled-failure flows and the 5xx interceptor on a device (no failure was induced); the release build on a device. Play Data safety must declare App info and performance > Crash logs and Diagnostics (collected, not shared, App functionality); the privacy policy's SurfSense section does not yet mention crash and failure reports.
+- Rollback: Play cannot roll back a completed release; a fix ships as versionCode 23 (remove the `FailureReporter.init` line to turn reporting off).
+## Android 10.2.6 (21) 2026-12-16: production completed 100% and internal completed
+- Uploaded by hand through the Play edit API on the owner's instruction of 2026-12-17 ("complete all rollouts now and start the new builds immediately after", "just go 100 we will fix forward"). Straight to production completed 100%, no staged rollout. Play read-back after both commits: production 10.2.6 (21) completed, internal 10.2.6 (21) completed (replaced 20 on both).
+- Contains (since `play/10.2.5-20`): #59 the Today screen shows how many times this phone was unlocked today (Android 9+, with Usage Access, this phone in scope; counted on the phone from KEYGUARD_HIDDEN usage events, not synced); #62 durations follow the app language (ICU MeasureFormat; English unchanged). Other commits since 20 are backend (#60, deployed separately as v10) and docs.
+- Release note (en-US; machine translated into the other 30 listing languages): "The Today screen now shows how many times you unlocked this phone today. Durations are now written in the app's language." Release name "10.2.6 (21)".
+- Built on this Mac from a clean worktree of origin/main `0dd0379` plus the version bump (20 -> 21, 10.2.5 -> 10.2.6), `ratingkit` from RatingKit-Android `c7509a0`. `:app:testDebugUnitTest :app:bundleRelease`: 193 tests, 0 failures, 0 skipped.
+- AAB 14,495,214 bytes, sha256 `ec1467970fbc4e6d4d1b609b19c2e49b2546965afebbdb6399fd986eb034d1fd` (Play reported the same). Signing certificate SHA-256 ED:D1:37:83:69:02:CD:88:8B:BF:97:4D:E4:BC:68:11:58:73:BC:A7:DB:F6:66:A3:CF:4D:86:AB:C8:75:52:F7 (upload key). Manifest: versionCode 21, versionName 10.2.6.
+- Not verified: the app on a device (the unlock count needs a phone with Usage Access; claudevin #59 check left open).
+## Android 10.2.5 (20) 2026-12-16: production completed 100% (raised by the release-approvals engine on its normal 48 h ladder)
+- Source: origin/main `25c4065`, tag `play/10.2.5-20`. AAB sha256 `96721b83cda35e7ff9bfe9c40a1d719d4ee739d044f9bdd8ae51245c079cc23e`. [ra-completed play/10.2.5-20]
+- Every step of the rollout (time at each fraction, gate results, who changed it) is in the release-approvals ledger on the Mac mini; the earlier entry for this versionCode below records the internal upload and its checks.
+## Android 10.2.5 (20) 2026-12-16: production inProgress 20% (staged by the release-approvals engine; 10.2.4 (19) stays completed)
+- Source: origin/main `25c4065`, tag `play/10.2.5-20`. AAB sha256 `96721b83cda35e7ff9bfe9c40a1d719d4ee739d044f9bdd8ae51245c079cc23e`. [ra-staged play/10.2.5-20]
+- Every step of the rollout (time at each fraction, gate results, who changed it) is in the release-approvals ledger on the Mac mini; the earlier entry for this versionCode below records the internal upload and its checks.
+## 2026-12-15 Backend v10: refused and failing syncs are recorded, without the device id (#60)
+- `usage-tracker-backend` v10, image `registry.fly.io/usage-tracker-backend:deployment-01M9XXS771GEMAHEKXSFYS6DXR`, from a clean checkout of origin/main `bc039af` (`backend/` tree `1aeee37aedf8f52fc9a1e35d5c53bd86549a4a19`). Before it, the 18 running .js files of v9 were hash-equal to `backend/` on main. No secret, `fly.toml` or schema change.
+- Refusals (4xx) of registered devices' requests go to app-failure-reporter, which mails none of them. `REPORT_USER_REF` is NOT set, so no device id is sent: the privacy text must name it first.
+- Tests: 163 pass. Verified: `/health` 200; usage, summary, usage access and linking without or with a bad key 401, an empty registration 400, all as before. NOT verified live: a refusal of a registered device.
+- Rollback image: v9 `registry.fly.io/usage-tracker-backend:deployment-01M8D8KN5EGBXVBZCQTSS88F6B`.
 
 ## 2026-12-14 Android 10.2.5 (20): daily goal, exclude an app, category change and share on Week; internal track only (tag `play/10.2.5-20`)
 

@@ -1,0 +1,34 @@
+SurfSense - Czas przed ekranem i skupienie w przeglądarce
+
+Gdzie podział się Twój dzień? SurfSense pokazuje, na co idzie Twój czas w telefonie i w przeglądarce, dzięki czemu zauważysz schematy i zbudujesz prawdziwe nawyki skupienia.
+
+Dla kogo:
+• Pracowników umysłowych, którzy walczą z nawykiem ciągłego przełączania kart
+• Studentów z ADHD, którzy tracą godziny na YouTube i media społecznościowe
+• Osób pracujących zdalnie, które widzą, że ich dzień znika bez efektów
+• Każdego, kto chce wiedzieć, na co faktycznie idzie jego uwaga
+
+Co możesz robić
+• Sprawdzać dzisiaj: jak długo korzystasz z telefonu i w jakich aplikacjach spędzasz ten czas, pogrupowane w kategorie.
+• Porównywać tygodnie: widok tygodnia pokazuje każdy dzień na tle tego samego dnia w zeszłym tygodniu.
+• Poprawiać kategorie: stuknij aplikację, aby zmienić jej kategorię, gdy ta przypisana automatycznie jest błędna.
+• Łączyć urządzenia: utwórz kod na jednym urządzeniu, wpisz go na drugim i oglądaj razem czas w telefonie i w przeglądarce. Urządzenie możesz usunąć w dowolnej chwili.
+• Śledzić przeglądarkę: rozszerzenie do Chrome sortuje odwiedzane strony do kategorii takich jak Media społecznościowe, Praca, Wiadomości, Edukacja i Rozrywka.
+• Eksportować dane: zapisz ostatnie 30 dni ze wszystkich swoich urządzeń jako plik CSV.
+
+Projekt przyjazny osobom z ADHD
+• Wizualne raporty, które sprawiają, że wzorce uwagi są oczywiste
+• Kategoryzacja bez oceniania: widzisz fakty, a nie "jesteś beznadziejny"
+
+Co zbieramy
+SurfSense wysyła część danych na nasz serwer, aby tworzyć Twoje raporty.
+- Rozszerzenie przeglądarki: wysyłane są domeny odwiedzanych stron (tylko domena, bez pełnych adresów stron i bez ich treści), aby można je było przypisać do kategorii, np. Media społecznościowe lub Wiadomości.
+- Aplikacja na Androida: jeśli włączysz Dostęp do danych o użyciu, aplikacja odczytuje, jak długo każda aplikacja na telefonie była dziś otwarta, i wysyła identyfikatory aplikacji (nazwy pakietów), aby przypisać je do kategorii.
+- Twoje dzienne sumy czasu w poszczególnych kategoriach są przechowywane pod losowym identyfikatorem i nazwą urządzenia, aby mogły je wyświetlać Twoje pozostałe urządzenia. SurfSense nie prosi o Twoje imię ani adres e-mail.
+
+Jak to działa:
+1. Zainstaluj SurfSense na telefonie i zezwól na Dostęp do danych o użyciu
+2. Opcjonalnie: zainstaluj rozszerzenie przeglądarki na komputerze
+3. Połącz urządzenia jednorazowym kodem i oglądaj raporty aktywności
+
+Przestań zgadywać, na co idzie Twój czas. Zobacz to.

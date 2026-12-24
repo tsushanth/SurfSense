@@ -6,6 +6,8 @@ import { createTracker } from './lib/tracker.js';
 import { flushDirty } from './lib/sync.js';
 import { localDate } from './lib/dates.js';
 import { ACTIONS } from './lib/messages.js';
+import './kk-rate.js'; // globalThis.KKRate: counts finished days toward the rating card (shown in the popup)
+import './uninstall-url.js'; // uninstall survey URL (kreativekoala.llc/uninstalled), set on install/update and startup
 
 const ALARM = 'tick';
 const FLUSH_INTERVAL_MS = 5 * 60 * 1000;
@@ -29,6 +31,19 @@ const api = createApi({ storage, clientName: () => platformName });
 const tracker = createTracker({ storage });
 
 // ---------- flushing ----------
+// A finished day (before today) whose usage reached the backend is the success the rating card counts (kk-rate.js), once per
+// day: kkrDay remembers the newest day counted, so a day flushed again later is not counted twice. Never throws.
+async function countFinishedDays(flushed) {
+  try {
+    const today = localDate(Date.now());
+    const { kkrDay = '' } = await storage.get('kkrDay');
+    const fresh = flushed.filter((d) => d < today && d > kkrDay).sort();
+    if (fresh.length === 0) return;
+    await storage.set({ kkrDay: fresh[fresh.length - 1] });
+    await globalThis.KKRate.success();
+  } catch { /* never break a flush over this */ }
+}
+
 let flushChain = Promise.resolve();
 function flushNow() {
   const run = flushChain.then(async () => {
@@ -36,6 +51,7 @@ function flushNow() {
     try {
       const result = await flushDirty({ api, tracker });
       ok = result.failed.length === 0;
+      await countFinishedDays(result.flushed);
       return result;
     } finally {
       try { await storage.set({ lastFlushMs: Date.now(), lastFlushOk: ok }); } catch { /* ignore */ }

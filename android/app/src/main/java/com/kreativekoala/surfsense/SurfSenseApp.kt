@@ -6,11 +6,24 @@ import timber.log.Timber
 class SurfSenseApp : Application() {
     override fun onCreate() {
         super.onCreate()
+        // Crashes and handled failures go to app-failure-reporter (no user content; see FailureReports).
+        FailureReporter.init(this, "surfsense", "afr_1afa524d338d15aa3ac2e0b82d0a1a5b", BuildConfig.VERSION_NAME)
         if (BuildConfig.DEBUG) {
             Timber.plant(Timber.DebugTree())
         }
         com.kreativekoala.surfsense.identity.Identity.init(this)
         // Ratings (RatingKit v2): asked rarely, only after the user has looked at real usage data on several days; never at launch.
-        com.kreativekoala.ratingkit.RatingKit.init(this, appId = "surfsense")
+        com.kreativekoala.ratingkit.RatingKit.init(this, appId = "surfsense", config = RATING_CONFIG)
+        // "Enjoying SurfSense?" (RatingKit-Android :enjoy): answers go to kreativekoala.llc/api/feedback; never decides whether
+        // Play's review card shows.
+        com.kreativekoala.enjoy.Enjoy.init(this, com.kreativekoala.enjoy.Enjoy.Config(appName = getString(R.string.app_name), replyEmail = "support@kreativekoala.llc"))
+        // Review card and "Enjoying?" events as id-free daily counters (app_lifecycle.prompt_counters): is the card ever reached?
+        com.kreativekoala.surfsense.feedback.RatingCounters.init(this)
     }
 }
+
+/**
+ * Review card: the first time real usage data is on screen, on the first day too (owner 2026-12-23/24: ask at the first
+ * success, minDays 0). Android keeps usage history from before install, so day 0 already shows real data. Gaps (60, then 120 days), 3 lifetime asks and the error quiet period stay the defaults.
+ */
+val RATING_CONFIG = com.kreativekoala.ratingkit.RatingPolicy.Config(minMoments = 1, minDaysSinceFirstOpen = 0)

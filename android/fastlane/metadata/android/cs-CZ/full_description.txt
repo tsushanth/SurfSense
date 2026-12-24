@@ -1,0 +1,34 @@
+SurfSense - Sledování času u obrazovky a soustředění v prohlížeči
+
+Kam se ztratil váš den? SurfSense ukazuje, kam utíká váš čas v telefonu a prohlížeči, abyste odhalili vzorce a vybudovali skutečné návyky soustředění.
+
+Pro koho je určeno:
+• Pro pracovníky se znalostmi, kteří bojují s neustálým přepínáním karet
+• Pro studenty s ADHD, kterým hodiny mizí na YouTube a sociálních sítích
+• Pro lidi pracující na dálku, kterým den uteče bez výsledků
+• Pro každého, kdo chce vědět, kam jeho pozornost opravdu směřuje
+
+Co můžete dělat
+• Zobrazit dnešek: jak dlouho jste používali telefon a v jakých aplikacích jste čas strávili, seskupeno do kategorií.
+• Porovnat týdny: týdenní přehled ukazuje každý den ve srovnání se stejným dnem minulého týdne.
+• Opravit kategorie: klepnutím na aplikaci změníte její kategorii, když je ta automatická špatná.
+• Propojit zařízení: na jednom zařízení vytvořte kód, na druhém ho zadejte a uvidíte čas v telefonu i v prohlížeči pohromadě. Zařízení můžete kdykoli odebrat.
+• Sledovat prohlížeč: rozšíření pro Chrome třídí navštívené weby do kategorií, například Sociální sítě, Práce, Zprávy, Vzdělávání a Zábava.
+• Exportovat data: uložte posledních 30 dní ze všech svých zařízení jako soubor CSV.
+
+Design přátelský k ADHD
+• Vizuální přehledy, které z vzorců pozornosti dělají jasnou věc
+• Kategorizace bez odsuzování: uvidíte fakta, ne „jste špatní“
+
+Co shromažďujeme
+SurfSense odesílá na náš server některá data, aby mohl vytvořit vaše přehledy.
+- Rozšíření pro prohlížeč: odesílají se domény navštívených webů (pouze doména, nikoli úplné adresy stránek ani obsah stránek), aby je bylo možné třídit do kategorií, například Sociální sítě nebo Zprávy.
+- Aplikace pro Android: pokud zapnete Přístup k datům o využití, aplikace zjistí, jak dlouho je dnes každá aplikace v telefonu otevřená, a odešle ID aplikací (názvy balíčků), aby je bylo možné třídit do kategorií.
+- Vaše denní součty času podle kategorií se ukládají pod náhodným ID a názvem vašeho zařízení, aby je mohla zobrazit vaše další zařízení. SurfSense se neptá na vaše jméno ani e-mail.
+
+Jak to funguje:
+1. Nainstalujte SurfSense do telefonu a povolte Přístup k datům o využití
+2. Volitelně: nainstalujte rozšíření pro prohlížeč v počítači
+3. Propojte zařízení jednorázovým kódem a prohlédněte si přehledy své aktivity
+
+Přestaňte hádat, kam utíká váš čas. Podívejte se na něj.

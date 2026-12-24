@@ -187,6 +187,7 @@
     <string name="settings_daily_goal_off">Uit</string>
     <string name="today_goal_progress">%1$s van je doel van %2$s</string>
     <string name="today_goal_over">%1$s boven je doel van %2$s</string>
+    <string name="today_unlocks">Ontgrendelingen vandaag: %1$d</string>
     <string name="settings_section_device">Dit apparaat</string>
     <string name="settings_device_name">Apparaatnaam</string>
     <string name="settings_device_id">Apparaat-ID</string>

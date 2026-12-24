@@ -1,1 +1,1 @@
-SurfSense
+SurfSense: 스크린 타임 트래커

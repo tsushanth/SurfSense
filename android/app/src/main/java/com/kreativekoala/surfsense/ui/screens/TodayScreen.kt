@@ -1,5 +1,6 @@
 package com.kreativekoala.surfsense.ui.screens
 
+import com.kreativekoala.surfsense.RatingMoments
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
@@ -88,7 +89,8 @@ fun TodayScreen(
     RatingMomentWhenSeen(
         hasData = state.todayLoaded && !state.isLoading && state.usageAccessGranted && TodayModel.hasAnyData(devices) &&
             sheetPkg == null,
-        failed = state.error != null,
+        failures = if (state.error != null) 1 else 0,
+        placement = RatingMoments.PLACEMENT_TODAY,
     )
 
     LazyColumn(
@@ -108,7 +110,7 @@ fun TodayScreen(
             ) }
             else -> {
                 if (!state.usageAccessGranted) item { UsageAccessNotice(state.usageAccessStillOff, onOpenUsageAccess) }
-                item { Column { TodayHeader(devices, scope, thisId, state.dailyGoalMinutes) } }
+                item { Column { TodayHeader(devices, scope, thisId, state.dailyGoalMinutes, state.unlocksToday) } }
                 if (multi) {
                     item { ScopeChips(devices, scope, onSelectScope) }
                 }
@@ -178,7 +180,7 @@ fun TodayScreen(
 }
 
 @Composable
-private fun TodayHeader(devices: List<DeviceToday>, scope: String?, thisId: String?, goalMinutes: Int) {
+private fun TodayHeader(devices: List<DeviceToday>, scope: String?, thisId: String?, goalMinutes: Int, unlocks: Int?) {
     val total = TodayModel.scopeCategories(devices, scope).values.sum()
     val duration = formatDuration(total)
     val resources = LocalContext.current.resources
@@ -197,6 +199,14 @@ private fun TodayHeader(devices: List<DeviceToday>, scope: String?, thisId: Stri
                 formatDuration(p.shownSeconds),
                 formatDuration(p.goalSeconds),
             ),
+            style = MaterialTheme.typography.bodyMedium,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            modifier = Modifier.padding(top = 4.dp),
+        )
+    }
+    TodayModel.shownUnlocks(unlocks, scope, thisId, devices.size)?.let { n ->
+        Text(
+            stringResource(R.string.today_unlocks, n),
             style = MaterialTheme.typography.bodyMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             modifier = Modifier.padding(top = 4.dp),
@@ -258,9 +268,9 @@ private fun EmptyToday(
     }
 }
 
-/** Shown above linked-device data when this phone itself is not being counted. */
+/** Shown above linked-device data (Today) and above the week (Week) when this phone itself is not being counted. */
 @Composable
-private fun UsageAccessNotice(stillOff: Boolean, onOpenUsageAccess: () -> Unit) {
+internal fun UsageAccessNotice(stillOff: Boolean, onOpenUsageAccess: () -> Unit) {
     Column(Modifier.padding(bottom = 16.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
         Text(
             stringResource(R.string.usage_access_off_notice),

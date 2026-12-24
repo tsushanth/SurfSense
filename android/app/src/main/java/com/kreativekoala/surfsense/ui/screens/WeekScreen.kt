@@ -1,5 +1,6 @@
 package com.kreativekoala.surfsense.ui.screens
 
+import com.kreativekoala.surfsense.RatingMoments
 import android.content.Intent
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
@@ -53,19 +54,30 @@ import kotlin.math.abs
 
 /** This week (the 7 days ending today) against the 7 days before, every device combined. */
 @Composable
-fun WeekScreen(week: WeekState, onLoad: () -> Unit, modifier: Modifier = Modifier, dailyGoalMinutes: Int = 0) {
+fun WeekScreen(
+    week: WeekState,
+    onLoad: () -> Unit,
+    modifier: Modifier = Modifier,
+    dailyGoalMinutes: Int = 0,
+    usageAccessGranted: Boolean = true,
+    usageAccessStillOff: Boolean = false,
+    onOpenUsageAccess: () -> Unit = {},
+) {
     LaunchedEffect(Unit) { if (!week.loaded && !week.loading) onLoad() }
     val view = week.view
     // Selected column index; null shows the whole week. Resets when the week data reloads.
     var selected by rememberSaveable(view) { mutableStateOf<Int?>(null) }
 
-    // Ratings: the user is looking at a real week of their own data. A failed day load silences the ask for a while.
-    RatingMomentWhenSeen(hasData = (view?.comparison?.thisWeekSeconds ?: 0) > 0, failed = week.failedDays > 0)
+    // Ratings: the user is looking at a real week of their own data. A newly failed day load silences the ask for a while.
+    RatingMomentWhenSeen(hasData = (view?.comparison?.thisWeekSeconds ?: 0) > 0, failures = week.failedDays, placement = RatingMoments.PLACEMENT_WEEK)
 
     LazyColumn(
         modifier.fillMaxSize(),
         contentPadding = PaddingValues(horizontal = 16.dp, vertical = 16.dp),
     ) {
+        // Usage access refused: say why this phone adds nothing to the week and offer the switch again, instead of a bare
+        // "Nothing recorded" (the reason and the button used to be on Today only).
+        if (!usageAccessGranted) item { UsageAccessNotice(usageAccessStillOff, onOpenUsageAccess) }
         if (view == null) {
             item {
                 if (!week.loaded || week.loading) SkeletonLines() else FailedLine(week.failedDays, onLoad)
