@@ -653,6 +653,7 @@ app.post('/complete-linking', authenticateClient, linkingLimiter, linkingFailure
         res.json({ success, linkedWith });
     } catch (error) {
         if (error instanceof LinkingError) {
+            res.locals.refusalReported = true; // a wrong or expired pairing code is the user's mistake, not a fault: keep it out of the failure reporter
             return res.status(error.status).json({ success: false, error: error.message, code: error.code });
         }
         logger.error({ err: error.message }, 'Failed to complete linking');

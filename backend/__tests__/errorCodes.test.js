@@ -42,6 +42,10 @@ describe('backend error codes', () => {
         expect(server).toMatch(/error: error\.message, code: error\.code/);
     });
 
+    it('a LinkingError 400 is not sent to the failure reporter as a refusal', () => {
+        expect(server).toMatch(/instanceof LinkingError\) \{\s*res\.locals\.refusalReported = true;/);
+    });
+
     it('every code the Android client maps exists in the backend', () => {
         const kt = fs.readFileSync(
             path.join(root, '..', 'android', 'app', 'src', 'main', 'java', 'com', 'kreativekoala', 'surfsense', 'net', 'ApiFailure.kt'),
