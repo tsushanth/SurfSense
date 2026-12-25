@@ -152,6 +152,7 @@
     <string name="week_same">पिछले सप्ताह जितना</string>
     <string name="week_ghost_legend">रूपरेखाएँ पिछले सप्ताह का वही दिन दिखाती हैं।</string>
     <string name="week_average_busiest">लगभग %1$s प्रतिदिन · सबसे ज़्यादा: %2$s</string>
+    <string name="week_goal_days">%2$d में से %1$d दिन आपके लक्ष्य के भीतर</string>
     <string name="week_empty">पिछले 7 दिनों में कुछ दर्ज नहीं हुआ।</string>
     <string name="week_share">यह हफ़्ता शेयर करें</string>
     <string name="week_share_text">%1$s पर मेरा हफ़्ता: कुल %2$s, रोज़ लगभग %3$s</string>

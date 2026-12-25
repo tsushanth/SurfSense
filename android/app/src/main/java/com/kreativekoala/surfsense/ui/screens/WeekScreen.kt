@@ -58,6 +58,7 @@ fun WeekScreen(
     week: WeekState,
     onLoad: () -> Unit,
     modifier: Modifier = Modifier,
+    dailyGoalMinutes: Int = 0,
     usageAccessGranted: Boolean = true,
     usageAccessStillOff: Boolean = false,
     onOpenUsageAccess: () -> Unit = {},
@@ -84,7 +85,7 @@ fun WeekScreen(
             return@LazyColumn
         }
 
-        item { WeekHeader(view, showSummary = week.failedDays == 0) }
+        item { WeekHeader(view, showSummary = week.failedDays == 0, dailyGoalMinutes) }
         // Hidden while some days failed to load, like the summary: partial numbers should not be shared.
         if (view.comparison.thisWeekSeconds > 0 && week.failedDays == 0) item { ShareWeekButton(view) }
         if (view.comparison.thisWeekSeconds == 0) {
@@ -161,7 +162,7 @@ fun WeekScreen(
 }
 
 @Composable
-private fun WeekHeader(view: WeekView, showSummary: Boolean) {
+private fun WeekHeader(view: WeekView, showSummary: Boolean, dailyGoalMinutes: Int) {
     val c = view.comparison
     val duration = formatDuration(c.thisWeekSeconds)
     Text(
@@ -178,6 +179,15 @@ private fun WeekHeader(view: WeekView, showSummary: Boolean) {
                 formatDuration(average),
                 WeekModel.weekdayName(busiest.date, Locale.getDefault()),
             ),
+            style = MaterialTheme.typography.bodyMedium,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            modifier = Modifier.padding(top = 4.dp),
+        )
+    }
+    val withinGoal = WeekModel.daysWithinGoal(view.days, dailyGoalMinutes)
+    if (showSummary && withinGoal != null) {
+        Text(
+            stringResource(R.string.week_goal_days, withinGoal.first, withinGoal.second),
             style = MaterialTheme.typography.bodyMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             modifier = Modifier.padding(top = 4.dp),

@@ -152,6 +152,7 @@
     <string name="week_same">Kapareho ng nakaraang linggo</string>
     <string name="week_ghost_legend">Ipinapakita ng mga outline ang parehong araw noong nakaraang linggo.</string>
     <string name="week_average_busiest">Mga %1$s bawat araw · pinakamarami sa %2$s</string>
+    <string name="week_goal_days">Pasok sa iyong target sa %1$d sa %2$d araw</string>
     <string name="week_empty">Walang naitala sa nakalipas na 7 araw.</string>
     <string name="week_share">Ibahagi ang linggong ito</string>
     <string name="week_share_text">Ang linggo ko sa %1$s: %2$s kabuuan, mga %3$s bawat araw</string>

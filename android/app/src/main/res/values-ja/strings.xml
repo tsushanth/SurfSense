@@ -152,6 +152,7 @@
     <string name="week_same">先週と同じ</string>
     <string name="week_ghost_legend">枠線は先週の同じ曜日を示します。</string>
     <string name="week_average_busiest">1日平均 約%1$s · 最多は%2$s</string>
+    <string name="week_goal_days">%2$d日中%1$d日が目標内</string>
     <string name="week_empty">過去7日間の記録はありません。</string>
     <string name="week_share">今週を共有</string>
     <string name="week_share_text">%1$s での今週：合計 %2$s、1日あたり約 %3$s</string>

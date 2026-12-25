@@ -128,6 +128,7 @@ fun SurfSenseApp(viewModel: MainViewModel) {
                 Tab.Week -> WeekScreen(
                     uiState.week,
                     onLoad = viewModel::loadWeek,
+                    dailyGoalMinutes = uiState.dailyGoalMinutes,
                     usageAccessGranted = uiState.usageAccessGranted,
                     usageAccessStillOff = uiState.usageAccessStillOff,
                     onOpenUsageAccess = { viewModel.openUsageAccess(context) },
