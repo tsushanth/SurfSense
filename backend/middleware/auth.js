@@ -37,7 +37,7 @@ export async function authenticateClient(req, res, next) {
     try {
         const { data: client, error } = await supabase
             .from('extension_clients')
-            .select('client_id, client_type')
+            .select('client_id, client_type, client_name')
             .eq('api_key_hash', tokenHash)
             .single();
 
@@ -47,6 +47,7 @@ export async function authenticateClient(req, res, next) {
 
         req.clientId = client.client_id;
         req.clientType = client.client_type;
+        req.clientName = client.client_name;
         next();
     } catch (err) {
         logger.error({ err }, 'Auth middleware error');
