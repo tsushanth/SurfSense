@@ -107,7 +107,9 @@ object FailureReporter {
 
     private fun build(kind: String, flow: String, message: String, stack: String, ctx: Map<String, String>): String {
         val base = mapOf("device" to "${Build.MANUFACTURER} ${Build.MODEL}", "android" to Build.VERSION.RELEASE, "installer" to installer)
-        val c = JSONObject(ctx + base + (if (testLab) mapOf("test_lab" to "true") else emptyMap()))
+        // DeviceTags (RatingKit): device_model, sdk_int, installer, is_test_lab, app_version_code, prtest, robot_suspect, robot_reason, so robots and our test phones can be left out (owner 2026-12-25). Never an identifier.
+        val tags = try { appCtx?.let { com.kreativekoala.ratingkit.DeviceTags.stringFields(it) } ?: emptyMap() } catch (_: Throwable) { emptyMap() }
+        val c = JSONObject(ctx + tags + base + (if (testLab) mapOf("test_lab" to "true") else emptyMap()))
         return JSONObject()
             .put("kind", kind).put("platform", "android").put("version", version)
             .put("flow", flow).put("message", message).put("stack", stack).put("context", c)

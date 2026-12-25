@@ -6,6 +6,8 @@ import timber.log.Timber
 class SurfSenseApp : Application() {
     override fun onCreate() {
         super.onCreate()
+        // Device facts on every UserSignalKit answer and counter (robot filtering, owner 2026-12-25). Evaluated on the sender's thread.
+        com.kreativekoala.usersignal.WireExtras.supplier = { com.kreativekoala.ratingkit.DeviceTags.fields(this) }
         // Crashes and handled failures go to app-failure-reporter (no user content; see FailureReports).
         FailureReporter.init(this, "surfsense", "afr_1afa524d338d15aa3ac2e0b82d0a1a5b", BuildConfig.VERSION_NAME)
         if (BuildConfig.DEBUG) {
