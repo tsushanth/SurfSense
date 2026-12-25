@@ -23,6 +23,7 @@ import {
 import { canReadSummary, isPartyToLink } from './authz.js';
 import { reportRouteError, reportFailure, reportUserFailure, reportCrash } from './failureReporter.js';
 import { createUserFailures } from './userFailures.js';
+import { isRobotClientName } from './robotClients.js';
 import { createOutageMonitor } from './outageMonitor.js';
 import { touchLastActive } from './lastActive.js';
 import { normalizeClientType } from './clientType.js';
@@ -63,7 +64,8 @@ app.use(express.json({ limit: '1mb' }));
 // Usage Access is on, which ends an earlier refusal of it. The device id goes out only with REPORT_USER_REF=1 (see failureReporter.js).
 app.use(createUserFailures({
     report: reportUserFailure,
-    userOf: (req) => req.clientId,
+    // Test robots and emulators are left out (see robotClients.js).
+    userOf: (req) => (isRobotClientName(req.clientName) ? undefined : req.clientId),
     tell5xx: true,
     ends: { 'POST /submit-category-summary': ['usage_access_refused'] },
 }).express());
