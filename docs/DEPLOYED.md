@@ -1,5 +1,11 @@
 # Deployed state
 
+## 2026-12-25 19:57 UTC Backend v11: refusals from Google's test robots are not reported (#88)
+- `usage-tracker-backend` v11, image `registry.fly.io/usage-tracker-backend:deployment-01MAQCF3C6RW5TAW0S00Q6NKK7`, from a clean checkout of origin/main `bf9d09b` (`backend/` tree `9081d85be3e006adb6206e1a7db613b2e58b5888`). Only #88 since v10 (`bc039af`). No secret, `fly.toml` or schema change.
+- Why: all 10 `POST /complete-linking` refusals of 17-24 Dec were Google's OnePlus8Pro robot (each 2-3 min after that robot registered) and were counted as real users. The auth middleware now reads `client_name`; robot, emulator and smoke/verify clients are left out of refusal reports.
+- Verified live: two throwaway clients linked (initiate 200, complete 200, both list each other, reused code 400, unlink 200), before and after the deploy; the reused-code refusal after the deploy was NOT reported (the 19:55 UTC one in the reporter is the pre-deploy run, ours). On the S22 (app 10.2.15 prtest): Add a device with a code from a second client linked it, and Share this device's code completed from the second client; both shown in Linked devices. Test clients and links deleted.
+- Rollback image: v10 `registry.fly.io/usage-tracker-backend:deployment-01M9XXS771GEMAHEKXSFYS6DXR`.
+
 ## 2026-12-19 Android 10.2.9 (24) submitted to Play production
 
 - Full rollout requested with ERROR_IF_IN_REVIEW. The production track returned completed for build 24. Google review and storefront availability are separate.
