@@ -1,5 +1,12 @@
 # Deployed state
 
+## 2026-12-26 00:47 UTC Backend v12: linking steps counted in link_events (#91)
+- `usage-tracker-backend` v12, image `registry.fly.io/usage-tracker-backend:deployment-01MAQWYM6ZCYMY7VDJHCXGKXXG`, `flyctl deploy --remote-only` from a clean detached checkout of origin/main `3efc5ec` (`backend/` tree `cb681b9f`). Only #91 since v11. No secret or `fly.toml` change.
+- Schema: new table `public.link_events` (`backend/migrations/2026-12-25-link-events.sql`, applied before the deploy; RLS on, no policies, same grants as the other tables). Columns: event (code_created / code_rejected / linked / relinked / unlinked), device type, robot flag, rejection code. No client id, code, device name or IP.
+- Why: `client_links` only holds links that still exist (FK cascade on client delete, unlink, 30-day idle cleanup), so "0 links" could not be told from "links made and later removed" (pg_stat since 2 Oct: 136 codes, 15 links inserted, 15 deleted).
+- Verified live: `/health` 200, `/initiate-linking` 401 without a key. On the S22 (installed SurfSense 10.2.5): Share this device made code 114113, a `verify-r1415` client completed it (200), the S22 listed it under Linked devices, Remove on the phone unlinked it, a reused code got 400 LINK_CODE_INVALID; link_events got code_created (ANDROID, real), linked (CHROME_EXTENSION, robot), unlinked (ANDROID), code_rejected (LINK_CODE_INVALID). The test client and those 4 rows were deleted afterwards.
+- Rollback: `flyctl deploy -a usage-tracker-backend --image registry.fly.io/usage-tracker-backend:deployment-01MAQCF3C6RW5TAW0S00Q6NKK7` (v11). The table can stay (writes are best-effort) or `DROP TABLE public.link_events;`.
+
 ## 2026-12-25 19:57 UTC Backend v11: refusals from Google's test robots are not reported (#88)
 - `usage-tracker-backend` v11, image `registry.fly.io/usage-tracker-backend:deployment-01MAQCF3C6RW5TAW0S00Q6NKK7`, from a clean checkout of origin/main `bf9d09b` (`backend/` tree `9081d85be3e006adb6206e1a7db613b2e58b5888`). Only #88 since v10 (`bc039af`). No secret, `fly.toml` or schema change.
 - Why: all 10 `POST /complete-linking` refusals of 17-24 Dec were Google's OnePlus8Pro robot (each 2-3 min after that robot registered) and were counted as real users. The auth middleware now reads `client_name`; robot, emulator and smoke/verify clients are left out of refusal reports.
