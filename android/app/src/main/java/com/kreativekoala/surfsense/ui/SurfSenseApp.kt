@@ -61,6 +61,7 @@ fun SurfSenseApp(viewModel: MainViewModel, openWeekSignal: Int = 0) {
     var selectedTab by rememberSaveable { mutableStateOf(Tab.Today) }
     // A tap on the weekly summary notice opens the Week tab.
     androidx.compose.runtime.LaunchedEffect(openWeekSignal) { if (openWeekSignal > 0) selectedTab = Tab.Week }
+    androidx.compose.runtime.LaunchedEffect(selectedTab) { com.kreativekoala.surfsense.feedback.FeatureCounters.forTab(selectedTab.name)?.let(com.kreativekoala.surfsense.feedback.FeatureCounters::use) }
     val context = LocalContext.current
 
     // Back in the foreground: refresh if the data is over a minute old or the date changed (the VM decides).

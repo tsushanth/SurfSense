@@ -1,5 +1,12 @@
 # Deployed state
 
+## 2026-12-26 Android 10.2.17 (32) committed to production 100%
+- Carries #95: tab and feature counters (FeatureCounters) to app_lifecycle.prompt_counters, family pulse, each name at most once per install per UTC day: feat_today_viewed, feat_week_viewed, feat_devices_viewed, feat_settings_opened, feat_insight_opened, feat_category_set, feat_scope_selected, feat_week_shared, feat_export_saved, feat_goal_set. No new text, no server change.
+- Built from the PR head; main `07408bc` (squash of #95, after #94 backend-only) has the identical `android/` tree `dc5dafa3`. 222 unit tests, 0 failures. Bundle SHA-256 `1f5947aabdc5deabe56b2beb2bcd66e47891f359f534e17f73d737a297be5844`, built with the exit feedback key.
+- Play edit `13246440293672890878`, notes "Improvements and fixes.". Read back: production = 32 only, completed. Previous: 10.2.16 (31). Rollback: promote 31 or ship 33 from a revert.
+- Pixel 9 prtest (com.kreativekoala.surfsense.prtest, fresh install): Today, Week, Devices, Settings opened; prompt_counters got feat_today_viewed / feat_week_viewed / feat_devices_viewed / feat_settings_opened `.robot.prtest`, n=1 each; reopening Week and Settings kept n=1 (once per day). prtest uninstalled.
+- Privacy: kreativekoala-legal PR #312 adds the 10.2.17 item to section 13.
+
 ## 2026-12-26 00:47 UTC Backend v12: linking steps counted in link_events (#91)
 - `usage-tracker-backend` v12, image `registry.fly.io/usage-tracker-backend:deployment-01MAQWYM6ZCYMY7VDJHCXGKXXG`, `flyctl deploy --remote-only` from a clean detached checkout of origin/main `3efc5ec` (`backend/` tree `cb681b9f`). Only #91 since v11. No secret or `fly.toml` change.
 - Schema: new table `public.link_events` (`backend/migrations/2026-12-25-link-events.sql`, applied before the deploy; RLS on, no policies, same grants as the other tables). Columns: event (code_created / code_rejected / linked / relinked / unlinked), device type, robot flag, rejection code. No client id, code, device name or IP.

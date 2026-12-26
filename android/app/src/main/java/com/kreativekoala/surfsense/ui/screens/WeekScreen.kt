@@ -225,6 +225,7 @@ private fun ShareWeekButton(view: WeekView) {
             ) ?: return@TextButton
             val send = Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, text)
             context.startActivity(Intent.createChooser(send, title))
+            com.kreativekoala.surfsense.feedback.FeatureCounters.use(com.kreativekoala.surfsense.feedback.FeatureCounters.WEEK_SHARED)
         },
         modifier = Modifier.heightIn(min = 48.dp).padding(top = 4.dp),
     ) {

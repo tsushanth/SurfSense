@@ -484,6 +484,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     /** null shows every device combined; an unknown id also falls back to all devices. */
     fun selectScope(id: String?) {
         _uiState.update { it.copy(scope = TodayModel.resolveScope(it.todayByDevice, id)) }
+        if (id != null) com.kreativekoala.surfsense.feedback.FeatureCounters.use(com.kreativekoala.surfsense.feedback.FeatureCounters.SCOPE_SELECTED)
     }
 
     /** This week vs last week, all devices combined (this device + linked), 14 days of history. */
@@ -579,6 +580,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
             _uiState.update {
                 it.copy(export = ExportState(outcome = if (ok) ExportOutcome.Saved else ExportOutcome.SaveFailed))
             }
+            if (ok) com.kreativekoala.surfsense.feedback.FeatureCounters.use(com.kreativekoala.surfsense.feedback.FeatureCounters.EXPORT_SAVED)
         }
     }
 
@@ -647,6 +649,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     /** null or blank [category] resets [pkg] to the automatic category. Then syncs once so totals follow. */
     fun setCategoryOverride(pkg: String, category: String?) {
         if (category.isNullOrBlank()) overrides.remove(pkg) else overrides.set(pkg, category)
+        com.kreativekoala.surfsense.feedback.FeatureCounters.use(com.kreativekoala.surfsense.feedback.FeatureCounters.CATEGORY_SET)
         _uiState.update { it.copy(categoryOverrides = overrides.all()) }
         syncNow()
     }
@@ -654,6 +657,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     /** 0 turns the goal off. */
     fun setDailyGoal(minutes: Int) {
         dailyGoal.save(minutes)
+        com.kreativekoala.surfsense.feedback.FeatureCounters.use(com.kreativekoala.surfsense.feedback.FeatureCounters.GOAL_SET)
         _uiState.update { it.copy(dailyGoalMinutes = minutes.coerceAtLeast(0)) }
     }
 
