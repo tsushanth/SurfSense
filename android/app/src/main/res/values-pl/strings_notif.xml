@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- proposed 2026-12-25, awaiting owner OK (machine translation of values/strings_notif.xml) -->
+    <string name="notif_weekly_title">Twoje tygodniowe podsumowanie jest gotowe</string>
+    <string name="notif_weekly_body">Kliknij, aby zobaczyć swój tydzień.</string>
+    <string name="notif_weekly_offer_title">Chcesz otrzymywać tygodniowe podsumowanie?</string>
+    <string name="notif_weekly_offer_body">Jedno powiadomienie w niedzielę wieczorem. Informuje tylko, że podsumowanie jest gotowe – szczegóły pozostają w aplikacji.</string>
+    <string name="notif_weekly_offer_yes">Włącz</string>
+    <string name="notif_weekly_setting">Tygodniowe podsumowanie</string>
+</resources>

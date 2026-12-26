@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- proposed 2026-12-25, awaiting owner OK (machine translation of values/strings_notif.xml) -->
+    <string name="notif_weekly_title">خلاصه هفتگی شما آماده است</string>
+    <string name="notif_weekly_body">برای دیدن هفته‌تان ضربه بزنید.</string>
+    <string name="notif_weekly_offer_title">خلاصه هفتگی دریافت می‌کنید؟</string>
+    <string name="notif_weekly_offer_body">یک اعلان در عصر یکشنبه. فقط می‌گوید خلاصه‌تان آماده است؛ جزئیات در برنامه می‌ماند.</string>
+    <string name="notif_weekly_offer_yes">روشن کردن</string>
+    <string name="notif_weekly_setting">خلاصه هفتگی</string>
+</resources>

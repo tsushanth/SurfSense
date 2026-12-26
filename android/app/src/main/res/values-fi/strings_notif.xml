@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- proposed 2026-12-25, awaiting owner OK (machine translation of values/strings_notif.xml) -->
+    <string name="notif_weekly_title">Viikkoyhteenvetosi on valmis</string>
+    <string name="notif_weekly_body">Katso viikkosi napauttamalla.</string>
+    <string name="notif_weekly_offer_title">Haluatko viikkoyhteenvedon?</string>
+    <string name="notif_weekly_offer_body">Yksi ilmoitus sunnuntai-iltana. Se kertoo vain, että yhteenveto on valmis – tiedot pysyvät sovelluksessa.</string>
+    <string name="notif_weekly_offer_yes">Ota käyttöön</string>
+    <string name="notif_weekly_setting">Viikkoyhteenveto</string>
+</resources>

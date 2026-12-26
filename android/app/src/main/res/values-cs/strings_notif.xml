@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- proposed 2026-12-25, awaiting owner OK (machine translation of values/strings_notif.xml) -->
+    <string name="notif_weekly_title">Váš týdenní přehled je připraven</string>
+    <string name="notif_weekly_body">Klepnutím zobrazíte svůj týden.</string>
+    <string name="notif_weekly_offer_title">Chcete dostávat týdenní přehled?</string>
+    <string name="notif_weekly_offer_body">Jedno oznámení v neděli večer. Jen vám dá vědět, že je přehled připraven – podrobnosti zůstanou v aplikaci.</string>
+    <string name="notif_weekly_offer_yes">Zapnout</string>
+    <string name="notif_weekly_setting">Týdenní přehled</string>
+</resources>

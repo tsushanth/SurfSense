@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- proposed 2026-12-25, awaiting owner OK (machine translation of values/strings_notif.xml) -->
+    <string name="notif_weekly_title">आपका साप्ताहिक सारांश तैयार है</string>
+    <string name="notif_weekly_body">अपना हफ़्ता देखने के लिए टैप करें।</string>
+    <string name="notif_weekly_offer_title">साप्ताहिक सारांश पाएँ?</string>
+    <string name="notif_weekly_offer_body">रविवार शाम को एक सूचना। इसमें सिर्फ़ बताया जाता है कि आपका सारांश तैयार है; विवरण ऐप में ही रहते हैं।</string>
+    <string name="notif_weekly_offer_yes">चालू करें</string>
+    <string name="notif_weekly_setting">साप्ताहिक सारांश</string>
+</resources>

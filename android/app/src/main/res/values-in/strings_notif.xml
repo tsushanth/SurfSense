@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- proposed 2026-12-25, awaiting owner OK (machine translation of values/strings_notif.xml) -->
+    <string name="notif_weekly_title">Ringkasan mingguan Anda sudah siap</string>
+    <string name="notif_weekly_body">Ketuk untuk melihat minggu Anda.</string>
+    <string name="notif_weekly_offer_title">Dapatkan ringkasan mingguan?</string>
+    <string name="notif_weekly_offer_body">Satu notifikasi pada Minggu malam. Notifikasi ini hanya memberi tahu bahwa ringkasan Anda sudah siap; detailnya tetap di aplikasi.</string>
+    <string name="notif_weekly_offer_yes">Aktifkan</string>
+    <string name="notif_weekly_setting">Ringkasan mingguan</string>
+</resources>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- proposed 2026-12-25, awaiting owner OK (machine translation of values/strings_notif.xml) -->
+    <string name="notif_weekly_title">你的每周总结已生成</string>
+    <string name="notif_weekly_body">点按查看你的一周。</string>
+    <string name="notif_weekly_offer_title">要接收每周总结吗？</string>
+    <string name="notif_weekly_offer_body">每周日晚上发送一条通知，仅提示总结已生成；详细内容只在应用内显示。</string>
+    <string name="notif_weekly_offer_yes">开启</string>
+    <string name="notif_weekly_setting">每周总结</string>
+</resources>

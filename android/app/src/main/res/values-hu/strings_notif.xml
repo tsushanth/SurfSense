@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- proposed 2026-12-25, awaiting owner OK (machine translation of values/strings_notif.xml) -->
+    <string name="notif_weekly_title">Elkészült a heti összefoglalód</string>
+    <string name="notif_weekly_body">Koppints a heted megtekintéséhez.</string>
+    <string name="notif_weekly_offer_title">Kérsz heti összefoglalót?</string>
+    <string name="notif_weekly_offer_body">Egy értesítés vasárnap este. Csak annyit jelez, hogy kész az összefoglalód; a részletek az alkalmazásban maradnak.</string>
+    <string name="notif_weekly_offer_yes">Bekapcsolás</string>
+    <string name="notif_weekly_setting">Heti összefoglaló</string>
+</resources>

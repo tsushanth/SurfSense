@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- proposed 2026-12-25, awaiting owner OK (machine translation of values/strings_notif.xml) -->
+    <string name="notif_weekly_title">Deine Wochenübersicht ist da</string>
+    <string name="notif_weekly_body">Tippe, um deine Woche zu sehen.</string>
+    <string name="notif_weekly_offer_title">Wöchentliche Übersicht erhalten?</string>
+    <string name="notif_weekly_offer_body">Eine Benachrichtigung am Sonntagabend. Sie sagt nur, dass deine Übersicht bereit ist – die Details bleiben in der App.</string>
+    <string name="notif_weekly_offer_yes">Aktivieren</string>
+    <string name="notif_weekly_setting">Wochenübersicht</string>
+</resources>
