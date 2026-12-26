@@ -231,4 +231,13 @@ describe('completeLinking', () => {
         expect(h.state.calls.some(c => c.table === 'client_links')).toBe(false);
         expect(h.state.calls.some(c => c.table === 'linking_requests' && c.m === 'delete')).toBe(false);
     });
+    it('says whether the link is new (created) or already existed (duplicate key)', async () => {
+        const valid = { data: { client_id: 'a-device', expires_at: new Date(Date.now() + 60000).toISOString() } };
+        h.state.results.linking_requests = [valid, {}];
+        h.state.results.client_links = { error: null };
+        await expect(completeLinking('b-device', '123456')).resolves.toMatchObject({ success: true, linkedWith: 'a-device', created: true });
+        h.state.results.linking_requests = [valid, {}];
+        h.state.results.client_links = { error: { code: '23505', message: 'duplicate key' } };
+        await expect(completeLinking('b-device', '123456')).resolves.toMatchObject({ success: true, created: false });
+    });
 });
