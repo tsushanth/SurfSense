@@ -15,10 +15,21 @@
 const DAY_MS = 24 * 60 * 60 * 1000;
 export const STEPS = ['registered', 'firstSync', 'twoDays', 'returned7d', 'linked'];
 
+// Owner and test devices, matched case-insensitively anywhere in client_name. Same list as the in-app experience
+// dashboard's SURF_OWN filter (collect_server.py). Any Pixel 9 / 9 Pro is dropped, since client_name has no other
+// way to tell the test phone apart.
+export const OWN_DEVICE_NAMES = ['sushanth', 'pixel 9', 's22', 'sm-s901u'];
+
+export function isOwnDevice(name) {
+    const n = String(name ?? '').toLowerCase();
+    return OWN_DEVICE_NAMES.some((p) => n.includes(p));
+}
+
 export function isExcluded(client, excludePrefixes = []) {
     const id = String(client.client_id ?? '');
     const name = String(client.client_name ?? '');
     if (name === 'smoke-test' || id.startsWith('smoke-')) return true;
+    if (isOwnDevice(name)) return true;
     return excludePrefixes.some((p) => p && id.startsWith(p));
 }
 
