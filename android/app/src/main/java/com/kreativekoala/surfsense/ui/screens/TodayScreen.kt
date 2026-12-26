@@ -159,7 +159,10 @@ fun TodayScreen(
                             app = app,
                             category = TodayModel.currentCategory(app.packageName, state.categoryOverrides, state.appCategories),
                             overridden = app.packageName in state.categoryOverrides,
-                            onClick = { sheetPkg = app.packageName },
+                            onClick = {
+                                sheetPkg = app.packageName
+                                com.kreativekoala.surfsense.feedback.FeatureCounters.use(com.kreativekoala.surfsense.feedback.FeatureCounters.INSIGHT_OPENED)
+                            },
                         )
                     }
                 }
