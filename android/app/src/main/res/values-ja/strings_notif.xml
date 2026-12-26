@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- proposed 2026-12-25, awaiting owner OK (machine translation of values/strings_notif.xml) -->
+    <string name="notif_weekly_title">週間サマリーの準備ができました</string>
+    <string name="notif_weekly_body">タップして今週を確認</string>
+    <string name="notif_weekly_offer_title">週間サマリーを受け取りますか？</string>
+    <string name="notif_weekly_offer_body">日曜日の夜に通知が1件届きます。通知ではサマリーの準備ができたことだけをお知らせし、詳細はアプリ内にとどまります。</string>
+    <string name="notif_weekly_offer_yes">オンにする</string>
+    <string name="notif_weekly_setting">週間サマリー</string>
+</resources>

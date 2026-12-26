@@ -20,6 +20,8 @@ class MainActivity : AppCompatActivity() {
 
     private var usageAccessDialog: androidx.appcompat.app.AlertDialog? = null
     private lateinit var viewModel: MainViewModel
+    /** Bumped when the weekly summary notice is tapped; the UI switches to the Week tab. */
+    private val openWeekSignal = androidx.compose.runtime.mutableIntStateOf(0)
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -33,10 +35,11 @@ class MainActivity : AppCompatActivity() {
         schedulePeriodicWork()
 
         viewModel.initialize()
+        if (savedInstanceState == null) handleNotifIntent(intent)
 
         setContent {
             SurfSenseTheme {
-                SurfSenseApp(viewModel = viewModel)
+                SurfSenseApp(viewModel = viewModel, openWeekSignal = openWeekSignal.intValue)
                 com.kreativekoala.surfsense.feedback.ExitFeedbackHost()
             }
         }
@@ -56,6 +59,27 @@ class MainActivity : AppCompatActivity() {
             .show()
     }
 
+    override fun onNewIntent(intent: android.content.Intent) {
+        super.onNewIntent(intent)
+        setIntent(intent)
+        handleNotifIntent(intent)
+    }
+
+    private fun handleNotifIntent(intent: android.content.Intent?) {
+        if (com.kreativekoala.surfsense.notify.WeeklySummaryNotifier.consumeLaunch(intent)) openWeekSignal.intValue++
+        // Debug builds only (phone tests): `adb shell am start -n <pkg>/com.kreativekoala.surfsense.MainActivity --ez debug_weekly_notice true`
+        // runs the sync worker once in ~15 s with the day/time/week/data checks skipped, so the notice can be seen with the app closed.
+        if (BuildConfig.DEBUG && intent?.getBooleanExtra(DEBUG_WEEKLY_NOTICE, false) == true) {
+            intent.removeExtra(DEBUG_WEEKLY_NOTICE)
+            WorkManager.getInstance(this).enqueue(
+                androidx.work.OneTimeWorkRequestBuilder<UsageSummaryWorker>()
+                    .setInitialDelay(15, TimeUnit.SECONDS)
+                    .setInputData(androidx.work.workDataOf(UsageSummaryWorker.KEY_DEBUG_FORCE to true))
+                    .build()
+            )
+        }
+    }
+
     override fun onResume() {
         super.onResume()
         com.kreativekoala.surfsense.feedback.ExitFeedback.onVisible(this, true)
@@ -70,6 +94,10 @@ class MainActivity : AppCompatActivity() {
         usageAccessDialog?.dismiss()
         usageAccessDialog = null
         super.onDestroy()
+    }
+
+    private companion object {
+        const val DEBUG_WEEKLY_NOTICE = "debug_weekly_notice"
     }
 
     private fun schedulePeriodicWork() {

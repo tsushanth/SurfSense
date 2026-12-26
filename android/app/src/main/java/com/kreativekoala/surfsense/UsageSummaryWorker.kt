@@ -38,7 +38,10 @@ class UsageSummaryWorker(appContext: Context, workerParams: WorkerParameters) :
 
         return try {
             when (syncer.run()) {
-                UsageSyncer.Outcome.SUCCESS -> Result.success()
+                UsageSyncer.Outcome.SUCCESS -> {
+                    notifyWeekly()
+                    Result.success()
+                }
                 UsageSyncer.Outcome.RETRY -> if (runAttemptCount < MAX_RETRIES) Result.retry() else Result.failure()
                 UsageSyncer.Outcome.FAIL -> Result.failure()
             }
@@ -51,7 +54,22 @@ class UsageSummaryWorker(appContext: Context, workerParams: WorkerParameters) :
         }
     }
 
-    private companion object {
-        const val MAX_RETRIES = 3
+    /** Weekly summary notice: records today as a day with data and posts on Sunday evening when the rules allow. Never throws. */
+    private fun notifyWeekly() {
+        try {
+            val now = System.currentTimeMillis()
+            val zone = TimeZone.getDefault()
+            val last7 = (0 until 7).map { Day.dayString(now - it * 86_400_000L, zone) }
+            val force = BuildConfig.DEBUG && inputData.getBoolean(KEY_DEBUG_FORCE, false)
+            com.kreativekoala.surfsense.notify.WeeklySummaryNotifier.onSynced(applicationContext, last7.first(), last7, force = force)
+        } catch (e: Exception) {
+            Timber.w(e, "Weekly summary check failed")
+        }
+    }
+
+    companion object {
+        private const val MAX_RETRIES = 3
+        /** Debug builds only: post the weekly notice now (switch and permission still apply). For phone tests. */
+        const val KEY_DEBUG_FORCE = "debug_force_weekly_notice"
     }
 }
