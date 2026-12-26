@@ -18,6 +18,14 @@ describe('isExcluded', () => {
         expect(isExcluded(c('abcd1234zzzz', '2026-10-20'), ['abcd1234'])).toBe(true);
         expect(isExcluded(c('zzzz', '2026-10-20'), ['abcd1234'])).toBe(false);
     });
+
+    it('drops owner and test phones by name, like the dashboard', () => {
+        expect(isExcluded(c('x2', '2026-12-26', 'ANDROID', 'Pixel 9 Pro'))).toBe(true);
+        expect(isExcluded(c('x3', '2026-12-26', 'ANDROID', "Sushanth's S22"))).toBe(true);
+        expect(isExcluded(c('x4', '2026-12-26', 'ANDROID', 'SM-S901U'))).toBe(true);
+        expect(isExcluded(c('x5', '2026-12-26', 'ANDROID', 'Galaxy A17 5G'))).toBe(false);
+        expect(isExcluded(c('x6', '2026-12-26', 'ANDROID', 'Pixel 8a'))).toBe(false);
+    });
 });
 
 describe('computeFunnel', () => {
