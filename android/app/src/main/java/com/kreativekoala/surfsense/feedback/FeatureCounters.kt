@@ -39,6 +39,15 @@ object FeatureCounters {
     val ALL = listOf(TODAY_VIEWED, WEEK_VIEWED, DEVICES_VIEWED, SETTINGS_OPENED, INSIGHT_OPENED, CATEGORY_SET, SCOPE_SELECTED,
         WEEK_SHARED, EXPORT_SAVED, GOAL_SET)
 
+    /** The counter for a bottom tab, by its enum name (Today, Week, Devices, Settings), or null. */
+    fun forTab(name: String): String? = when (name) {
+        "Today" -> TODAY_VIEWED
+        "Week" -> WEEK_VIEWED
+        "Devices" -> DEVICES_VIEWED
+        "Settings" -> SETTINGS_OPENED
+        else -> null
+    }
+
     /** Storage the [Gate] needs: the last day each name was sent. */
     interface Store {
         fun get(key: String): String?

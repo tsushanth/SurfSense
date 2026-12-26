@@ -38,6 +38,10 @@ class FeatureCountersTest {
         assertTrue(sent.isEmpty())
     }
 
+    @Test fun everyTabHasACounter() {
+        assertTrue(com.kreativekoala.surfsense.ui.Tab.entries.all { FeatureCounters.forTab(it.name) != null })
+    }
+
     @Test fun namesFitTheServerTriggerRule() {
         val rule = Regex("^[A-Za-z0-9][A-Za-z0-9_.-]{0,47}$")
         assertTrue(FeatureCounters.ALL.all { rule.matches("$it.robot") })
