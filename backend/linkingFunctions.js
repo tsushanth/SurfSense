@@ -108,7 +108,7 @@ async function completeLinking(otherClientId, code) {
         .eq('client_id', initiatorClientId);
 
     logger.info({ initiatorClientId, otherClientId }, 'Devices linked');
-    return { success: true, linkedWith: initiatorClientId };
+    return { success: true, linkedWith: initiatorClientId, created: !linkError };
 }
 
 /**

@@ -29,6 +29,7 @@ import { touchLastActive } from './lastActive.js';
 import { normalizeClientType } from './clientType.js';
 import { rateLimitKey } from './rateLimitKey.js';
 import { usageAccessReport } from './usageAccessReport.js';
+import { recordLinkEvent } from './linkEvents.js';
 
 const app = express();
 const port = process.env.PORT || 8080;
@@ -625,6 +626,7 @@ app.post('/initiate-linking', authenticateClient, async (req, res) => {
         }
 
         const code = await initiateLinking(clientId);
+        await recordLinkEvent('code_created', req);
         res.json({ success: true, code });
     } catch (error) {
         logger.error({ err: error.message }, 'Failed to initiate linking');
@@ -651,10 +653,12 @@ app.post('/complete-linking', authenticateClient, linkingLimiter, linkingFailure
             return res.status(400).json({ success: false, error: 'Code must be exactly 6 numeric digits', code: 'INVALID_CODE_FORMAT' });
         }
 
-        const { success, linkedWith } = await completeLinking(resolvedClientId, code);
+        const { success, linkedWith, created } = await completeLinking(resolvedClientId, code);
+        await recordLinkEvent(created ? 'linked' : 'relinked', req);
         res.json({ success, linkedWith });
     } catch (error) {
         if (error instanceof LinkingError) {
+            await recordLinkEvent('code_rejected', req, error.code);
             return res.status(error.status).json({ success: false, error: error.message, code: error.code });
         }
         logger.error({ err: error.message }, 'Failed to complete linking');
@@ -676,6 +680,7 @@ app.post('/unlink-device', authenticateClient, async (req, res) => {
         }
 
         await unlinkClients(clientIdA, clientIdB);
+        await recordLinkEvent('unlinked', req);
         res.json({ success: true });
     } catch (error) {
         logger.error({ err: error.message }, 'Failed to unlink device');
