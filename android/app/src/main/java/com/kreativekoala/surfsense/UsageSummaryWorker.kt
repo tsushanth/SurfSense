@@ -37,7 +37,11 @@ class UsageSummaryWorker(appContext: Context, workerParams: WorkerParameters) :
         )
 
         return try {
-            when (syncer.run()) {
+            val outcome = syncer.run()
+            Timber.d("usage sync outcome %s", outcome)
+            // Debug phone tests: show the notice even when this run's sync did not succeed (e.g. rate limited).
+            if (outcome != UsageSyncer.Outcome.SUCCESS && BuildConfig.DEBUG && inputData.getBoolean(KEY_DEBUG_FORCE, false)) notifyWeekly()
+            when (outcome) {
                 UsageSyncer.Outcome.SUCCESS -> {
                     notifyWeekly()
                     Result.success()

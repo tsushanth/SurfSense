@@ -124,10 +124,12 @@ object WeeklySummaryNotifier {
                 lastPostedWeekKey = prefs.lastPostedWeek,
                 daysWithData = WeeklySummaryRules.daysWithData(prefs.syncDays, last7),
             )
+            timber.log.Timber.d("weekly notice check: post=%s force=%s enabled=%s canPost=%s", ok, force, prefs.enabled, canPost(c))
             if (!ok) return
             post(c)
             prefs.lastPostedWeek = key
-        } catch (_: Throwable) {
+        } catch (e: Throwable) {
+            timber.log.Timber.w(e, "weekly notice check failed")
         }
     }
 
