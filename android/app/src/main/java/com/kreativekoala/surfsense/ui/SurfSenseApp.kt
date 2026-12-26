@@ -59,6 +59,7 @@ enum class Tab(@StringRes val labelRes: Int, val icon: ImageVector, val outlined
 fun SurfSenseApp(viewModel: MainViewModel) {
     val uiState by viewModel.uiState.collectAsState()
     var selectedTab by rememberSaveable { mutableStateOf(Tab.Today) }
+    androidx.compose.runtime.LaunchedEffect(selectedTab) { com.kreativekoala.surfsense.feedback.FeatureCounters.forTab(selectedTab.name)?.let(com.kreativekoala.surfsense.feedback.FeatureCounters::use) }
     val context = LocalContext.current
 
     // Back in the foreground: refresh if the data is over a minute old or the date changed (the VM decides).
