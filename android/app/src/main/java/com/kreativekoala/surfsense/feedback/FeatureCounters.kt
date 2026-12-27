@@ -35,9 +35,16 @@ object FeatureCounters {
     const val WEEK_SHARED = "feat_week_shared"
     const val EXPORT_SAVED = "feat_export_saved"
     const val GOAL_SET = "feat_goal_set"
+    /** Week history loaded with every day fetched (failure counts, owner 2026-12-26). */
+    const val WEEK_LOADED = "feat_week_loaded"
+    /** Week history load threw, or at least one day's get-summary-history fetch failed. */
+    const val WEEK_FAILED = "feat_week_failed"
 
     val ALL = listOf(TODAY_VIEWED, WEEK_VIEWED, DEVICES_VIEWED, SETTINGS_OPENED, INSIGHT_OPENED, CATEGORY_SET, SCOPE_SELECTED,
-        WEEK_SHARED, EXPORT_SAVED, GOAL_SET)
+        WEEK_SHARED, EXPORT_SAVED, GOAL_SET, WEEK_LOADED, WEEK_FAILED)
+
+    /** The Week tab's outcome counter from the number of days whose history fetch failed. */
+    fun forWeekLoad(failedDays: Int): String = if (failedDays > 0) WEEK_FAILED else WEEK_LOADED
 
     /** The counter for a bottom tab, by its enum name (Today, Week, Devices, Settings), or null. */
     fun forTab(name: String): String? = when (name) {

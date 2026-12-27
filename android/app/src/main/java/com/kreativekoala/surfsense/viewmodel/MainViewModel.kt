@@ -504,6 +504,9 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
                 _uiState.value.week.copy(loading = false, loaded = true, failedDays = WEEK_HISTORY_DAYS)
             }
             _uiState.update { it.copy(week = week) }
+            com.kreativekoala.surfsense.feedback.FeatureCounters.use(
+                com.kreativekoala.surfsense.feedback.FeatureCounters.forWeekLoad(week.failedDays)
+            )
         }
     }
 
