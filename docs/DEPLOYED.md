@@ -1,5 +1,11 @@
 # Deployed state
 
+## 2026-12-27 02:24 UTC Backend v13: one linking code until it nears expiry; spaced codes accepted (#97)
+- `usage-tracker-backend` v13, image `registry.fly.io/usage-tracker-backend:deployment-01MATMZEDHWP8WPPEP62RFZGJT`, `flyctl deploy --remote-only` from a clean detached checkout of origin/main `a9bd3eb` (`backend/` tree `239eaf28`). Only #97 since v12. No secret, `fly.toml` or schema change.
+- `/initiate-linking` returns the client's unexpired code (same expiry) while it has 5+ minutes left; `/complete-linking` strips spaces/dashes/dots around six digits. Reuses are `link_events` code_created with reason `reused`.
+- Live check (robot-named smoke clients, deleted after): two initiate calls returned the same code; complete-linking with "557 087" linked; link_events rows robot=true.
+- Rollback: `flyctl deploy -a usage-tracker-backend --image registry.fly.io/usage-tracker-backend:deployment-01MAQWYM6ZCYMY7VDJHCXGKXXG` (v12).
+
 ## 2026-12-26 Android 10.2.17 (32) committed to production 100%
 - Carries #95: tab and feature counters (FeatureCounters) to app_lifecycle.prompt_counters, family pulse, each name at most once per install per UTC day: feat_today_viewed, feat_week_viewed, feat_devices_viewed, feat_settings_opened, feat_insight_opened, feat_category_set, feat_scope_selected, feat_week_shared, feat_export_saved, feat_goal_set. No new text, no server change.
 - Built from the PR head; main `07408bc` (squash of #95, after #94 backend-only) has the identical `android/` tree `dc5dafa3`. 222 unit tests, 0 failures. Bundle SHA-256 `1f5947aabdc5deabe56b2beb2bcd66e47891f359f534e17f73d737a297be5844`, built with the exit feedback key.
