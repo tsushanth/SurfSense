@@ -126,6 +126,8 @@
     <string name="usage_access_why_title">Porque o SurfSense precisa do acesso à utilização</string>
     <string name="usage_access_why_body">O Android só mostra quanto tempo usa cada aplicação depois de autorizar. O SurfSense precisa disso para mostrar o seu tempo de ecrã. Os nomes das aplicações são enviados para o servidor do SurfSense para serem categorizados, e os totais são guardados com um ID aleatório e o nome do seu dispositivo.</string>
     <string name="usage_access_steps">Toque no botão abaixo. Se aparecer uma lista, escolha SurfSense. Ative o acesso à utilização e volte.</string>
+    <string name="usage_access_steps_xiaomi">Em telemóveis Xiaomi: Definições &gt; Aplicações &gt; Autorizações &gt; Acesso especial a aplicações (ou Outras autorizações) &gt; Acesso aos dados de utilização &gt; SurfSense &gt; Permitir.</string>
+    <string name="usage_access_steps_oppo">Em telemóveis realme e OPPO: Definições &gt; Aplicações &gt; Acesso especial a aplicações &gt; Acesso aos dados de utilização &gt; SurfSense &gt; Permitir.</string>
     <string name="usage_access_still_off">O acesso à utilização continua desativado, por isso nada neste telefone pode ser contado.</string>
 
     <!-- Today and Week (10.1.0) -->

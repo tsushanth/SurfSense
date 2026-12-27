@@ -100,6 +100,8 @@
     <string name="usage_access_why_title">Γιατί το SurfSense χρειάζεται πρόσβαση στα δεδομένα χρήσης</string>
     <string name="usage_access_why_body">Το Android δεν δείχνει πόση ώρα χρησιμοποιείς κάθε εφαρμογή μέχρι να το επιτρέψεις. Το SurfSense το χρειάζεται για να εμφανίζει τον χρόνο οθόνης σου. Τα ονόματα των εφαρμογών στέλνονται στον διακομιστή του SurfSense για κατηγοριοποίηση και τα σύνολα αποθηκεύονται με ένα τυχαίο αναγνωριστικό και το όνομα της συσκευής σου.</string>
     <string name="usage_access_steps">Πάτησε το παρακάτω κουμπί. Αν δεις λίστα, επίλεξε SurfSense. Ενεργοποίησε την πρόσβαση στα δεδομένα χρήσης και γύρισε εδώ.</string>
+    <string name="usage_access_steps_xiaomi">Σε κινητά Xiaomi: Ρυθμίσεις &gt; Εφαρμογές &gt; Άδειες &gt; Ειδική πρόσβαση εφαρμογών (ή Άλλες άδειες) &gt; Πρόσβαση σε δεδομένα χρήσης &gt; SurfSense &gt; Να επιτρέπεται.</string>
+    <string name="usage_access_steps_oppo">Σε κινητά realme και OPPO: Ρυθμίσεις &gt; Εφαρμογές &gt; Ειδική πρόσβαση εφαρμογών &gt; Πρόσβαση σε δεδομένα χρήσης &gt; SurfSense &gt; Να επιτρέπεται.</string>
     <string name="usage_access_still_off">Η πρόσβαση στα δεδομένα χρήσης είναι ακόμα ανενεργή, οπότε δεν μπορεί να μετρηθεί τίποτα σε αυτό το τηλέφωνο.</string>
     <string name="tab_today">Σήμερα</string>
     <string name="tab_week">Εβδομάδα</string>

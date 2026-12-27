@@ -5,15 +5,7 @@ import android.os.Build
 import com.kreativekoala.ratingkit.RatingEvent
 import com.kreativekoala.surfsense.BuildConfig
 import com.kreativekoala.surfsense.FailureReporter
-import com.kreativekoala.usersignal.CounterEvent
-import com.kreativekoala.usersignal.FormFamily
 import com.kreativekoala.usersignal.LifecycleEvent
-import com.kreativekoala.usersignal.Payload
-import com.kreativekoala.usersignal.Transports
-import java.text.SimpleDateFormat
-import java.util.Date
-import java.util.Locale
-import java.util.TimeZone
 import java.util.concurrent.Executors
 
 /**
@@ -21,7 +13,8 @@ import java.util.concurrent.Executors
  * reached. Same server and key as [ExitFeedback] (Supabase app_lifecycle.prompt_counters, app "surfsense"): each event adds 1
  * to a (day, family, trigger, event) row. No install id, no version, no text. Debug builds send nothing; store robots, emulators and non-Play installs send with the trigger tagged ".robot".
  *
- * Fire and forget: a counter that cannot be sent (offline) is lost. These are rare events and the counts are a floor.
+ * A counter that cannot be sent for a network reason is queued in [CounterOutbox] and retried on the next app start or when
+ * a network comes back (capped queue, so the counts stay a floor).
  */
 object RatingCounters {
     /** (trigger, event) for a RatingKit event, or null when it is not counted. Triggers sit under family "pulse". */
@@ -66,12 +59,9 @@ object RatingCounters {
 
     private fun send(counter: Pair<String, LifecycleEvent>) {
         if (!enabled) return
-        val day = SimpleDateFormat("yyyy-MM-dd", Locale.US).apply { timeZone = TimeZone.getTimeZone("UTC") }.format(Date())
-        val payload = Payload.CounterPayload(CounterEvent(ExitFeedback.APP_ID, day, FormFamily.PULSE, com.kreativekoala.ratingkit.RobotDevice.tagTrigger(counter.first, robot), counter.second))
+        val trigger = com.kreativekoala.ratingkit.RobotDevice.tagTrigger(counter.first, robot)
         try {
-            io.execute {
-                try { Transports.create(ExitFeedback.BASE_URL, BuildConfig.EXIT_FEEDBACK_KEY).send(payload) } catch (_: Throwable) {}
-            }
+            io.execute { CounterOutbox.sendOrQueue(trigger, counter.second) }
         } catch (_: Throwable) {
         }
     }

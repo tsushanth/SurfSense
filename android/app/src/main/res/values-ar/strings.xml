@@ -116,6 +116,8 @@
     <string name="usage_access_why_title">لماذا يحتاج SurfSense إلى الوصول إلى بيانات الاستخدام</string>
     <string name="usage_access_why_body">يخفي Android مدة استخدامك لكل تطبيق إلى أن تسمح بذلك. يحتاج SurfSense إلى هذه المعلومة ليعرض وقت استخدام الشاشة. تُرسل أسماء التطبيقات إلى خادم SurfSense لتصنيفها، وتُحفظ المجاميع تحت معرّف عشوائي مع اسم جهازك.</string>
     <string name="usage_access_steps">اضغط الزر أدناه. إذا ظهرت لك قائمة فاختر SurfSense. فعّل الوصول إلى بيانات الاستخدام ثم عد إلى هنا.</string>
+    <string name="usage_access_steps_xiaomi">على هواتف Xiaomi: الإعدادات &gt; التطبيقات &gt; الأذونات &gt; الوصول الخاص للتطبيقات (أو أذونات أخرى) &gt; الوصول إلى بيانات الاستخدام &gt; SurfSense &gt; السماح.</string>
+    <string name="usage_access_steps_oppo">على هواتف realme وOPPO: الإعدادات &gt; التطبيقات &gt; الوصول الخاص للتطبيقات &gt; الوصول إلى بيانات الاستخدام &gt; SurfSense &gt; السماح.</string>
     <string name="usage_access_still_off">لا يزال الوصول إلى بيانات الاستخدام متوقفًا، لذا لا يمكن احتساب أي شيء على هذا الهاتف.</string>
 
     <!-- Today and Week (10.1.0) -->
