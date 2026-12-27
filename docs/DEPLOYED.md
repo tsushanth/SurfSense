@@ -1,5 +1,11 @@
 # Deployed state
 
+## 2026-12-26 Android 10.2.20 (35) committed to production 100% (phone-maker usage-access steps)
+- Carries #99 (owner approved the two lines 26 Dec, status page item surfsense-maker-steps): one extra line under the usage-access steps, only on Xiaomi/Redmi/POCO (`usage_access_steps_xiaomi`) and realme/OPPO/OnePlus (`usage_access_steps_oppo`), by Build.MANUFACTURER/BRAND (usage/MakerSteps.kt). English only (translatable="false"). Every other phone unchanged. No data or server change.
+- Built from the PR head on top of `1b048ca`; main `f4303fc` (squash of #99) has the identical `android/` tree. `:app:testDebugUnitTest` 236 tests, 0 failures; `:app:bundleRelease` signed with the upload key (ED:D1:37:83...), built with the exit feedback key; minify unchanged (off in build.gradle.kts). Bundle SHA-256 prefix `9d2496dc183e` (Play reported the same).
+- Play edit `05651109597447938900`, note "On Xiaomi, Redmi, POCO, realme, OPPO and OnePlus phones, the usage access screen now shows where to find the switch in Settings." Read back: production = 35 only, completed. Previous: 10.2.19 (34). Rollback: fix forward as 36.
+- Pixel 9 prtest (com.kreativekoala.surfsense.prtest, uninstalled after): Today screen usage-access section unchanged on the Pixel (no maker line); a local build with the Xiaomi branch forced showed the Xiaomi line under the steps, wrapped cleanly above "Allow usage access". The realme/OPPO line was not rendered on a device (unit-tested only).
+
 ## 2026-12-26 Android 10.2.19 (34) committed to production 100% (failure counts)
 - Carries #101: feat_week_loaded / feat_week_failed (Week history load, once per install per UTC day, id-free).
 - Built from origin/main `1b048ca` (tree-identical), R8 on, signed (upload cert ED:D1:37:83). Unit tests passed in the same build. AAB sha256 444645b3b7882d6a45e7d3ccc3b290cb9b1b1d6425cb972bb881e0512e757ab5.
