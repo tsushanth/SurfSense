@@ -313,6 +313,13 @@ private fun UsageAccessWhy(stillOff: Boolean) {
             style = MaterialTheme.typography.bodyMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
+        com.kreativekoala.surfsense.usage.MakerSteps.forThisPhone()?.let { res ->
+            Text(
+                stringResource(res),
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+        }
     }
 }
 
