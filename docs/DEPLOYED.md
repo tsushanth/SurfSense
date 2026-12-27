@@ -1,5 +1,12 @@
 # Deployed state
 
+## 2026-12-26 Android 10.2.19 (34) committed to production 100% (failure counts)
+- Carries #101: feat_week_loaded / feat_week_failed (Week history load, once per install per UTC day, id-free).
+- Built from origin/main `1b048ca` (tree-identical), R8 on, signed (upload cert ED:D1:37:83). Unit tests passed in the same build. AAB sha256 444645b3b7882d6a45e7d3ccc3b290cb9b1b1d6425cb972bb881e0512e757ab5.
+- Play edit `12977586196406455409`, note "Reliability improvements." Read back: production = 34 only, completed.
+- S22 test on the `.prtest` copy (uninstalled after): feat_week_loaded.robot.prtest arrived. Fail path covered by unit test only: a network-caused failure send is dropped while the app is offline (retried only on the next same-name use).
+- Privacy: kreative-koala-legal #359 (Week results item).
+
 ## 2026-12-26 Android 10.2.18 (33) committed to production 100% (weekly summary notice)
 - Carries #93 (owner approved the wording 26 Dec): optional weekly summary notice, offered on the Week screen (no ask at launch), Settings "Weekly summary" switch. Also carries backend-only #97/#98 (no Android change).
 - Built from origin/main `88e9d22`, R8 on, signed (upload cert ED:D1:37:83). Unit tests passed in the same build.
