@@ -1,5 +1,12 @@
 # Deployed state
 
+## 2026-12-26 Android 10.2.18 (33) committed to production 100% (weekly summary notice)
+- Carries #93 (owner approved the wording 26 Dec): optional weekly summary notice, offered on the Week screen (no ask at launch), Settings "Weekly summary" switch. Also carries backend-only #97/#98 (no Android change).
+- Built from origin/main `88e9d22`, R8 on, signed (upload cert ED:D1:37:83). Unit tests passed in the same build.
+- Play edit `06092431855067153652`, release note "New: an optional weekly summary notification. Turn it on or off in Settings." Read back: production = 33 only, completed. Rollback: fix forward as 34.
+- Pixel 9 test on the non-debuggable `.prtest` copy (uninstalled after): Today tab at launch, no ask; offer "Get a weekly summary?" on Week, Turn on -> permission; Settings switch toggles; the debug-only trigger posted "Your weekly summary is ready" / "Tap to see your week." (the release build only posts it Sunday evening).
+- Privacy: kreativekoala-legal #333/#334 (section 13 notification line).
+
 ## 2026-12-27 02:24 UTC Backend v13: one linking code until it nears expiry; spaced codes accepted (#97)
 - `usage-tracker-backend` v13, image `registry.fly.io/usage-tracker-backend:deployment-01MATMZEDHWP8WPPEP62RFZGJT`, `flyctl deploy --remote-only` from a clean detached checkout of origin/main `a9bd3eb` (`backend/` tree `239eaf28`). Only #97 since v12. No secret, `fly.toml` or schema change.
 - `/initiate-linking` returns the client's unexpired code (same expiry) while it has 5+ minutes left; `/complete-linking` strips spaces/dashes/dots around six digits. Reuses are `link_events` code_created with reason `reused`.
