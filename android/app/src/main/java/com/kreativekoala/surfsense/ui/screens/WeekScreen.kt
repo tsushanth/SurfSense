@@ -85,6 +85,8 @@ fun WeekScreen(
         }
 
         item { WeekHeader(view, showSummary = week.failedDays == 0) }
+        // First week with data: offer the weekly summary notice once (asks for the notification permission only on "Turn on").
+        if (view.comparison.thisWeekSeconds > 0) item { WeeklyOfferCard(weekHasData = true, modifier = Modifier.padding(top = 12.dp)) }
         // Hidden while some days failed to load, like the summary: partial numbers should not be shared.
         if (view.comparison.thisWeekSeconds > 0 && week.failedDays == 0) item { ShareWeekButton(view) }
         if (view.comparison.thisWeekSeconds == 0) {

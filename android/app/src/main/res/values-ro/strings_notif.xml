@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- proposed 2026-12-25, awaiting owner OK (machine translation of values/strings_notif.xml) -->
+    <string name="notif_weekly_title">Rezumatul săptămânal este gata</string>
+    <string name="notif_weekly_body">Atinge pentru a-ți vedea săptămâna.</string>
+    <string name="notif_weekly_offer_title">Primești un rezumat săptămânal?</string>
+    <string name="notif_weekly_offer_body">O singură notificare duminică seara. Spune doar că rezumatul e gata; detaliile rămân în aplicație.</string>
+    <string name="notif_weekly_offer_yes">Activează</string>
+    <string name="notif_weekly_setting">Rezumat săptămânal</string>
+</resources>

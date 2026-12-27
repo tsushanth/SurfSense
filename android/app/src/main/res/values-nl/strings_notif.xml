@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- proposed 2026-12-25, awaiting owner OK (machine translation of values/strings_notif.xml) -->
+    <string name="notif_weekly_title">Je weekoverzicht staat klaar</string>
+    <string name="notif_weekly_body">Tik om je week te bekijken.</string>
+    <string name="notif_weekly_offer_title">Wekelijks overzicht ontvangen?</string>
+    <string name="notif_weekly_offer_body">Eén melding op zondagavond. Die zegt alleen dat je overzicht klaarstaat; de details blijven in de app.</string>
+    <string name="notif_weekly_offer_yes">Aanzetten</string>
+    <string name="notif_weekly_setting">Weekoverzicht</string>
+</resources>

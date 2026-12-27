@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- proposed 2026-12-25, awaiting owner OK (machine translation of values/strings_notif.xml) -->
+    <string name="notif_weekly_title">Din veckosammanfattning är klar</string>
+    <string name="notif_weekly_body">Tryck för att se din vecka.</string>
+    <string name="notif_weekly_offer_title">Vill du få en veckosammanfattning?</string>
+    <string name="notif_weekly_offer_body">En avisering på söndagskvällen. Den säger bara att sammanfattningen är klar; detaljerna stannar i appen.</string>
+    <string name="notif_weekly_offer_yes">Slå på</string>
+    <string name="notif_weekly_setting">Veckosammanfattning</string>
+</resources>

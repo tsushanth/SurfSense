@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- proposed 2026-12-25, awaiting owner OK (machine translation of values/strings_notif.xml) -->
+    <string name="notif_weekly_title">Tu resumen semanal está listo</string>
+    <string name="notif_weekly_body">Toca para ver tu semana.</string>
+    <string name="notif_weekly_offer_title">¿Quieres un resumen semanal?</string>
+    <string name="notif_weekly_offer_body">Una notificación el domingo por la noche. Solo te avisa de que tu resumen está listo; los detalles se quedan en la app.</string>
+    <string name="notif_weekly_offer_yes">Activar</string>
+    <string name="notif_weekly_setting">Resumen semanal</string>
+</resources>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- proposed 2026-12-25, awaiting owner OK (machine translation of values/strings_notif.xml) -->
+    <string name="notif_weekly_title">Haftalık özetiniz hazır</string>
+    <string name="notif_weekly_body">Haftanızı görmek için dokunun.</string>
+    <string name="notif_weekly_offer_title">Haftalık özet almak ister misiniz?</string>
+    <string name="notif_weekly_offer_body">Pazar akşamı tek bir bildirim. Yalnızca özetinizin hazır olduğunu söyler; ayrıntılar uygulamada kalır.</string>
+    <string name="notif_weekly_offer_yes">Aç</string>
+    <string name="notif_weekly_setting">Haftalık özet</string>
+</resources>

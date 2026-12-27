@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- proposed 2026-12-25, awaiting owner OK (machine translation of values/strings_notif.xml) -->
+    <string name="notif_weekly_title">Ваша сводка за неделю готова</string>
+    <string name="notif_weekly_body">Нажмите, чтобы посмотреть свою неделю.</string>
+    <string name="notif_weekly_offer_title">Получать сводку за неделю?</string>
+    <string name="notif_weekly_offer_body">Одно уведомление в воскресенье вечером. Оно лишь сообщает, что сводка готова; подробности остаются в приложении.</string>
+    <string name="notif_weekly_offer_yes">Включить</string>
+    <string name="notif_weekly_setting">Сводка за неделю</string>
+</resources>

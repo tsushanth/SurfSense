@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- proposed 2026-12-25, awaiting owner OK (machine translation of values/strings_notif.xml) -->
+    <string name="notif_weekly_title">Bản tóm tắt hằng tuần đã sẵn sàng</string>
+    <string name="notif_weekly_body">Nhấn để xem tuần của bạn.</string>
+    <string name="notif_weekly_offer_title">Nhận bản tóm tắt hằng tuần?</string>
+    <string name="notif_weekly_offer_body">Một thông báo vào tối Chủ nhật. Thông báo chỉ cho biết bản tóm tắt đã sẵn sàng; chi tiết vẫn nằm trong ứng dụng.</string>
+    <string name="notif_weekly_offer_yes">Bật</string>
+    <string name="notif_weekly_setting">Tóm tắt hằng tuần</string>
+</resources>

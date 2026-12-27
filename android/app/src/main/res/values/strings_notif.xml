@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Weekly summary notice. Wording proposed 2026-12-25, awaiting owner OK. Neutral on purpose: no usage details on the lock screen. -->
+    <string name="notif_weekly_title">Your weekly summary is ready</string>
+    <string name="notif_weekly_body">Tap to see your week.</string>
+    <!-- Offer card on the Week screen (proposed 2026-12-25, awaiting owner OK). The "Not now" button reuses usage_access_not_now. -->
+    <string name="notif_weekly_offer_title">Get a weekly summary?</string>
+    <string name="notif_weekly_offer_body">One notification on Sunday evening. It only says your summary is ready; the details stay in the app.</string>
+    <string name="notif_weekly_offer_yes">Turn on</string>
+    <!-- Settings switch label and notification channel name (proposed 2026-12-25, awaiting owner OK). -->
+    <string name="notif_weekly_setting">Weekly summary</string>
+</resources>

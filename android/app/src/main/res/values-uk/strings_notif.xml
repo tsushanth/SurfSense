@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- proposed 2026-12-25, awaiting owner OK (machine translation of values/strings_notif.xml) -->
+    <string name="notif_weekly_title">Ваш тижневий підсумок готовий</string>
+    <string name="notif_weekly_body">Торкніться, щоб переглянути свій тиждень.</string>
+    <string name="notif_weekly_offer_title">Отримувати тижневий підсумок?</string>
+    <string name="notif_weekly_offer_body">Одне сповіщення в неділю ввечері. Воно лише повідомляє, що підсумок готовий; подробиці залишаються в застосунку.</string>
+    <string name="notif_weekly_offer_yes">Увімкнути</string>
+    <string name="notif_weekly_setting">Тижневий підсумок</string>
+</resources>

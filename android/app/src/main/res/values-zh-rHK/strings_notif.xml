@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- proposed 2026-12-25, awaiting owner OK (machine translation of values/strings_notif.xml) -->
+    <string name="notif_weekly_title">你的每週摘要已準備好</string>
+    <string name="notif_weekly_body">輕按查看你的一週。</string>
+    <string name="notif_weekly_offer_title">要接收每週摘要嗎？</string>
+    <string name="notif_weekly_offer_body">每逢星期日晚上發送一則通知，只會提示摘要已準備好；詳細內容只會留在應用程式內。</string>
+    <string name="notif_weekly_offer_yes">開啟</string>
+    <string name="notif_weekly_setting">每週摘要</string>
+</resources>

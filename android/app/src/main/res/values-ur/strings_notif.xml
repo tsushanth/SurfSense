@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- proposed 2026-12-25, awaiting owner OK (machine translation of values/strings_notif.xml) -->
+    <string name="notif_weekly_title">آپ کا ہفتہ وار خلاصہ تیار ہے</string>
+    <string name="notif_weekly_body">اپنا ہفتہ دیکھنے کے لیے تھپتھپائیں۔</string>
+    <string name="notif_weekly_offer_title">ہفتہ وار خلاصہ چاہیے؟</string>
+    <string name="notif_weekly_offer_body">اتوار کی شام ایک اطلاع۔ اس میں صرف یہ بتایا جائے گا کہ آپ کا خلاصہ تیار ہے؛ تفصیلات ایپ میں ہی رہیں گی۔</string>
+    <string name="notif_weekly_offer_yes">آن کریں</string>
+    <string name="notif_weekly_setting">ہفتہ وار خلاصہ</string>
+</resources>

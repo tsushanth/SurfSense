@@ -1,5 +1,9 @@
 package com.kreativekoala.surfsense.ui.screens
 
+import androidx.compose.foundation.selection.toggleable
+
+import androidx.compose.material3.Switch
+
 import android.content.ActivityNotFoundException
 import android.content.Context
 import android.content.Intent
@@ -108,6 +112,8 @@ fun SettingsScreen(
             Box(Modifier.clickable(role = Role.Button) { showGoal = true }) {
                 ValueRow(stringResource(R.string.settings_daily_goal), goalLabel(state.dailyGoalMinutes))
             }
+            Hairline()
+            WeeklySummarySwitchRow()
         }
 
         Section(stringResource(R.string.settings_section_device)) {
@@ -451,4 +457,39 @@ private fun SettingsExportingPreview() {
 @Composable
 private fun AboutPreview() {
     SurfSenseTheme { AboutDialog(onDismiss = {}) }
+}
+
+/** Settings > Sync > Weekly summary: the off switch for the Sunday evening notice. Turning it on asks for the permission if needed. */
+@Composable
+private fun WeeklySummarySwitchRow() {
+    val context = LocalContext.current
+    val prefs = remember { com.kreativekoala.surfsense.notify.WeeklySummaryPrefs(context) }
+    var on by remember { mutableStateOf(prefs.enabled) }
+    fun set(v: Boolean) {
+        prefs.enabled = v
+        prefs.offerDone = true
+        on = v
+        com.kreativekoala.surfsense.notify.NotifEvents.setting(v)
+    }
+    val launcher = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
+        com.kreativekoala.surfsense.notify.NotifEvents.permission(granted, "settings")
+        if (granted) set(true)
+    }
+    val label = stringResource(R.string.notif_weekly_setting)
+    Row(
+        Modifier
+            .fillMaxWidth()
+            .heightIn(min = 48.dp)
+            .toggleable(value = on, role = Role.Switch) { v ->
+                if (v && com.kreativekoala.surfsense.notify.WeeklySummaryNotifier.needsRuntimePermission(context)) {
+                    launcher.launch(android.Manifest.permission.POST_NOTIFICATIONS)
+                } else set(v)
+            }
+            .padding(vertical = 8.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(12.dp),
+    ) {
+        Text(label, style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onSurface, modifier = Modifier.weight(1f))
+        Switch(checked = on, onCheckedChange = null)
+    }
 }

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- proposed 2026-12-25, awaiting owner OK (machine translation of values/strings_notif.xml) -->
+    <string name="notif_weekly_title">주간 요약이 준비되었습니다</string>
+    <string name="notif_weekly_body">탭하여 이번 주를 확인하세요.</string>
+    <string name="notif_weekly_offer_title">주간 요약을 받으시겠어요?</string>
+    <string name="notif_weekly_offer_body">일요일 저녁에 알림이 한 번 옵니다. 요약이 준비되었다는 것만 알려 드리며, 자세한 내용은 앱 안에만 있습니다.</string>
+    <string name="notif_weekly_offer_yes">켜기</string>
+    <string name="notif_weekly_setting">주간 요약</string>
+</resources>

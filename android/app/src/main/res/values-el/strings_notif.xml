@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- proposed 2026-12-25, awaiting owner OK (machine translation of values/strings_notif.xml) -->
+    <string name="notif_weekly_title">Η εβδομαδιαία σύνοψή σας είναι έτοιμη</string>
+    <string name="notif_weekly_body">Πατήστε για να δείτε την εβδομάδα σας.</string>
+    <string name="notif_weekly_offer_title">Θέλετε εβδομαδιαία σύνοψη;</string>
+    <string name="notif_weekly_offer_body">Μία ειδοποίηση την Κυριακή το βράδυ. Λέει μόνο ότι η σύνοψή σας είναι έτοιμη· οι λεπτομέρειες μένουν στην εφαρμογή.</string>
+    <string name="notif_weekly_offer_yes">Ενεργοποίηση</string>
+    <string name="notif_weekly_setting">Εβδομαδιαία σύνοψη</string>
+</resources>

@@ -56,9 +56,11 @@ enum class Tab(@StringRes val labelRes: Int, val icon: ImageVector, val outlined
 /** Navigation shell only: top bar titled with the tab, a refresh action on Today, Week and Devices, four tabs. */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun SurfSenseApp(viewModel: MainViewModel) {
+fun SurfSenseApp(viewModel: MainViewModel, openWeekSignal: Int = 0) {
     val uiState by viewModel.uiState.collectAsState()
     var selectedTab by rememberSaveable { mutableStateOf(Tab.Today) }
+    // A tap on the weekly summary notice opens the Week tab.
+    androidx.compose.runtime.LaunchedEffect(openWeekSignal) { if (openWeekSignal > 0) selectedTab = Tab.Week }
     androidx.compose.runtime.LaunchedEffect(selectedTab) { com.kreativekoala.surfsense.feedback.FeatureCounters.forTab(selectedTab.name)?.let(com.kreativekoala.surfsense.feedback.FeatureCounters::use) }
     val context = LocalContext.current
 

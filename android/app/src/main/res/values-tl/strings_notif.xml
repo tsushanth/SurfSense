@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- proposed 2026-12-25, awaiting owner OK (machine translation of values/strings_notif.xml) -->
+    <string name="notif_weekly_title">Handa na ang iyong lingguhang buod</string>
+    <string name="notif_weekly_body">I-tap para makita ang iyong linggo.</string>
+    <string name="notif_weekly_offer_title">Gusto mo ba ng lingguhang buod?</string>
+    <string name="notif_weekly_offer_body">Isang notification tuwing Linggo ng gabi. Sinasabi lang nito na handa na ang iyong buod; nananatili sa app ang mga detalye.</string>
+    <string name="notif_weekly_offer_yes">I-on</string>
+    <string name="notif_weekly_setting">Lingguhang buod</string>
+</resources>

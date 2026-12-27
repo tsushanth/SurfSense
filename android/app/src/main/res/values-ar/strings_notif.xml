@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- proposed 2026-12-25, awaiting owner OK (machine translation of values/strings_notif.xml) -->
+    <string name="notif_weekly_title">ملخصك الأسبوعي جاهز</string>
+    <string name="notif_weekly_body">اضغط لعرض أسبوعك.</string>
+    <string name="notif_weekly_offer_title">هل تريد ملخصًا أسبوعيًا؟</string>
+    <string name="notif_weekly_offer_body">إشعار واحد مساء الأحد. يخبرك فقط بأن ملخصك جاهز، وتبقى التفاصيل داخل التطبيق.</string>
+    <string name="notif_weekly_offer_yes">تفعيل</string>
+    <string name="notif_weekly_setting">الملخص الأسبوعي</string>
+</resources>

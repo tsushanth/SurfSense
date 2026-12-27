@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- proposed 2026-12-25, awaiting owner OK (machine translation of values/strings_notif.xml) -->
+    <string name="notif_weekly_title">Il tuo riepilogo settimanale è pronto</string>
+    <string name="notif_weekly_body">Tocca per vedere la tua settimana.</string>
+    <string name="notif_weekly_offer_title">Vuoi un riepilogo settimanale?</string>
+    <string name="notif_weekly_offer_body">Una notifica la domenica sera. Dice solo che il riepilogo è pronto; i dettagli restano nell\'app.</string>
+    <string name="notif_weekly_offer_yes">Attiva</string>
+    <string name="notif_weekly_setting">Riepilogo settimanale</string>
+</resources>
