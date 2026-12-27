@@ -12,7 +12,7 @@ const h = vi.hoisted(() => {
             if (typeof r === 'function') return r(); // scripted function may throw
             return r;
         };
-        for (const m of ['select', 'eq', 'in', 'lte', 'lt', 'upsert', 'insert', 'delete', 'single', 'update']) {
+        for (const m of ['select', 'eq', 'in', 'lte', 'lt', 'upsert', 'insert', 'delete', 'single', 'maybeSingle', 'update']) {
             b[m] = (...args) => { state.calls.push({ table, m, args }); return b; };
         }
         b.then = (res, rej) => new Promise((ok) => ok(result())).then(res, rej);
@@ -27,7 +27,7 @@ vi.mock('../logger.js', () => ({
     logger: { info: vi.fn(), error: vi.fn(), warn: vi.fn() }
 }));
 
-const { generateLinkingCode, getLinkedClients, completeLinking, LinkingError } = await import('../linkingFunctions.js');
+const { generateLinkingCode, normalizeLinkingCode, initiateLinking, getLinkedClients, completeLinking, LinkingError } = await import('../linkingFunctions.js');
 
 describe('generateLinkingCode', () => {
     it('returns a string', () => {
@@ -239,5 +239,61 @@ describe('completeLinking', () => {
         h.state.results.linking_requests = [valid, {}];
         h.state.results.client_links = { error: { code: '23505', message: 'duplicate key' } };
         await expect(completeLinking('b-device', '123456')).resolves.toMatchObject({ success: true, created: false });
+    });
+});
+
+describe('initiateLinking keeps one code until it nears expiry', () => {
+    const NOW = Date.parse('2026-12-26T12:00:00Z');
+    const upserts = () => h.state.calls.filter(c => c.table === 'linking_requests' && c.m === 'upsert');
+
+    it('hands back the unexpired code with its original expiry when the screen is reopened', async () => {
+        h.state.results.linking_requests = [{ data: { code: '482913', expires_at: new Date(NOW + 10 * 60 * 1000).toISOString() } }];
+        await expect(initiateLinking('a', NOW)).resolves.toEqual({ code: '482913', reused: true });
+        expect(upserts()).toHaveLength(0);
+    });
+
+    it('makes a new 15-minute code when the old one has under 5 minutes left', async () => {
+        h.state.results.linking_requests = [{ data: { code: '482913', expires_at: new Date(NOW + 4 * 60 * 1000).toISOString() } }, {}];
+        const r = await initiateLinking('a', NOW);
+        expect(r.reused).toBe(false);
+        expect(r.code).toMatch(/^\d{6}$/);
+        expect(upserts()).toHaveLength(1);
+        expect(upserts()[0].args[0]).toMatchObject({ client_id: 'a', expires_at: new Date(NOW + 15 * 60 * 1000).toISOString() });
+    });
+
+    it('makes a new code when there is none or it already expired', async () => {
+        h.state.results.linking_requests = [{ data: null }, {}];
+        expect((await initiateLinking('a', NOW)).reused).toBe(false);
+        h.state.calls = [];
+        h.state.results.linking_requests = [{ data: { code: '111111', expires_at: new Date(NOW - 1000).toISOString() } }, {}];
+        expect((await initiateLinking('a', NOW)).reused).toBe(false);
+        expect(upserts()).toHaveLength(1);
+    });
+
+    it('still makes a code when the lookup fails', async () => {
+        h.state.results.linking_requests = [{ error: { message: 'db hiccup' } }, {}];
+        expect((await initiateLinking('a', NOW)).reused).toBe(false);
+        expect(upserts()).toHaveLength(1);
+    });
+
+    it('throws when the new code cannot be stored', async () => {
+        h.state.results.linking_requests = [{ data: null }, { error: { message: 'down' } }];
+        await expect(initiateLinking('a', NOW)).rejects.toThrow('Failed to create linking request: down');
+    });
+});
+
+describe('normalizeLinkingCode', () => {
+    it('drops spaces, dashes and dots around six digits', () => {
+        expect(normalizeLinkingCode('482 913')).toBe('482913');
+        expect(normalizeLinkingCode(' 482-913 ')).toBe('482913');
+        expect(normalizeLinkingCode('48.29.13')).toBe('482913');
+        expect(normalizeLinkingCode('482\u2013913')).toBe('482913');
+    });
+
+    it('leaves anything that is not six digits unchanged so the format check rejects it', () => {
+        expect(normalizeLinkingCode('48291')).toBe('48291');
+        expect(normalizeLinkingCode('abc123')).toBe('abc123');
+        expect(normalizeLinkingCode(undefined)).toBeUndefined();
+        expect(normalizeLinkingCode(482913)).toBe(482913);
     });
 });

@@ -25,14 +25,37 @@ function generateLinkingCode() {
     return num.toString();
 }
 
+const CODE_TTL_MS = 15 * 60 * 1000;
+/** A code with at least this much time left is handed out again instead of a new one. */
+const MIN_REUSE_LEFT_MS = 5 * 60 * 1000;
+
 /**
- * Initiates a link request from one client
+ * Initiates a link request from one client.
+ *
+ * Keeps one code per client until it nears expiry: reopening the share screen (Android dialog, Chrome popup, which
+ * closes whenever focus leaves it) used to upsert a new code and silently invalidate the one the user had already read
+ * out or typed on the other device. Now the unexpired code comes back (with its original expiry) while it has at least
+ * MIN_REUSE_LEFT_MS left; only then is a fresh 15-minute code made. If the lookup fails, a new code is made as before.
  * @param {string} clientId - ID of the client initiating the link
- * @returns {Promise<string>}
+ * @returns {Promise<{code: string, reused: boolean}>}
  */
-async function initiateLinking(clientId) {
+async function initiateLinking(clientId, now = Date.now()) {
+    const { data: existing, error: readError } = await supabase
+        .from('linking_requests')
+        .select('code, expires_at')
+        .eq('client_id', clientId)
+        .maybeSingle();
+
+    if (readError) {
+        logger.warn({ err: readError.message }, 'Linking code lookup failed; making a new code');
+    } else if (existing && typeof existing.code === 'string' &&
+        new Date(existing.expires_at).getTime() - now >= MIN_REUSE_LEFT_MS) {
+        logger.info({ clientId }, 'Linking code reused');
+        return { code: existing.code, reused: true };
+    }
+
     const code = generateLinkingCode();
-    const expiresAt = new Date(Date.now() + 15 * 60 * 1000).toISOString();
+    const expiresAt = new Date(now + CODE_TTL_MS).toISOString();
 
     const { error } = await supabase
         .from('linking_requests')
@@ -45,7 +68,17 @@ async function initiateLinking(clientId) {
     if (error) throw new Error(`Failed to create linking request: ${error.message}`);
 
     logger.info({ clientId }, 'Linking code generated');
-    return code;
+    return { code, reused: false };
+}
+
+/**
+ * Six digits out of what the user typed or pasted: drops spaces, dashes and dots ("482 913", "482-913").
+ * Anything else is returned unchanged so the format check still rejects it.
+ */
+function normalizeLinkingCode(raw) {
+    if (typeof raw !== 'string') return raw;
+    const stripped = raw.replace(/[\s.\-\u2010-\u2015]/g, '');
+    return /^\d{6}$/.test(stripped) ? stripped : raw;
 }
 
 /**
@@ -233,6 +266,7 @@ async function deleteInactiveLinks() {
 export {
     LinkingError,
     generateLinkingCode,
+    normalizeLinkingCode,
     initiateLinking,
     completeLinking,
     unlinkClients,

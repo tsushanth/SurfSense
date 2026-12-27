@@ -19,6 +19,7 @@ import {
     unlinkClients,
     getLinkedClients,
     LinkingError,
+    normalizeLinkingCode,
 } from './linkingFunctions.js';
 import { canReadSummary, isPartyToLink } from './authz.js';
 import { reportRouteError, reportFailure, reportUserFailure, reportCrash } from './failureReporter.js';
@@ -625,8 +626,8 @@ app.post('/initiate-linking', authenticateClient, async (req, res) => {
             return res.status(403).json({ success: false, error: 'clientId does not match authenticated client', code: 'CLIENT_ID_MISMATCH' });
         }
 
-        const code = await initiateLinking(clientId);
-        await recordLinkEvent('code_created', req);
+        const { code, reused } = await initiateLinking(clientId);
+        await recordLinkEvent('code_created', req, reused ? 'reused' : undefined);
         res.json({ success: true, code });
     } catch (error) {
         logger.error({ err: error.message }, 'Failed to initiate linking');
@@ -637,7 +638,8 @@ app.post('/initiate-linking', authenticateClient, async (req, res) => {
 
 app.post('/complete-linking', authenticateClient, linkingLimiter, linkingFailureCeiling, async (req, res) => {
     try {
-        const { clientId, mobileClientId, code } = req.body;
+        const { clientId, mobileClientId } = req.body;
+        const code = normalizeLinkingCode(req.body.code);
         const resolvedClientId = clientId || mobileClientId;
 
         if (!resolvedClientId || !isValidClientId(resolvedClientId)) {
