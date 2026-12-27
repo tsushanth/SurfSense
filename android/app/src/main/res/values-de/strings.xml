@@ -126,6 +126,8 @@
     <string name="usage_access_why_title">Warum SurfSense den Nutzungsdatenzugriff braucht</string>
     <string name="usage_access_why_body">Android verrät erst nach deiner Erlaubnis, wie lange du jede App nutzt. SurfSense braucht das, um deine Bildschirmzeit anzuzeigen. App-Namen werden an den SurfSense-Server gesendet, um sie in Kategorien einzuordnen, und die Summen werden unter einer zufälligen ID mit dem Namen deines Geräts gespeichert.</string>
     <string name="usage_access_steps">Tippe auf die Schaltfläche unten. Falls eine Liste erscheint, wähle SurfSense. Schalte den Nutzungsdatenzugriff ein und komm zurück.</string>
+    <string name="usage_access_steps_xiaomi">Auf Xiaomi-Handys: Einstellungen &gt; Apps &gt; Berechtigungen &gt; Spezieller App-Zugriff (oder Weitere Berechtigungen) &gt; Zugriff auf Nutzungsdaten &gt; SurfSense &gt; Zulassen.</string>
+    <string name="usage_access_steps_oppo">Auf realme- und OPPO-Handys: Einstellungen &gt; Apps &gt; Spezieller App-Zugriff &gt; Zugriff auf Nutzungsdaten &gt; SurfSense &gt; Zulassen.</string>
     <string name="usage_access_still_off">Der Nutzungsdatenzugriff ist noch aus, deshalb kann auf diesem Telefon nichts gezählt werden.</string>
 
     <!-- Today and Week (10.1.0) -->

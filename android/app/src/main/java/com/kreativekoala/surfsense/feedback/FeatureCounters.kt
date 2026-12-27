@@ -3,12 +3,7 @@ package com.kreativekoala.surfsense.feedback
 import android.content.Context
 import android.os.Build
 import com.kreativekoala.surfsense.BuildConfig
-import com.kreativekoala.usersignal.CounterEvent
-import com.kreativekoala.usersignal.FormFamily
 import com.kreativekoala.usersignal.LifecycleEvent
-import com.kreativekoala.usersignal.Payload
-import com.kreativekoala.usersignal.TransportResult
-import com.kreativekoala.usersignal.Transports
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
@@ -21,7 +16,7 @@ import java.util.concurrent.Executors
  * [RatingCounters] (Supabase app_lifecycle.prompt_counters, app "surfsense", family pulse, event shown): the body holds the
  * feature name, the day and the WireExtras device facts. No install id, no app names, no minutes, no text. Debug builds send
  * nothing; store robots and non-Play installs are tagged ".robot" on the trigger. A send that fails for a network reason is
- * retried the next time the same feature is used that day.
+ * queued in [CounterOutbox] and retried on the next app start or when a network comes back, so offline days still count.
  */
 object FeatureCounters {
     const val TODAY_VIEWED = "feat_today_viewed"
@@ -83,7 +78,10 @@ object FeatureCounters {
                 override fun put(key: String, value: String) { prefs.edit().putString(key, value).apply() }
             }
             val robot = com.kreativekoala.ratingkit.RobotDevice.reason(app)
-            gate = Gate(store) { name -> deliver(com.kreativekoala.ratingkit.RobotDevice.tagTrigger(name, robot)) }
+            gate = Gate(store) { name ->
+                CounterOutbox.sendOrQueue(com.kreativekoala.ratingkit.RobotDevice.tagTrigger(name, robot), LifecycleEvent.SHOWN)
+                true // sent, or queued for the next try: either way this name is done for today
+            }
         } catch (_: Throwable) {
         }
     }
@@ -95,12 +93,4 @@ object FeatureCounters {
     }
 
     private fun today(): String = SimpleDateFormat("yyyy-MM-dd", Locale.US).apply { timeZone = TimeZone.getTimeZone("UTC") }.format(Date())
-
-    private fun deliver(trigger: String): Boolean {
-        val payload = Payload.CounterPayload(CounterEvent(ExitFeedback.APP_ID, today(), FormFamily.PULSE, trigger, LifecycleEvent.SHOWN))
-        return when (Transports.create(ExitFeedback.BASE_URL, BuildConfig.EXIT_FEEDBACK_KEY).send(payload)) {
-            is TransportResult.Retry -> false
-            else -> true
-        }
-    }
 }

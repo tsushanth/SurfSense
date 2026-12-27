@@ -19,6 +19,8 @@ class SurfSenseApp : Application() {
         // "Enjoying SurfSense?" (RatingKit-Android :enjoy): answers go to kreativekoala.llc/api/feedback; never decides whether
         // Play's review card shows.
         com.kreativekoala.enjoy.Enjoy.init(this, com.kreativekoala.enjoy.Enjoy.Config(appName = getString(R.string.app_name), replyEmail = "support@kreativekoala.llc"))
+        // Counters that fail offline are queued and retried on the next start or when a network comes back (both below use it).
+        com.kreativekoala.surfsense.feedback.CounterOutbox.init(this)
         // Review card and "Enjoying?" events as id-free daily counters (app_lifecycle.prompt_counters): is the card ever reached?
         com.kreativekoala.surfsense.feedback.RatingCounters.init(this)
         // Which tabs and features are used: names only, once per install per day (same counters endpoint).

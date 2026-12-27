@@ -102,6 +102,8 @@
     <string name="usage_access_why_title">De ce are SurfSense nevoie de acces la datele de utilizare</string>
     <string name="usage_access_why_body">Android nu arată cât timp folosești fiecare aplicație până nu permiți acest lucru. SurfSense are nevoie de această informație ca să afișeze timpul petrecut în fața ecranului. Numele aplicațiilor sunt trimise la serverul SurfSense pentru clasificare, iar totalurile sunt stocate sub un ID aleatoriu, cu numele dispozitivului tău.</string>
     <string name="usage_access_steps">Atinge butonul de mai jos. Dacă apare o listă, alege SurfSense. Activează accesul la datele de utilizare, apoi revino.</string>
+    <string name="usage_access_steps_xiaomi">Pe telefoanele Xiaomi: Setări &gt; Aplicații &gt; Permisiuni &gt; Acces special pentru aplicații (sau Alte permisiuni) &gt; Acces la datele de utilizare &gt; SurfSense &gt; Permite.</string>
+    <string name="usage_access_steps_oppo">Pe telefoanele realme și OPPO: Setări &gt; Aplicații &gt; Acces special pentru aplicații &gt; Acces la datele de utilizare &gt; SurfSense &gt; Permite.</string>
     <string name="usage_access_still_off">Accesul la datele de utilizare este încă dezactivat, așa că nimic de pe acest telefon nu poate fi numărat.</string>
     <string name="tab_today">Astăzi</string>
     <string name="tab_week">Săptămâna</string>

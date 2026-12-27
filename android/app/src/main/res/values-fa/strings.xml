@@ -100,6 +100,8 @@
     <string name="usage_access_why_title">چرا SurfSense به دسترسی داده‌های استفاده نیاز دارد</string>
     <string name="usage_access_why_body">اندروید تا وقتی اجازه ندهید، مدت استفاده از هر برنامه را نشان نمی‌دهد. SurfSense برای نمایش زمان استفاده از صفحه به آن نیاز دارد. نام برنامه‌ها برای دسته‌بندی به سرور SurfSense فرستاده می‌شود و مجموع‌ها با یک شناسه تصادفی و نام دستگاه شما ذخیره می‌شوند.</string>
     <string name="usage_access_steps">دکمه زیر را بزنید. اگر فهرستی دیدید، SurfSense را انتخاب کنید. دسترسی داده‌های استفاده را روشن کنید و برگردید.</string>
+    <string name="usage_access_steps_xiaomi">در گوشی‌های Xiaomi: تنظیمات &gt; برنامه‌ها &gt; مجوزها &gt; دسترسی ویژه برنامه (یا مجوزهای دیگر) &gt; دسترسی به داده‌های استفاده &gt; SurfSense &gt; اجازه دادن.</string>
+    <string name="usage_access_steps_oppo">در گوشی‌های realme و OPPO: تنظیمات &gt; برنامه‌ها &gt; دسترسی ویژه برنامه &gt; دسترسی به داده‌های استفاده &gt; SurfSense &gt; اجازه دادن.</string>
     <string name="usage_access_still_off">دسترسی داده‌های استفاده هنوز خاموش است، بنابراین چیزی در این گوشی شمرده نمی‌شود.</string>
     <string name="tab_today">امروز</string>
     <string name="tab_week">هفته</string>
