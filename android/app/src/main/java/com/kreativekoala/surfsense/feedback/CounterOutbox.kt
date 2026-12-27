@@ -20,7 +20,7 @@ import java.util.concurrent.Executors
 /**
  * Sends the id-free daily counters ([RatingCounters], [FeatureCounters]) and keeps the ones that fail for a network reason
  * in a [CounterQueue] (SharedPreferences "counter_outbox", at most [CounterQueue.CAP] items, trigger and event only). The
- * queue is retried when the app starts, when a network comes back, and after any counter goes through. Debug builds,
+ * queue is retried when the app starts, when a network comes back or the app's network is unblocked, and after any counter goes through. Debug builds,
  * Android below 8 and builds without the key send nothing and queue nothing.
  */
 object CounterOutbox {
@@ -41,6 +41,8 @@ object CounterOutbox {
             val cm = app.getSystemService(ConnectivityManager::class.java)
             cm?.registerDefaultNetworkCallback(object : ConnectivityManager.NetworkCallback() {
                 override fun onAvailable(network: Network) = flushAsync()
+                // Android 10+: the app's own network was blocked (Data Saver, background or per-app restriction) and is free again.
+                override fun onBlockedStatusChanged(network: Network, blocked: Boolean) { if (!blocked) flushAsync() }
             })
         } catch (_: Throwable) {
         }
