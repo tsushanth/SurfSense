@@ -1,6 +1,6 @@
 # Deployed state
 
-## 2026-12-27 02:3x UTC Backend v13: one linking code until it nears expiry; spaced codes accepted (#97)
+## 2026-12-27 02:24 UTC Backend v13: one linking code until it nears expiry; spaced codes accepted (#97)
 - `usage-tracker-backend` v13, image `registry.fly.io/usage-tracker-backend:deployment-01MATMZEDHWP8WPPEP62RFZGJT`, `flyctl deploy --remote-only` from a clean detached checkout of origin/main `a9bd3eb` (`backend/` tree `239eaf28`). Only #97 since v12. No secret, `fly.toml` or schema change.
 - `/initiate-linking` returns the client's unexpired code (same expiry) while it has 5+ minutes left; `/complete-linking` strips spaces/dashes/dots around six digits. Reuses are `link_events` code_created with reason `reused`.
 - Live check (robot-named smoke clients, deleted after): two initiate calls returned the same code; complete-linking with "557 087" linked; link_events rows robot=true.
