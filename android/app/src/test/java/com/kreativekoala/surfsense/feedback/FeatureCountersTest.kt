@@ -47,4 +47,15 @@ class FeatureCountersTest {
         assertTrue(FeatureCounters.ALL.all { rule.matches("$it.robot") })
         assertEquals(FeatureCounters.ALL.size, FeatureCounters.ALL.toSet().size)
     }
+
+    @Test fun weekLoadFailureHasItsOwnCounter() {
+        assertEquals(FeatureCounters.WEEK_LOADED, FeatureCounters.forWeekLoad(0))
+        assertEquals(FeatureCounters.WEEK_FAILED, FeatureCounters.forWeekLoad(1))
+        assertEquals(FeatureCounters.WEEK_FAILED, FeatureCounters.forWeekLoad(14))
+        val sent = mutableListOf<String>()
+        val gate = FeatureCounters.Gate(MapStore()) { sent += it; true }
+        gate.use(FeatureCounters.forWeekLoad(3), "2026-12-26")
+        gate.use(FeatureCounters.forWeekLoad(0), "2026-12-26")
+        assertEquals(listOf("feat_week_failed", "feat_week_loaded"), sent)
+    }
 }
