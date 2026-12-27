@@ -127,6 +127,9 @@
     <string name="usage_access_why_title">Why SurfSense needs usage access</string>
     <string name="usage_access_why_body">Android hides how long you use each app until you allow it. SurfSense needs that to show your screen time. App names are sent to the SurfSense server to sort them into categories, and totals are stored under a random ID with your device\'s name.</string>
     <string name="usage_access_steps">Tap the button below. If you see a list, choose SurfSense. Turn usage access on, then come back.</string>
+    <!-- Maker steps (usage/MakerSteps.kt): English only until translated; menu names differ per maker skin. -->
+    <string name="usage_access_steps_xiaomi" translatable="false">On Xiaomi phones: Settings &gt; Apps &gt; Permissions &gt; Special app access (or Other permissions) &gt; Usage data access &gt; SurfSense &gt; Allow.</string>
+    <string name="usage_access_steps_oppo" translatable="false">On realme and OPPO phones: Settings &gt; Apps &gt; Special app access &gt; Usage data access &gt; SurfSense &gt; Allow.</string>
     <string name="usage_access_still_off">Usage access is still off, so nothing on this phone can be counted.</string>
 
     <!-- Today and Week (10.1.0) -->
