@@ -35,6 +35,8 @@ describe('linkEventRow', () => {
         expect(linkEventRow('code_rejected', { clientType: 'ANDROID_PHONE' }, 'LINK_CODE_INVALID'))
             .toEqual({ event: 'code_rejected', client_type: 'ANDROID', robot: false, reason: 'LINK_CODE_INVALID' });
         expect(linkEventRow('linked', { clientType: 'CHROME_EXTENSION' }, 'LINK_CODE_INVALID').reason).toBeNull();
+        expect(linkEventRow('code_created', { clientType: 'ANDROID' }, 'reused').reason).toBe('reused');
+        expect(linkEventRow('code_created', { clientType: 'ANDROID' }).reason).toBeNull();
     });
 
     it('refuses unknown events', () => {

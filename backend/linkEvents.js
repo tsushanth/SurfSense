@@ -19,14 +19,14 @@ export const LINK_EVENTS = ['code_created', 'code_rejected', 'linked', 'relinked
 const LINK_EVENT_DEADLINE_MS = 1500;
 const TIMED_OUT = Symbol('link-event-timed-out');
 
-/** The row for a request, or null for an unknown event. `reason` only for code_rejected (the LinkingError code). */
+/** The row for a request, or null for an unknown event. `reason`: the LinkingError code for code_rejected, 'reused' for a code_created that handed out the client's unexpired code again. */
 export function linkEventRow(event, req, reason) {
     if (!LINK_EVENTS.includes(event)) return null;
     return {
         event,
         client_type: normalizeClientType(req?.clientType),
         robot: isRobotClientName(req?.clientName) || normalizeClientType(req?.clientType) === 'UNKNOWN',
-        reason: event === 'code_rejected' && typeof reason === 'string' ? reason.slice(0, 40) : null,
+        reason: (event === 'code_rejected' || event === 'code_created') && typeof reason === 'string' ? reason.slice(0, 40) : null,
     };
 }
 
