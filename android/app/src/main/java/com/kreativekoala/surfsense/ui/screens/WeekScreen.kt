@@ -222,9 +222,18 @@ private fun ShareWeekButton(view: WeekView) {
                         else -> context.getString(R.string.week_same)
                     }
                 },
-            ) ?: return@TextButton
+            ) ?: run {
+                // Not enough of this week to summarize yet: say so instead of the tap doing nothing.
+                android.widget.Toast.makeText(context, R.string.week_share_nothing, android.widget.Toast.LENGTH_LONG).show()
+                return@TextButton
+            }
             val send = Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, text)
-            context.startActivity(Intent.createChooser(send, title))
+            try {
+                context.startActivity(Intent.createChooser(send, title))
+            } catch (e: android.content.ActivityNotFoundException) {
+                android.widget.Toast.makeText(context, R.string.tap_no_app, android.widget.Toast.LENGTH_LONG).show()
+                return@TextButton
+            }
             com.kreativekoala.surfsense.feedback.FeatureCounters.use(com.kreativekoala.surfsense.feedback.FeatureCounters.WEEK_SHARED)
         },
         modifier = Modifier.heightIn(min = 48.dp).padding(top = 4.dp),

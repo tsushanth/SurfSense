@@ -15,6 +15,7 @@ class UnresponsiveTapTest {
     @Test fun shareWithNoWeekDataShowsAMessage() {
         val empty = WeekModel.build(emptyList(), "2026-12-29")
         assertNull(WeekModel.shareText(empty, summary = { _, _ -> "x" }, change = { "y" }))
+        assertTrue(read("ui/screens/WeekScreen.kt").contains("R.string.week_share_nothing"))
     }
 
     @Test fun exportWithNoSavePickerSaysSo() {
