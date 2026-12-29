@@ -209,4 +209,9 @@
     <string name="error_link_code_format">Anna toisella laitteella näkyvä 6-numeroinen koodi.</string>
     <string name="error_linking_rate_limited">Liian monta yhdistämisyritystä. Yritä uudelleen 15 minuutin kuluttua.</string>
     <string name="error_invalid_request">Pyyntö oli virheellinen. Päivitä sovellus ja yritä uudelleen.</string>
+    <string name="tap_no_app">Tämä puhelin ei pysty tekemään sitä. Asenna sovellus, joka pystyy, ja yritä uudelleen.</string>
+    <string name="tap_no_browser">Selainta ei löytynyt. Asenna selain avataksesi tämän sivun.</string>
+    <string name="notif_permission_denied">SurfSensen ilmoitukset on poistettu käytöstä. Ota ne käyttöön puhelimen asetuksista ja yritä uudelleen.</string>
+    <string name="export_no_picker">Puhelimessa ei ole sovellusta, joka voisi tallentaa tiedostoja. Ota Tiedostot-sovellus käyttöön asetuksissa ja yritä uudelleen.</string>
+    <string name="week_share_nothing">Tästä viikosta ei ole vielä tarpeeksi jaettavaa. Yritä uudelleen, kun olet käyttänyt sovellusta vielä päivän.</string>
 </resources>

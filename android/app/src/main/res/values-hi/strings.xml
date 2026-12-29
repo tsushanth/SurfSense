@@ -249,4 +249,9 @@
     <string name="error_link_code_format">दूसरे डिवाइस पर दिखा 6 अंकों का कोड दर्ज करें।</string>
     <string name="error_linking_rate_limited">लिंक करने के बहुत अधिक प्रयास। 15 मिनट बाद फिर से कोशिश करें।</string>
     <string name="error_invalid_request">अनुरोध अमान्य था। ऐप अपडेट करें और फिर से कोशिश करें।</string>
+    <string name="tap_no_app">इस फ़ोन पर ऐसा कोई ऐप नहीं है जो यह कर सके। कोई ऐसा ऐप इंस्टॉल करें और फिर से कोशिश करें।</string>
+    <string name="tap_no_browser">कोई वेब ब्राउज़र नहीं मिला। यह पेज खोलने के लिए कोई ब्राउज़र इंस्टॉल करें।</string>
+    <string name="notif_permission_denied">SurfSense के लिए सूचनाएँ बंद हैं। अपने फ़ोन की सेटिंग में जाकर उन्हें चालू करें और फिर से कोशिश करें।</string>
+    <string name="export_no_picker">इस फ़ोन पर ऐसा कोई ऐप नहीं है जो फ़ाइलें सेव कर सके। सेटिंग में Files ऐप चालू करें और फिर से कोशिश करें।</string>
+    <string name="week_share_nothing">शेयर करने के लिए इस हफ़्ते का डेटा अभी काफ़ी नहीं है। एक दिन और इस्तेमाल करने के बाद फिर से कोशिश करें।</string>
 </resources>

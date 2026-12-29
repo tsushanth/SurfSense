@@ -254,4 +254,9 @@
     <string name="error_link_code_format">Enter the 6-digit code shown on the other device.</string>
     <string name="error_linking_rate_limited">Too many linking attempts. Try again in 15 minutes.</string>
     <string name="error_invalid_request">The request was invalid. Update the app and try again.</string>
+    <string name="tap_no_app">No app on this phone can do that. Install one that can, then try again.</string>
+    <string name="tap_no_browser">No web browser found. Install a browser to open this page.</string>
+    <string name="notif_permission_denied">Notifications are off for SurfSense. Turn them on in your phone\'s Settings, then try again.</string>
+    <string name="export_no_picker">No app on this phone can save files. Turn on the Files app in Settings, then try again.</string>
+    <string name="week_share_nothing">There isn\'t enough of this week to share yet. Try again after another day of use.</string>
 </resources>

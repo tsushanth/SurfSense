@@ -53,6 +53,7 @@ fun WeeklyOfferCard(weekHasData: Boolean, modifier: Modifier = Modifier) {
     val launcher = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
         NotifEvents.permission(granted, "week_offer")
         close(enabled = granted)
+        if (!granted) android.widget.Toast.makeText(context, com.kreativekoala.surfsense.R.string.notif_permission_denied, android.widget.Toast.LENGTH_LONG).show()
     }
 
     if (!visible || !weekHasData) return

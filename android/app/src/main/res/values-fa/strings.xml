@@ -211,4 +211,9 @@
     <string name="error_link_code_format">کد ۶ رقمی نمایش‌داده‌شده در دستگاه دیگر را وارد کنید.</string>
     <string name="error_linking_rate_limited">تلاش‌های اتصال بیش از حد. ۱۵ دقیقه دیگر دوباره تلاش کنید.</string>
     <string name="error_invalid_request">درخواست نامعتبر بود. برنامه را به‌روزرسانی کنید و دوباره تلاش کنید.</string>
+    <string name="tap_no_app">هیچ برنامه‌ای روی این گوشی نمی‌تواند این کار را انجام دهد. یکی نصب کنید که بتواند و دوباره امتحان کنید.</string>
+    <string name="tap_no_browser">مرورگری پیدا نشد. برای باز کردن این صفحه، یک مرورگر نصب کنید.</string>
+    <string name="notif_permission_denied">اعلان‌ها برای SurfSense خاموش است. آن‌ها را در تنظیمات گوشی روشن کنید و دوباره امتحان کنید.</string>
+    <string name="export_no_picker">هیچ برنامه‌ای روی این گوشی نمی‌تواند فایل ذخیره کند. برنامه «فایل‌ها» را در تنظیمات روشن کنید و دوباره امتحان کنید.</string>
+    <string name="week_share_nothing">هنوز اطلاعات کافی از این هفته برای اشتراک‌گذاری وجود ندارد. بعد از یک روز استفاده‌ی دیگر دوباره امتحان کنید.</string>
 </resources>

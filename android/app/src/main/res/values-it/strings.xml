@@ -251,4 +251,9 @@
     <string name="error_link_code_format">Inserisci il codice a 6 cifre mostrato sull’altro dispositivo.</string>
     <string name="error_linking_rate_limited">Troppi tentativi di collegamento. Riprova tra 15 minuti.</string>
     <string name="error_invalid_request">La richiesta non era valida. Aggiorna l’app e riprova.</string>
+    <string name="tap_no_app">Nessuna app su questo telefono può farlo. Installane una che possa, poi riprova.</string>
+    <string name="tap_no_browser">Nessun browser trovato. Installa un browser per aprire questa pagina.</string>
+    <string name="notif_permission_denied">Le notifiche sono disattivate per SurfSense. Attivale nelle Impostazioni del telefono, poi riprova.</string>
+    <string name="export_no_picker">Nessuna app su questo telefono può salvare file. Attiva l\'app File nelle Impostazioni, poi riprova.</string>
+    <string name="week_share_nothing">Non c\'è ancora abbastanza di questa settimana da condividere. Riprova dopo un altro giorno di utilizzo.</string>
 </resources>

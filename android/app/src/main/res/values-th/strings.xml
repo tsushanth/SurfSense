@@ -237,4 +237,9 @@
     <string name="error_link_code_format">ป้อนรหัส 6 หลักที่แสดงบนอุปกรณ์อีกเครื่อง</string>
     <string name="error_linking_rate_limited">พยายามลิงก์หลายครั้งเกินไป ลองอีกครั้งใน 15 นาที</string>
     <string name="error_invalid_request">คำขอไม่ถูกต้อง อัปเดตแอปแล้วลองอีกครั้ง</string>
+    <string name="tap_no_app">ไม่มีแอปในโทรศัพท์เครื่องนี้ที่ทำสิ่งนี้ได้ ติดตั้งแอปที่ทำได้ แล้วลองอีกครั้งนะ</string>
+    <string name="tap_no_browser">ไม่พบเว็บเบราว์เซอร์ ติดตั้งเบราว์เซอร์เพื่อเปิดหน้านี้</string>
+    <string name="notif_permission_denied">การแจ้งเตือนของ SurfSense ปิดอยู่ เปิดได้ในการตั้งค่าของโทรศัพท์ แล้วลองอีกครั้งนะ</string>
+    <string name="export_no_picker">ไม่มีแอปในโทรศัพท์เครื่องนี้ที่บันทึกไฟล์ได้ เปิดใช้แอปไฟล์ในการตั้งค่า แล้วลองอีกครั้งนะ</string>
+    <string name="week_share_nothing">ข้อมูลของสัปดาห์นี้ยังไม่พอสำหรับแชร์ ลองอีกครั้งหลังจากใช้งานอีกสักวันนะ</string>
 </resources>

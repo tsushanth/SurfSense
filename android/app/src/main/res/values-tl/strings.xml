@@ -249,4 +249,9 @@
     <string name="error_link_code_format">Ilagay ang 6-digit na code na nakikita sa kabilang device.</string>
     <string name="error_linking_rate_limited">Masyadong maraming pagtatangkang mag-link. Subukan ulit pagkalipas ng 15 minuto.</string>
     <string name="error_invalid_request">Hindi valid ang request. I-update ang app at subukan ulit.</string>
+    <string name="tap_no_app">Walang app sa phone na ito na kayang gumawa niyan. Mag-install ng app na kaya, tapos subukan ulit.</string>
+    <string name="tap_no_browser">Walang nahanap na web browser. Mag-install ng browser para mabuksan ang page na ito.</string>
+    <string name="notif_permission_denied">Naka-off ang mga notification para sa SurfSense. I-on ang mga ito sa Settings ng phone mo, tapos subukan ulit.</string>
+    <string name="export_no_picker">Walang app sa phone na ito na puwedeng mag-save ng mga file. I-on ang Files app sa Settings, tapos subukan ulit.</string>
+    <string name="week_share_nothing">Kulang pa ang data ng linggong ito para maibahagi. Subukan ulit pagkatapos ng isa pang araw ng paggamit.</string>
 </resources>
