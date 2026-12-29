@@ -38,6 +38,14 @@ object RatingCounters {
         else -> null
     }
 
+    /** (trigger, event) for a RatingKit-Android :update event (Play's update dialog, WhatsNew's card), or null when not counted. */
+    fun forUpdate(name: String): Pair<String, LifecycleEvent>? = when (name) {
+        "update_prompt_shown", "whats_new_shown" -> name to LifecycleEvent.SHOWN
+        "update_accepted", "update_installed", "fallback_store_opened" -> name to LifecycleEvent.ANSWERED
+        "update_dismissed", "whats_new_dismissed" -> name to LifecycleEvent.DISMISSED
+        else -> null
+    }
+
     private val io = Executors.newSingleThreadExecutor { r -> Thread(r, "rating-counters").apply { isDaemon = true } }
     @Volatile private var enabled = false
     /** Why this install looks like a store robot or a non-Play install (RobotDevice), or null. Robots are tagged, not dropped. */

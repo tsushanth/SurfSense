@@ -37,6 +37,8 @@ internal fun RatingMomentWhenSeen(hasData: Boolean, failures: Int, placement: St
         val activity = context.findRatingActivity() ?: return@LaunchedEffect
         activity.lifecycle.repeatOnLifecycle(Lifecycle.State.RESUMED) {
             delay(RATING_DELAY_MS)
+            // Usage data seen: the next return to the app's main screen is a calm moment for Play's update dialog.
+            com.kreativekoala.update.InAppUpdate.noteCalmMoment()
             if (RatingMoments.markToday(context)) RatingKit.trackAction(activity)
             Enjoy.recordSuccess(context, "stats_seen")
             if (!ExitFeedback.returnPromptThisProcess) Enjoy.maybeShow(activity, placement)
