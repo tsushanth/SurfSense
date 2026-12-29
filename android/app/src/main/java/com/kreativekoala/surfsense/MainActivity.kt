@@ -83,6 +83,9 @@ class MainActivity : AppCompatActivity() {
     override fun onResume() {
         super.onResume()
         com.kreativekoala.surfsense.feedback.ExitFeedback.onVisible(this, true)
+        // Home: after usage data was seen (calm moment), Play's update dialog may open here (behind the remote flag);
+        // otherwise the "Update available / What's new" card, 1.5 s later (at most one per process).
+        com.kreativekoala.update.InAppUpdate.onHomeResumed(this)
     }
 
     override fun onPause() {

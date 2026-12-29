@@ -78,6 +78,8 @@ dependencies {
     implementation(project(":usersignal"))
     implementation(project(":ratingkit"))
     implementation(project(":enjoy"))
+    implementation(project(":whatsnew"))
+    implementation(project(":update"))
     // AndroidX Core
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.appcompat)

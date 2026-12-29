@@ -25,6 +25,15 @@ class SurfSenseApp : Application() {
         com.kreativekoala.surfsense.feedback.RatingCounters.init(this)
         // Which tabs and features are used: names only, once per install per day (same counters endpoint).
         com.kreativekoala.surfsense.feedback.FeatureCounters.init(this)
+        // In-app updates (RatingKit-Android :update): Play's update dialog at a calm moment, behind the remote flag
+        // kreativekoala.llc/app-flags/<pkg>.json (missing = off), plus the "Update available / What's new" card (:whatsnew,
+        // new to this app: cards only while that flag file says "whats_new": true; no update notification). Events go to the
+        // same id-free prompt counters as the review card (update_prompt_shown, ...; names only).
+        com.kreativekoala.update.InAppUpdate.init(this, com.kreativekoala.update.InAppUpdate.Config(
+            gateWhatsNew = true,
+            whatsNewConfig = com.kreativekoala.whatsnew.WhatsNew.Config(notificationSmallIcon = R.drawable.ic_notification, notifications = false),
+            analytics = { name, _ -> com.kreativekoala.surfsense.feedback.RatingCounters.forUpdate(name)?.let { com.kreativekoala.surfsense.feedback.RatingCounters.count(it.first, it.second) } },
+        ))
     }
 }
 
