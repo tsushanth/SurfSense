@@ -130,6 +130,7 @@
     <!-- Maker steps (usage/MakerSteps.kt): menu names differ per maker skin and Android version. -->
     <string name="usage_access_steps_xiaomi">On Xiaomi phones: Settings &gt; Apps &gt; Permissions &gt; Special app access (or Other permissions) &gt; Usage data access &gt; SurfSense &gt; Allow.</string>
     <string name="usage_access_steps_oppo">On realme and OPPO phones: Settings &gt; Apps &gt; Special app access &gt; Usage data access &gt; SurfSense &gt; Allow.</string>
+    <string name="usage_access_steps_samsung">On Samsung phones: Settings &gt; Apps &gt; ⋮ (top right) &gt; Special access &gt; Usage data access &gt; SurfSense &gt; Allow.</string>
     <string name="usage_access_still_off">Usage access is still off, so nothing on this phone can be counted.</string>
 
     <!-- Today and Week (10.1.0) -->

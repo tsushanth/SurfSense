@@ -128,6 +128,7 @@
     <string name="usage_access_steps">Ketik butang di bawah. Jika senarai dipaparkan, pilih SurfSense. Hidupkan akses penggunaan, kemudian kembali.</string>
     <string name="usage_access_steps_xiaomi">Pada telefon Xiaomi: Tetapan &gt; Apl &gt; Kebenaran &gt; Akses apl khas (atau Kebenaran lain) &gt; Akses data penggunaan &gt; SurfSense &gt; Benarkan.</string>
     <string name="usage_access_steps_oppo">Pada telefon realme dan OPPO: Tetapan &gt; Apl &gt; Akses apl khas &gt; Akses data penggunaan &gt; SurfSense &gt; Benarkan.</string>
+    <string name="usage_access_steps_samsung">Pada telefon Samsung: Tetapan &gt; Apl &gt; ⋮ (atas kanan) &gt; Akses khas &gt; Akses data penggunaan &gt; SurfSense &gt; Benarkan.</string>
     <string name="usage_access_still_off">Akses penggunaan masih dimatikan, jadi tiada apa yang boleh dikira pada telefon ini.</string>
 
     <!-- Today and Week (10.1.0) -->

@@ -118,6 +118,7 @@
     <string name="usage_access_steps">Aşağıdaki düğmeye dokunun. Liste görürseniz SurfSense\'i seçin. Kullanım erişimini açın ve geri dönün.</string>
     <string name="usage_access_steps_xiaomi">Xiaomi telefonlarda: Ayarlar &gt; Uygulamalar &gt; İzinler &gt; Özel uygulama erişimi (veya Diğer izinler) &gt; Kullanım verilerine erişim &gt; SurfSense &gt; İzin ver.</string>
     <string name="usage_access_steps_oppo">realme ve OPPO telefonlarda: Ayarlar &gt; Uygulamalar &gt; Özel uygulama erişimi &gt; Kullanım verilerine erişim &gt; SurfSense &gt; İzin ver.</string>
+    <string name="usage_access_steps_samsung">Samsung telefonlarda: Ayarlar &gt; Uygulamalar &gt; ⋮ (sağ üst) &gt; Özel erişim &gt; Kullanım verilerine erişim &gt; SurfSense &gt; İzin ver.</string>
     <string name="usage_access_still_off">Kullanım erişimi hâlâ kapalı, bu yüzden bu telefonda hiçbir şey sayılamıyor.</string>
 
     <!-- Today and Week (10.1.0) -->

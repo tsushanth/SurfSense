@@ -128,6 +128,7 @@
     <string name="usage_access_steps">Toque no botão abaixo. Se aparecer uma lista, escolha SurfSense. Ative o acesso de uso e volte.</string>
     <string name="usage_access_steps_xiaomi">Em celulares Xiaomi: Configurações &gt; Apps &gt; Permissões &gt; Acesso especial a apps (ou Outras permissões) &gt; Acesso aos dados de uso &gt; SurfSense &gt; Permitir.</string>
     <string name="usage_access_steps_oppo">Em celulares realme e OPPO: Configurações &gt; Apps &gt; Acesso especial a apps &gt; Acesso aos dados de uso &gt; SurfSense &gt; Permitir.</string>
+    <string name="usage_access_steps_samsung">Em celulares Samsung: Configurações &gt; Aplicativos &gt; ⋮ (canto superior direito) &gt; Acesso especial &gt; Acesso aos dados de uso &gt; SurfSense &gt; Permitir.</string>
     <string name="usage_access_still_off">O acesso de uso continua desativado, então nada neste telefone pode ser contado.</string>
 
     <!-- Today and Week (10.1.0) -->

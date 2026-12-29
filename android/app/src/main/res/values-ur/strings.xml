@@ -102,6 +102,7 @@
     <string name="usage_access_steps">نیچے والا بٹن دبائیں۔ اگر فہرست نظر آئے تو SurfSense منتخب کریں۔ استعمال کی رسائی آن کریں، پھر واپس آئیں۔</string>
     <string name="usage_access_steps_xiaomi">Xiaomi فونز پر: ترتیبات &gt; ایپس &gt; اجازتیں &gt; ایپ کی خصوصی رسائی (یا دیگر اجازتیں) &gt; استعمال کے ڈیٹا تک رسائی &gt; SurfSense &gt; اجازت دیں۔</string>
     <string name="usage_access_steps_oppo">realme اور OPPO فونز پر: ترتیبات &gt; ایپس &gt; ایپ کی خصوصی رسائی &gt; استعمال کے ڈیٹا تک رسائی &gt; SurfSense &gt; اجازت دیں۔</string>
+    <string name="usage_access_steps_samsung">Samsung فونز پر: ترتیبات &gt; ایپس &gt; ⋮ (اوپر دائیں) &gt; خصوصی رسائی &gt; استعمال کے ڈیٹا تک رسائی &gt; SurfSense &gt; اجازت دیں۔</string>
     <string name="usage_access_still_off">استعمال کی رسائی ابھی بھی بند ہے، اس لیے اس فون پر کچھ بھی شمار نہیں ہو سکتا۔</string>
     <string name="tab_today">آج</string>
     <string name="tab_week">ہفتہ</string>

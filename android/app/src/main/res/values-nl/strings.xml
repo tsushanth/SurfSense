@@ -118,6 +118,7 @@
     <string name="usage_access_steps">Tik op de knop hieronder. Zie je een lijst, kies dan SurfSense. Zet gebruikstoegang aan en kom terug.</string>
     <string name="usage_access_steps_xiaomi">Op Xiaomi-telefoons: Instellingen &gt; Apps &gt; Rechten &gt; Speciale app-toegang (of Andere rechten) &gt; Toegang tot gebruiksgegevens &gt; SurfSense &gt; Toestaan.</string>
     <string name="usage_access_steps_oppo">Op realme- en OPPO-telefoons: Instellingen &gt; Apps &gt; Speciale app-toegang &gt; Toegang tot gebruiksgegevens &gt; SurfSense &gt; Toestaan.</string>
+    <string name="usage_access_steps_samsung">Op Samsung-telefoons: Instellingen &gt; Apps &gt; ⋮ (rechtsboven) &gt; Speciale toegang &gt; Toegang tot gebruiksgegevens &gt; SurfSense &gt; Toestaan.</string>
     <string name="usage_access_still_off">Gebruikstoegang staat nog uit, dus op deze telefoon kan niets worden geteld.</string>
 
     <!-- Today and Week (10.1.0) -->

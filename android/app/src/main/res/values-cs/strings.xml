@@ -106,6 +106,7 @@
     <string name="usage_access_steps">Klepni na tlačítko níže. Pokud se zobrazí seznam, vyber SurfSense. Zapni přístup k údajům o využití a vrať se.</string>
     <string name="usage_access_steps_xiaomi">Na telefonech Xiaomi: Nastavení &gt; Aplikace &gt; Oprávnění &gt; Zvláštní přístup aplikací (nebo Další oprávnění) &gt; Přístup k údajům o využití &gt; SurfSense &gt; Povolit.</string>
     <string name="usage_access_steps_oppo">Na telefonech realme a OPPO: Nastavení &gt; Aplikace &gt; Zvláštní přístup aplikací &gt; Přístup k údajům o využití &gt; SurfSense &gt; Povolit.</string>
+    <string name="usage_access_steps_samsung">Na telefonech Samsung: Nastavení &gt; Aplikace &gt; ⋮ (vpravo nahoře) &gt; Zvláštní přístup &gt; Přístup k údajům o využití &gt; SurfSense &gt; Povolit.</string>
     <string name="usage_access_still_off">Přístup k údajům o využití je stále vypnutý, takže v tomto telefonu nelze nic počítat.</string>
     <string name="tab_today">Dnes</string>
     <string name="tab_week">Týden</string>

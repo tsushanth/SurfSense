@@ -102,6 +102,7 @@
     <string name="usage_access_steps">Napauta alla olevaa painiketta. Jos näet luettelon, valitse SurfSense. Ota käyttötietojen käyttöoikeus käyttöön ja palaa tänne.</string>
     <string name="usage_access_steps_xiaomi">Xiaomi-puhelimissa: Asetukset &gt; Sovellukset &gt; Luvat &gt; Sovellusten erikoiskäyttöoikeudet (tai Muut luvat) &gt; Käyttötietojen käyttöoikeus &gt; SurfSense &gt; Salli.</string>
     <string name="usage_access_steps_oppo">realme- ja OPPO-puhelimissa: Asetukset &gt; Sovellukset &gt; Sovellusten erikoiskäyttöoikeudet &gt; Käyttötietojen käyttöoikeus &gt; SurfSense &gt; Salli.</string>
+    <string name="usage_access_steps_samsung">Samsung-puhelimissa: Asetukset &gt; Sovellukset &gt; ⋮ (oikeassa yläkulmassa) &gt; Erikoiskäyttöoikeudet &gt; Käyttötietojen käyttöoikeus &gt; SurfSense &gt; Salli.</string>
     <string name="usage_access_still_off">Käyttötietojen käyttöoikeus on yhä pois päältä, joten tässä puhelimessa ei voida laskea mitään.</string>
     <string name="tab_today">Tänään</string>
     <string name="tab_week">Viikko</string>

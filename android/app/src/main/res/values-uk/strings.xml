@@ -106,6 +106,7 @@
     <string name="usage_access_steps">Натисніть кнопку нижче. Якщо з’явиться список, виберіть SurfSense. Увімкніть доступ до даних про використання й поверніться.</string>
     <string name="usage_access_steps_xiaomi">На телефонах Xiaomi: Налаштування &gt; Додатки &gt; Дозволи &gt; Спеціальний доступ (або Інші дозволи) &gt; Доступ до даних про використання &gt; SurfSense &gt; Дозволити.</string>
     <string name="usage_access_steps_oppo">На телефонах realme і OPPO: Налаштування &gt; Додатки &gt; Спеціальний доступ &gt; Доступ до даних про використання &gt; SurfSense &gt; Дозволити.</string>
+    <string name="usage_access_steps_samsung">На телефонах Samsung: Налаштування &gt; Програми &gt; ⋮ (угорі праворуч) &gt; Спеціальний доступ &gt; Доступ до даних про використання &gt; SurfSense &gt; Дозволити.</string>
     <string name="usage_access_still_off">Доступ до даних про використання досі вимкнено, тому на цьому телефоні нічого не можна порахувати.</string>
     <string name="tab_today">Сьогодні</string>
     <string name="tab_week">Тиждень</string>

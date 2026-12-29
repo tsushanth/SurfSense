@@ -128,6 +128,7 @@
     <string name="usage_access_steps">Tippe auf die Schaltfläche unten. Falls eine Liste erscheint, wähle SurfSense. Schalte den Nutzungsdatenzugriff ein und komm zurück.</string>
     <string name="usage_access_steps_xiaomi">Auf Xiaomi-Handys: Einstellungen &gt; Apps &gt; Berechtigungen &gt; Spezieller App-Zugriff (oder Weitere Berechtigungen) &gt; Zugriff auf Nutzungsdaten &gt; SurfSense &gt; Zulassen.</string>
     <string name="usage_access_steps_oppo">Auf realme- und OPPO-Handys: Einstellungen &gt; Apps &gt; Spezieller App-Zugriff &gt; Zugriff auf Nutzungsdaten &gt; SurfSense &gt; Zulassen.</string>
+    <string name="usage_access_steps_samsung">Auf Samsung-Handys: Einstellungen &gt; Apps &gt; ⋮ (oben rechts) &gt; Spezieller Zugriff &gt; Zugriff auf Nutzungsdaten &gt; SurfSense &gt; Zulassen.</string>
     <string name="usage_access_still_off">Der Nutzungsdatenzugriff ist noch aus, deshalb kann auf diesem Telefon nichts gezählt werden.</string>
 
     <!-- Today and Week (10.1.0) -->
