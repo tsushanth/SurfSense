@@ -239,6 +239,8 @@ private fun ExportEffects(
                 launcher.launch(name)
             } catch (e: ActivityNotFoundException) {
                 onWrite(null)
+                // No app on the phone can save files: say so instead of the export quietly ending.
+                android.widget.Toast.makeText(context, R.string.export_no_picker, android.widget.Toast.LENGTH_LONG).show()
             }
         }
     }
@@ -314,6 +316,7 @@ private fun LinkRow(label: String, url: String) {
                 try {
                     context.startActivity(Intent(Intent.ACTION_VIEW, url.toUri()))
                 } catch (_: Exception) {
+                    android.widget.Toast.makeText(context, R.string.tap_no_browser, android.widget.Toast.LENGTH_LONG).show()
                 }
             }
             .padding(vertical = 12.dp),
@@ -474,6 +477,8 @@ private fun WeeklySummarySwitchRow() {
     val launcher = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
         com.kreativekoala.surfsense.notify.NotifEvents.permission(granted, "settings")
         if (granted) set(true)
+        // The switch stays off: say why (after "don't ask again" Android shows no dialog at all).
+        else android.widget.Toast.makeText(context, R.string.notif_permission_denied, android.widget.Toast.LENGTH_LONG).show()
     }
     val label = stringResource(R.string.notif_weekly_setting)
     Row(

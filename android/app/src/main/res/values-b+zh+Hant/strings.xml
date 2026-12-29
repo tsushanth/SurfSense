@@ -247,4 +247,9 @@
     <string name="error_link_code_format">請輸入另一臺裝置上顯示的 6 位程式碼。</string>
     <string name="error_linking_rate_limited">關聯嘗試次數過多。請 15 分鐘後重試。</string>
     <string name="error_invalid_request">請求無效。請更新應用後重試。</string>
+    <string name="tap_no_app">這支手機上沒有可以執行此操作的應用程式。請先安裝一個，然後再試一次。</string>
+    <string name="tap_no_browser">找不到網頁瀏覽器。請安裝瀏覽器以開啟此頁面。</string>
+    <string name="notif_permission_denied">SurfSense 的通知已關閉。請到手機的「設定」中開啟，然後再試一次。</string>
+    <string name="export_no_picker">這支手機上沒有可以儲存檔案的應用程式。請到「設定」中啟用「檔案」應用程式，然後再試一次。</string>
+    <string name="week_share_nothing">這週的內容還不夠分享。再使用一天後再試試看吧。</string>
 </resources>

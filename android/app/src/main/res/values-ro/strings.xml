@@ -211,4 +211,9 @@
     <string name="error_link_code_format">Introdu codul din 6 cifre afișat pe celălalt dispozitiv.</string>
     <string name="error_linking_rate_limited">Prea multe încercări de asociere. Încearcă din nou peste 15 minute.</string>
     <string name="error_invalid_request">Cererea nu a fost validă. Actualizează aplicația și încearcă din nou.</string>
+    <string name="tap_no_app">Nicio aplicație de pe acest telefon nu poate face asta. Instalează una care poate, apoi încearcă din nou.</string>
+    <string name="tap_no_browser">Nu am găsit niciun browser web. Instalează un browser pentru a deschide această pagină.</string>
+    <string name="notif_permission_denied">Notificările sunt dezactivate pentru SurfSense. Activează-le din Setările telefonului, apoi încearcă din nou.</string>
+    <string name="export_no_picker">Nicio aplicație de pe acest telefon nu poate salva fișiere. Activează aplicația Fișiere din Setări, apoi încearcă din nou.</string>
+    <string name="week_share_nothing">Nu ai încă suficientă activitate în această săptămână pentru a o trimite. Încearcă din nou după încă o zi de utilizare.</string>
 </resources>

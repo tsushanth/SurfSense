@@ -247,4 +247,9 @@
     <string name="error_link_code_format">もう一方のデバイスに表示されている6桁のコードを入力してください。</string>
     <string name="error_linking_rate_limited">リンクの試行回数が多すぎます。15分後にもう一度お試しください。</string>
     <string name="error_invalid_request">リクエストが無効です。アプリを更新してもう一度お試しください。</string>
+    <string name="tap_no_app">このスマートフォンには対応できるアプリがありません。対応するアプリをインストールして、もう一度お試しください。</string>
+    <string name="tap_no_browser">ウェブブラウザが見つかりません。このページを開くには、ブラウザをインストールしてください。</string>
+    <string name="notif_permission_denied">SurfSenseの通知がオフになっています。スマートフォンの設定でオンにして、もう一度お試しください。</string>
+    <string name="export_no_picker">このスマートフォンにはファイルを保存できるアプリがありません。設定で「ファイル」アプリをオンにして、もう一度お試しください。</string>
+    <string name="week_share_nothing">共有できる今週のデータがまだ足りません。もう1日使ってから、もう一度お試しください。</string>
 </resources>

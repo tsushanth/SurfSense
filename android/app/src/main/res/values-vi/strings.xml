@@ -237,4 +237,9 @@
     <string name="error_link_code_format">Nhập mã gồm 6 chữ số hiển thị trên thiết bị kia.</string>
     <string name="error_linking_rate_limited">Quá nhiều lần thử liên kết. Hãy thử lại sau 15 phút.</string>
     <string name="error_invalid_request">Yêu cầu không hợp lệ. Hãy cập nhật ứng dụng và thử lại.</string>
+    <string name="tap_no_app">Không có ứng dụng nào trên điện thoại này làm được việc đó. Hãy cài một ứng dụng phù hợp rồi thử lại nhé.</string>
+    <string name="tap_no_browser">Không tìm thấy trình duyệt web. Hãy cài một trình duyệt để mở trang này.</string>
+    <string name="notif_permission_denied">Thông báo của SurfSense đang tắt. Hãy bật trong Cài đặt của điện thoại rồi thử lại nhé.</string>
+    <string name="export_no_picker">Không có ứng dụng nào trên điện thoại này có thể lưu tệp. Hãy bật ứng dụng Tệp trong Cài đặt rồi thử lại nhé.</string>
+    <string name="week_share_nothing">Tuần này chưa có đủ dữ liệu để chia sẻ. Hãy thử lại sau một ngày sử dụng nữa nhé.</string>
 </resources>

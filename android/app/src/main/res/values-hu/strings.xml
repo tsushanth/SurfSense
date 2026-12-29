@@ -209,4 +209,9 @@
     <string name="error_link_code_format">Adja meg a másik eszközön látható 6 számjegyű kódot.</string>
     <string name="error_linking_rate_limited">Túl sok összekapcsolási kísérlet. Próbálja újra 15 perc múlva.</string>
     <string name="error_invalid_request">A kérés érvénytelen volt. Frissítse az alkalmazást, és próbálja újra.</string>
+    <string name="tap_no_app">A telefonon nincs olyan alkalmazás, amely ezt meg tudná csinálni. Telepíts egyet, majd próbáld újra.</string>
+    <string name="tap_no_browser">Nem található böngésző. Telepíts egyet az oldal megnyitásához.</string>
+    <string name="notif_permission_denied">A SurfSense értesítései ki vannak kapcsolva. Kapcsold be őket a telefon Beállításokában, majd próbáld újra.</string>
+    <string name="export_no_picker">A telefonon nincs olyan alkalmazás, amely fájlokat tudna menteni. Kapcsold be a Fájlok alkalmazást a Beállításokban, majd próbáld újra.</string>
+    <string name="week_share_nothing">Ebből a hétből még nincs elég megosztható adat. Próbáld újra egy újabb használati nap után.</string>
 </resources>

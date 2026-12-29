@@ -251,4 +251,9 @@
     <string name="error_link_code_format">Digite o código de 6 dígitos mostrado no outro dispositivo.</string>
     <string name="error_linking_rate_limited">Muitas tentativas de vinculação. Tente novamente em 15 minutos.</string>
     <string name="error_invalid_request">A solicitação era inválida. Atualize o app e tente novamente.</string>
+    <string name="tap_no_app">Nenhum app neste telemóvel consegue fazer isso. Instale um que consiga e tente novamente.</string>
+    <string name="tap_no_browser">Nenhum navegador encontrado. Instale um navegador para abrir esta página.</string>
+    <string name="notif_permission_denied">As notificações estão desativadas para o SurfSense. Ative-as nas Definições do telemóvel e tente novamente.</string>
+    <string name="export_no_picker">Nenhum app neste telemóvel consegue guardar ficheiros. Ative o app Ficheiros nas Definições e tente novamente.</string>
+    <string name="week_share_nothing">Ainda não há dados suficientes desta semana para partilhar. Tente novamente depois de mais um dia de utilização.</string>
 </resources>

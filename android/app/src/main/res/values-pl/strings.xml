@@ -253,4 +253,9 @@
     <string name="error_link_code_format">Wpisz 6-cyfrowy kod widoczny na drugim urządzeniu.</string>
     <string name="error_linking_rate_limited">Zbyt wiele prób połączenia. Spróbuj ponownie za 15 minut.</string>
     <string name="error_invalid_request">Żądanie było nieprawidłowe. Zaktualizuj aplikację i spróbuj ponownie.</string>
+    <string name="tap_no_app">Żadna aplikacja na tym telefonie nie może tego zrobić. Zainstaluj odpowiednią i spróbuj ponownie.</string>
+    <string name="tap_no_browser">Nie znaleziono przeglądarki internetowej. Zainstaluj przeglądarkę, aby otworzyć tę stronę.</string>
+    <string name="notif_permission_denied">Powiadomienia dla SurfSense są wyłączone. Włącz je w Ustawieniach telefonu i spróbuj ponownie.</string>
+    <string name="export_no_picker">Żadna aplikacja na tym telefonie nie może zapisywać plików. Włącz aplikację Pliki w Ustawieniach i spróbuj ponownie.</string>
+    <string name="week_share_nothing">Za mało danych z tego tygodnia, aby je udostępnić. Spróbuj ponownie po kolejnym dniu korzystania.</string>
 </resources>

@@ -249,4 +249,9 @@
     <string name="error_link_code_format">Gib den 6-stelligen Code ein, der auf dem anderen Gerät angezeigt wird.</string>
     <string name="error_linking_rate_limited">Zu viele Verknüpfungsversuche. Versuche es in 15 Minuten erneut.</string>
     <string name="error_invalid_request">Die Anfrage war ungültig. Aktualisiere die App und versuche es erneut.</string>
+    <string name="tap_no_app">Keine App auf diesem Handy kann das. Installiere eine passende App und versuche es dann noch einmal.</string>
+    <string name="tap_no_browser">Kein Webbrowser gefunden. Installiere einen Browser, um diese Seite zu öffnen.</string>
+    <string name="notif_permission_denied">Benachrichtigungen sind für SurfSense deaktiviert. Aktiviere sie in den Einstellungen deines Handys und versuche es dann noch einmal.</string>
+    <string name="export_no_picker">Keine App auf diesem Handy kann Dateien speichern. Aktiviere die Dateien-App in den Einstellungen und versuche es dann noch einmal.</string>
+    <string name="week_share_nothing">Für diese Woche gibt es noch nicht genug zum Teilen. Versuche es nach einem weiteren Tag Nutzung noch einmal.</string>
 </resources>

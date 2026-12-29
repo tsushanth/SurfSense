@@ -213,4 +213,9 @@
     <string name="error_link_code_format">Zadejte 6místný kód zobrazený na druhém zařízení.</string>
     <string name="error_linking_rate_limited">Příliš mnoho pokusů o propojení. Zkuste to znovu za 15 minut.</string>
     <string name="error_invalid_request">Požadavek byl neplatný. Aktualizujte aplikaci a zkuste to znovu.</string>
+    <string name="tap_no_app">Tuto akci nezvládá žádná aplikace v tomto telefonu. Nainstalujte ji a zkuste to znovu.</string>
+    <string name="tap_no_browser">Nebyl nalezen žádný webový prohlížeč. Nainstalujte si ho, abyste mohli otevřít tuto stránku.</string>
+    <string name="notif_permission_denied">Oznámení jsou pro SurfSense vypnutá. Zapněte je v Nastavení telefonu a zkuste to znovu.</string>
+    <string name="export_no_picker">Žádná aplikace v tomto telefonu nemůže ukládat soubory. Zapněte aplikaci Soubory v Nastavení a zkuste to znovu.</string>
+    <string name="week_share_nothing">Z tohoto týdne zatím není dost dat ke sdílení. Zkuste to znovu po dalším dni používání.</string>
 </resources>

@@ -211,4 +211,9 @@
     <string name="error_link_code_format">دوسرے آلے پر دکھایا گیا 6 ہندسوں کا کوڈ درج کریں۔</string>
     <string name="error_linking_rate_limited">منسلک کرنے کی بہت زیادہ کوششیں۔ 15 منٹ بعد دوبارہ کوشش کریں۔</string>
     <string name="error_invalid_request">درخواست غلط تھی۔ ایپ کو اپ ڈیٹ کریں اور دوبارہ کوشش کریں۔</string>
+    <string name="tap_no_app">اس فون پر کوئی ایپ یہ کام نہیں کر سکتی۔ ایسی ایپ انسٹال کریں اور دوبارہ کوشش کریں۔</string>
+    <string name="tap_no_browser">کوئی ویب براؤزر نہیں ملا۔ یہ صفحہ کھولنے کے لیے براؤزر انسٹال کریں۔</string>
+    <string name="notif_permission_denied">SurfSense کے لیے اطلاعات بند ہیں۔ اپنے فون کی سیٹنگز میں انہیں آن کریں اور دوبارہ کوشش کریں۔</string>
+    <string name="export_no_picker">اس فون پر کوئی ایپ فائلیں محفوظ نہیں کر سکتی۔ سیٹنگز میں Files ایپ کو آن کریں اور دوبارہ کوشش کریں۔</string>
+    <string name="week_share_nothing">اس ہفتے کا اتنا مواد نہیں ہے کہ شیئر کیا جا سکے۔ ایک اور دن استعمال کے بعد دوبارہ کوشش کریں۔</string>
 </resources>

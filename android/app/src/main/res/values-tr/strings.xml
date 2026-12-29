@@ -239,4 +239,9 @@
     <string name="error_link_code_format">Diğer cihazda gösterilen 6 haneli kodu girin.</string>
     <string name="error_linking_rate_limited">Çok fazla bağlama denemesi. 15 dakika sonra tekrar deneyin.</string>
     <string name="error_invalid_request">İstek geçersizdi. Uygulamayı güncelleyip tekrar deneyin.</string>
+    <string name="tap_no_app">Bu telefonda bunu yapabilecek bir uygulama yok. Yapabilen bir uygulama yükleyip tekrar dene.</string>
+    <string name="tap_no_browser">Web tarayıcısı bulunamadı. Bu sayfayı açmak için bir tarayıcı yükle.</string>
+    <string name="notif_permission_denied">SurfSense için bildirimler kapalı. Telefonunun Ayarlar bölümünden aç, sonra tekrar dene.</string>
+    <string name="export_no_picker">Bu telefonda dosya kaydedebilecek bir uygulama yok. Ayarlar\'dan Dosyalar uygulamasını aç, sonra tekrar dene.</string>
+    <string name="week_share_nothing">Bu haftadan paylaşmak için henüz yeterli veri yok. Bir gün daha kullandıktan sonra tekrar dene.</string>
 </resources>

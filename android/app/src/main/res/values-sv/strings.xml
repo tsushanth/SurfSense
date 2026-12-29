@@ -209,4 +209,9 @@
     <string name="error_link_code_format">Ange den 6-siffriga koden som visas på den andra enheten.</string>
     <string name="error_linking_rate_limited">För många länkningsförsök. Försök igen om 15 minuter.</string>
     <string name="error_invalid_request">Begäran var ogiltig. Uppdatera appen och försök igen.</string>
+    <string name="tap_no_app">Ingen app på den här telefonen kan göra det. Installera en som kan det och försök igen.</string>
+    <string name="tap_no_browser">Ingen webbläsare hittades. Installera en webbläsare för att öppna den här sidan.</string>
+    <string name="notif_permission_denied">Aviseringar är avstängda för SurfSense. Aktivera dem i telefonens inställningar och försök igen.</string>
+    <string name="export_no_picker">Ingen app på den här telefonen kan spara filer. Aktivera appen Filer i inställningarna och försök igen.</string>
+    <string name="week_share_nothing">Det finns inte tillräckligt med den här veckan att dela ännu. Försök igen efter ytterligare en dags användning.</string>
 </resources>

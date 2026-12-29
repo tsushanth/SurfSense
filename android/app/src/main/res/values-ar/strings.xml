@@ -247,4 +247,9 @@
     <string name="error_link_code_format">أدخل الرمز المكون من 6 أرقام المعروض على الجهاز الآخر.</string>
     <string name="error_linking_rate_limited">محاولات ربط كثيرة جدًا. حاول مرة أخرى بعد 15 دقيقة.</string>
     <string name="error_invalid_request">الطلب غير صالح. حدّث التطبيق وحاول مرة أخرى.</string>
+    <string name="tap_no_app">لا يوجد تطبيق على هذا الهاتف يمكنه تنفيذ ذلك. ثبّت تطبيقًا مناسبًا ثم حاول مرة أخرى.</string>
+    <string name="tap_no_browser">لم يتم العثور على متصفح ويب. ثبّت متصفحًا لفتح هذه الصفحة.</string>
+    <string name="notif_permission_denied">الإشعارات متوقفة لتطبيق SurfSense. فعّلها من إعدادات هاتفك ثم حاول مرة أخرى.</string>
+    <string name="export_no_picker">لا يوجد تطبيق على هذا الهاتف يمكنه حفظ الملفات. فعّل تطبيق الملفات من الإعدادات ثم حاول مرة أخرى.</string>
+    <string name="week_share_nothing">لا توجد بيانات كافية من هذا الأسبوع للمشاركة بعد. حاول مرة أخرى بعد يوم آخر من الاستخدام.</string>
 </resources>

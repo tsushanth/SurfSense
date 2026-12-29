@@ -247,4 +247,9 @@
     <string name="error_link_code_format">Masukkan kod 6 digit yang dipaparkan pada peranti lain.</string>
     <string name="error_linking_rate_limited">Terlalu banyak percubaan pautan. Cuba lagi dalam 15 minit.</string>
     <string name="error_invalid_request">Permintaan tidak sah. Kemas kini apl dan cuba lagi.</string>
+    <string name="tap_no_app">Tiada apl pada telefon ini yang boleh melakukannya. Pasang satu, kemudian cuba lagi.</string>
+    <string name="tap_no_browser">Tiada pelayar web ditemui. Pasang pelayar untuk membuka halaman ini.</string>
+    <string name="notif_permission_denied">Pemberitahuan dimatikan untuk SurfSense. Hidupkannya dalam Tetapan telefon anda, kemudian cuba lagi.</string>
+    <string name="export_no_picker">Tiada apl pada telefon ini yang boleh menyimpan fail. Hidupkan apl Fail dalam Tetapan, kemudian cuba lagi.</string>
+    <string name="week_share_nothing">Belum cukup data minggu ini untuk dikongsi. Cuba lagi selepas sehari lagi menggunakannya.</string>
 </resources>
