@@ -128,6 +128,7 @@
     <string name="usage_access_steps">點按下方按鈕。如果出現清單，請選擇 SurfSense。開啟使用情況存取權，然後返回。</string>
     <string name="usage_access_steps_xiaomi">小米手機：設定 &gt; 應用程式 &gt; 權限 &gt; 特殊應用程式存取權（或其他權限）&gt; 使用情況存取權 &gt; SurfSense &gt; 允許。</string>
     <string name="usage_access_steps_oppo">realme 和 OPPO 手機：設定 &gt; 應用程式 &gt; 特殊應用程式存取權 &gt; 使用情況存取權 &gt; SurfSense &gt; 允許。</string>
+    <string name="usage_access_steps_samsung">Samsung 手機：設定 &gt; 應用程式 &gt; ⋮（右上角）&gt; 特殊存取權 &gt; 使用情況存取權 &gt; SurfSense &gt; 允許。</string>
     <string name="usage_access_still_off">使用情況存取權仍未開啟，因此無法統計這支手機上的任何資料。</string>
 
     <!-- Today and Week (10.1.0) -->

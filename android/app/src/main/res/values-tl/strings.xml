@@ -128,6 +128,7 @@
     <string name="usage_access_steps">I-tap ang button sa ibaba. Kung may listahan, piliin ang SurfSense. I-on ang access sa paggamit, pagkatapos ay bumalik.</string>
     <string name="usage_access_steps_xiaomi">Sa mga Xiaomi phone: Mga Setting &gt; Mga App &gt; Mga Pahintulot &gt; Espesyal na access ng app (o Iba pang pahintulot) &gt; Access sa data ng paggamit &gt; SurfSense &gt; Payagan.</string>
     <string name="usage_access_steps_oppo">Sa mga realme at OPPO phone: Mga Setting &gt; Mga App &gt; Espesyal na access ng app &gt; Access sa data ng paggamit &gt; SurfSense &gt; Payagan.</string>
+    <string name="usage_access_steps_samsung">Sa mga Samsung phone: Mga Setting &gt; Mga App &gt; ⋮ (kanang itaas) &gt; Espesyal na access &gt; Access sa data ng paggamit &gt; SurfSense &gt; Payagan.</string>
     <string name="usage_access_still_off">Naka-off pa rin ang access sa paggamit, kaya walang mabibilang sa teleponong ito.</string>
 
     <!-- Today and Week (10.1.0) -->

@@ -104,6 +104,7 @@
     <string name="usage_access_steps">Atinge butonul de mai jos. Dacă apare o listă, alege SurfSense. Activează accesul la datele de utilizare, apoi revino.</string>
     <string name="usage_access_steps_xiaomi">Pe telefoanele Xiaomi: Setări &gt; Aplicații &gt; Permisiuni &gt; Acces special pentru aplicații (sau Alte permisiuni) &gt; Acces la datele de utilizare &gt; SurfSense &gt; Permite.</string>
     <string name="usage_access_steps_oppo">Pe telefoanele realme și OPPO: Setări &gt; Aplicații &gt; Acces special pentru aplicații &gt; Acces la datele de utilizare &gt; SurfSense &gt; Permite.</string>
+    <string name="usage_access_steps_samsung">Pe telefoanele Samsung: Setări &gt; Aplicații &gt; ⋮ (dreapta sus) &gt; Acces special &gt; Acces la datele de utilizare &gt; SurfSense &gt; Permite.</string>
     <string name="usage_access_still_off">Accesul la datele de utilizare este încă dezactivat, așa că nimic de pe acest telefon nu poate fi numărat.</string>
     <string name="tab_today">Astăzi</string>
     <string name="tab_week">Săptămâna</string>

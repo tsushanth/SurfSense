@@ -23,8 +23,14 @@ class MakerStepsTest {
     }
 
     @Test
+    fun samsungFamily() {
+        assertEquals(MakerSteps.Family.SAMSUNG, MakerSteps.family("samsung", "samsung"))
+        assertEquals(R.string.usage_access_steps_samsung, MakerSteps.stepsRes(MakerSteps.Family.SAMSUNG))
+    }
+
+    @Test
     fun otherPhonesGetNothing() {
-        for ((m, b) in listOf("samsung" to "samsung", "Google" to "google", "motorola" to "motorola", "HUAWEI" to "HUAWEI")) {
+        for ((m, b) in listOf("Google" to "google", "motorola" to "motorola", "HUAWEI" to "HUAWEI")) {
             assertNull(MakerSteps.family(m, b))
         }
         assertNull(MakerSteps.family(null, null))

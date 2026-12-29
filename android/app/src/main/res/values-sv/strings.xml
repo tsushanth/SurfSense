@@ -102,6 +102,7 @@
     <string name="usage_access_steps">Tryck på knappen nedan. Om du ser en lista väljer du SurfSense. Slå på åtkomst till användningsdata och gå sedan tillbaka.</string>
     <string name="usage_access_steps_xiaomi">På Xiaomi-telefoner: Inställningar &gt; Appar &gt; Behörigheter &gt; Särskild appåtkomst (eller Andra behörigheter) &gt; Åtkomst till användningsdata &gt; SurfSense &gt; Tillåt.</string>
     <string name="usage_access_steps_oppo">På realme- och OPPO-telefoner: Inställningar &gt; Appar &gt; Särskild appåtkomst &gt; Åtkomst till användningsdata &gt; SurfSense &gt; Tillåt.</string>
+    <string name="usage_access_steps_samsung">På Samsung-telefoner: Inställningar &gt; Appar &gt; ⋮ (uppe till höger) &gt; Särskild åtkomst &gt; Åtkomst till användningsdata &gt; SurfSense &gt; Tillåt.</string>
     <string name="usage_access_still_off">Åtkomsten till användningsdata är fortfarande av, så inget på den här telefonen kan räknas.</string>
     <string name="tab_today">Idag</string>
     <string name="tab_week">Vecka</string>
