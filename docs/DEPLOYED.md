@@ -1,5 +1,10 @@
 # Deployed state
 
+## 2026-12-29 Android 10.2.23 (38): production completed 100% (unresponsive-tap fixes)
+- Source: origin/main `10a5855` (squash of bump PR #111 on top of #109 and #110); built in a detached worktree at that commit (tree identical), build-slot (kit isolation), `:app:bundleRelease :app:assembleRelease` with exitFeedbackKey, R8/minify unchanged. Unit tests ran on the audit PR (250/250), not re-run for the version-only bump. AAB sha256 `954e8f2385bbb79f082385e6f74f418114c3404e8e993fbbd6f3c997e81fc972`, upload cert ED:D1:37:83:...:52:F7.
+- Play edit `10588174086584345445`, notes "Every button now responds, with a clear message when something can't be done.". Read back: production = 38 only, completed. Previous: 10.2.22 (37). Rollback: fix forward as 39.
+- S22 release-config smoke (upload-key universal APK, uninstalled after): cold start, no crash, Samsung usage-access line shown; with notifications denied, the Week offer card Turn on and Settings > Weekly summary each showed "Notifications are off for SurfSense. Turn them on in your..." and the switch stayed off; Share this week opened the share sheet (the phone already had a day of usage, so the day-1 'not enough to share' case did not apply).
+
 ## 2026-12-29 Android 10.2.22 (37) committed to production 100% (Samsung usage-access steps line)
 - Carries #106: MakerSteps.Family.SAMSUNG and `usage_access_steps_samsung`, shown on Samsung phones where the Xiaomi/OPPO lines already show. English is exactly the owner-approved line (12-29, via the main session): "On Samsung phones: Settings > Apps > ⋮ (top right) > Special access > Usage data access > SurfSense > Allow."; 32 locales translated from each locale's OPPO line wording (not checked on a Samsung phone in those languages).
 - main `c57e131` (squash of #106), `android/` tree identical to the built branch. `:app:testDebugUnitTest` 0 failures (MakerStepsTest samsungFamily added); `:app:bundleRelease` signed with the upload key, exit feedback key set; minify unchanged (off). Bundle SHA-256 starts 4b6e86f6fad08bc5.
