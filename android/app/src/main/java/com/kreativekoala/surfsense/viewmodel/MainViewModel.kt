@@ -322,7 +322,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
                 _uiState.value = _uiState.value.copy(
                     isLoading = false,
                     todayLoaded = true,
-                    error = e.message ?: "Failed to load data"
+                    error = ErrorMessages.from(getApplication(), e)
                 )
             }
         }
