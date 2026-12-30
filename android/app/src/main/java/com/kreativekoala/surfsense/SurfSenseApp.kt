@@ -34,6 +34,13 @@ class SurfSenseApp : Application() {
             whatsNewConfig = com.kreativekoala.whatsnew.WhatsNew.Config(notificationSmallIcon = R.drawable.ic_notification, notifications = false),
             analytics = { name, _ -> com.kreativekoala.surfsense.feedback.RatingCounters.forUpdate(name)?.let { com.kreativekoala.surfsense.feedback.RatingCounters.count(it.first, it.second) } },
         ))
+        // Fix notices (RatingKit-Android :notices): "we're fixing a problem you ran into" / "it's fixed", from the fix harness via the
+        // failure-reporter Worker. Inert until the Worker serves notices. No ids passed: this app sends no app_lifecycle install id
+        // and sets no failure-reporter user_ref (the kit still uses its own id and broadcasts).
+        com.kreativekoala.notices.Notices.init(this, com.kreativekoala.notices.Notices.Config(
+            appId = "surfsense",
+            analytics = { name, _ -> com.kreativekoala.surfsense.feedback.RatingCounters.forUpdate(name)?.let { com.kreativekoala.surfsense.feedback.RatingCounters.count(it.first, it.second) } },
+        ))
     }
 }
 

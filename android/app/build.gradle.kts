@@ -78,6 +78,7 @@ dependencies {
     implementation(project(":usersignal"))
     implementation(project(":ratingkit"))
     implementation(project(":enjoy"))
+    implementation(project(":notices")) // fix notices: "we're fixing a problem you ran into" card (off until the Worker serves notices)
     implementation(project(":whatsnew"))
     implementation(project(":update"))
     // AndroidX Core
