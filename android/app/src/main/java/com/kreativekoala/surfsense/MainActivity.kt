@@ -86,6 +86,8 @@ class MainActivity : AppCompatActivity() {
         // Home: after usage data was seen (calm moment), Play's update dialog may open here (behind the remote flag);
         // otherwise the "Update available / What's new" card, 1.5 s later (at most one per process).
         com.kreativekoala.update.InAppUpdate.onHomeResumed(this)
+        // Fix notice card, after the other prompts; never in a session where one of them showed (the kit enforces it).
+        com.kreativekoala.notices.Notices.maybeShow(this)
     }
 
     override fun onPause() {
