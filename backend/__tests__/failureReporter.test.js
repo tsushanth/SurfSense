@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
-import { reportBackendError, reportRouteError, reportFailure, reportUserFailure, isEnabled } from '../failureReporter.js';
+import { reportBackendError, reportFailure, reportUserFailure, isEnabled } from '../failureReporter.js';
 import { createOutageMonitor } from '../outageMonitor.js';
 
 const flush = () => new Promise((r) => setTimeout(r, 0));
@@ -34,14 +34,13 @@ describe('failureReporter', () => {
         vi.stubEnv('NODE_ENV', 'production');
         vi.stubEnv('FAILURE_REPORTER_FORCE', '1'); // the test runner would otherwise keep the reporter off
         vi.stubEnv('FAILURE_REPORTER_KEY', 'k');
-        reportRouteError({ method: 'GET', path: '/client/abcdef123456', route: { path: '/client/:id' } }, new Error('db down'));
+        reportBackendError('GET', '/client/:id', new Error('db down'), 500, 'req-1');
         await flush();
         expect(fetchSpy).toHaveBeenCalledTimes(1);
         const [, init] = fetchSpy.mock.calls[0];
         const body = JSON.parse(init.body);
         expect(init.headers['X-Report-Key']).toBe('k');
-        expect(body).toMatchObject({ kind: 'backend_error', platform: 'backend', flow: 'GET /client/:id', context: { status: '500' } });
-        expect(JSON.stringify(body)).not.toContain('abcdef123456');
+        expect(body).toMatchObject({ kind: 'backend_error', platform: 'backend', flow: 'GET /client/:id', context: { status: '500', request_id: 'req-1' }, message: 'HTTP 500: Error: db down' });
     });
 
     it('names the device only when REPORT_USER_REF=1', async () => {

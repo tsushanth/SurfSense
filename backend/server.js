@@ -22,7 +22,8 @@ import {
     normalizeLinkingCode,
 } from './linkingFunctions.js';
 import { canReadSummary, isPartyToLink } from './authz.js';
-import { reportRouteError, reportFailure, reportUserFailure, reportCrash } from './failureReporter.js';
+import { reportFailure, reportUserFailure, reportCrash, reportProcessError } from './failureReporter.js';
+import { reportServerErrors, noteServerError, createErrorHandler } from './serverErrors.js';
 import { createUserFailures } from './userFailures.js';
 import { isRobotClientName } from './robotClients.js';
 import { createOutageMonitor } from './outageMonitor.js';
@@ -37,6 +38,9 @@ const port = process.env.PORT || 8080;
 
 // Trust proxy — the app runs behind Fly's proxy so express-rate-limit reads X-Forwarded-For
 app.set('trust proxy', 1);
+
+// First: every 5xx response (from a route, a middleware or the error handler) is reported once, at 'finish', with the route template.
+app.use(reportServerErrors);
 
 // --- CORS: restrict to allowed origins ---
 const allowedOrigins = process.env.CORS_ORIGINS
@@ -53,7 +57,7 @@ app.use(cors({
         if (allowedOrigins.length === 0 || allowedOrigins.includes(origin)) {
             return callback(null, true);
         }
-        callback(new Error('Not allowed by CORS'));
+        callback(Object.assign(new Error('Not allowed by CORS'), { status: 403 })); // a refusal, not a server error
     },
     methods: ['GET', 'POST'],
     allowedHeaders: ['Content-Type', 'Authorization'],
@@ -190,7 +194,7 @@ app.get('/health', async (req, res) => {
         res.json({ status: 'ok', db: 'ok' });
     } catch (err) {
         logger.error({ err: err.message }, 'Health check: database unreachable');
-        reportFailure('health-db-unreachable', err);
+        noteServerError(req, err);
         res.status(503).json({ status: 'degraded', db: 'error' });
     }
 });
@@ -299,7 +303,7 @@ app.post('/register-client', async (req, res) => {
 
     } catch (error) {
         logger.error({ err: error.message, clientId: req.body?.clientId }, 'Client registration error');
-        reportRouteError(req, error);
+        noteServerError(req, error);
         res.status(500).json({ error: 'Failed to register client' });
     }
 });
@@ -394,7 +398,7 @@ app.get('/client/:id', async (req, res) => {
 
     } catch (error) {
         logger.error({ err: error.message, clientId: req.params.id }, 'Client fetch error');
-        reportRouteError(req, error);
+        noteServerError(req, error);
         res.status(500).json({ error: 'Failed to fetch client data' });
     }
 });
@@ -498,7 +502,7 @@ app.post('/submit-category-summary', authenticateClient, async (req, res) => {
         res.json({ status: 'success' });
     } catch (err) {
         logger.error({ err: err.message, userId }, 'Failed to submit category summary');
-        reportRouteError(req, err);
+        noteServerError(req, err);
         res.status(500).json({ error: 'Failed to save summary' });
     }
 });
@@ -538,7 +542,7 @@ app.get('/get-summary-history', authenticateClient, async (req, res) => {
         }]);
     } catch (err) {
         logger.error({ err: err.message, userId, day }, 'Failed to fetch summary history');
-        reportRouteError(req, err);
+        noteServerError(req, err);
         res.status(500).json({ error: 'Failed to retrieve summary data' });
     }
 });
@@ -581,7 +585,7 @@ app.post('/track-usage', authenticateClient, async (req, res) => {
         res.json({ status: 'success', userId });
     } catch (error) {
         logger.error({ err: error.message, userId }, 'Failed to track usage');
-        reportRouteError(req, error);
+        noteServerError(req, error);
         res.status(500).json({ error: 'Failed to track usage' });
     }
 });
@@ -609,7 +613,7 @@ app.get('/usage', authenticateClient, async (req, res) => {
         });
     } catch (error) {
         logger.error({ err: error.message, clientId: req.clientId }, 'Failed to fetch usage');
-        reportRouteError(req, error);
+        noteServerError(req, error);
         res.status(500).json({ error: 'Failed to retrieve usage data' });
     }
 });
@@ -631,7 +635,7 @@ app.post('/initiate-linking', authenticateClient, async (req, res) => {
         res.json({ success: true, code });
     } catch (error) {
         logger.error({ err: error.message }, 'Failed to initiate linking');
-        reportRouteError(req, error);
+        noteServerError(req, error);
         res.status(500).json({ success: false, error: 'Failed to generate linking code' });
     }
 });
@@ -664,7 +668,7 @@ app.post('/complete-linking', authenticateClient, linkingLimiter, linkingFailure
             return res.status(error.status).json({ success: false, error: error.message, code: error.code });
         }
         logger.error({ err: error.message }, 'Failed to complete linking');
-        reportRouteError(req, error);
+        noteServerError(req, error);
         res.status(500).json({ success: false, error: 'Failed to complete device linking' });
     }
 });
@@ -686,7 +690,7 @@ app.post('/unlink-device', authenticateClient, async (req, res) => {
         res.json({ success: true });
     } catch (error) {
         logger.error({ err: error.message }, 'Failed to unlink device');
-        reportRouteError(req, error);
+        noteServerError(req, error);
         res.status(500).json({ success: false, error: 'Failed to unlink device' });
     }
 });
@@ -714,7 +718,7 @@ app.get('/get-linked-clients', authenticateClient, async (req, res) => {
         });
     } catch (error) {
         logger.error({ err: error.message, clientId: req.query.clientId }, 'Failed to fetch linked clients');
-        reportRouteError(req, error);
+        noteServerError(req, error);
         res.status(500).json({ success: false, error: 'Failed to fetch linked clients' });
     }
 });
@@ -724,19 +728,11 @@ app.get('/get-linked-clients', authenticateClient, async (req, res) => {
 //   SELECT cron.schedule('cleanup-inactive-links', '0 3 * * *', 'SELECT cleanup_inactive_links()');
 
 // Express 5 forwards rejected async handlers here; without it they would only print to the default handler.
-app.use((err, req, res, next) => {
-    const status = err.status || err.statusCode || 500;
-    if (status >= 500) logger.error({ err: err.message }, 'Unhandled request error');
-    reportRouteError(req, err, status);
-    if (res.headersSent) return next(err);
-    res.status(status).json(status >= 500
-        ? { error: 'Internal server error', code: 'INTERNAL_ERROR' }
-        : { error: 'Bad request', code: 'BAD_REQUEST' });
-});
+app.use(createErrorHandler(logger));
 
 process.on('unhandledRejection', (reason) => {
-    logger.error({ err: String(reason) }, 'Unhandled promise rejection');
-    reportFailure('unhandledRejection', reason);
+    logger.error({ err: String(reason?.message ?? reason) }, 'Unhandled promise rejection');
+    reportProcessError('unhandledRejection', reason);
 });
 process.on('uncaughtException', async (err) => {
     logger.error({ err: err.message }, 'Uncaught exception');
