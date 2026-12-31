@@ -9,7 +9,7 @@ const here = path.dirname(fileURLToPath(import.meta.url));
 const root = path.join(here, '..');
 const read = (p) => fs.readFileSync(path.join(root, p), 'utf8');
 
-const server = read('server.js');
+const server = read('server.js') + read('serverErrors.js'); // serverErrors.js holds the last-resort handler (BAD_REQUEST, INTERNAL_ERROR)
 const auth = read('middleware/auth.js');
 const linking = read('linkingFunctions.js');
 

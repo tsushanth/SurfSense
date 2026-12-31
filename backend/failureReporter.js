@@ -24,31 +24,81 @@ export function isEnabled() {
  *  and failure reports are not in it; add them first. */
 const userField = (ref) => (ref && process.env.REPORT_USER_REF === '1' ? { user: { ref } } : {});
 
-async function post(kind, flow, err, context, timeoutMs, userRef) {
+const clip = (s, n) => (s.length > n ? `${s.slice(0, n)}...` : s);
+
+/** Strips what an error message can echo from a request or row: emails, bearer tokens, quoted values, long ids and numbers. */
+export function redact(s) {
+    return String(s ?? '')
+        .replace(/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/gi, '<email>')
+        .replace(/bearer\s+[A-Za-z0-9._~+/=-]+/gi, 'Bearer <token>')
+        .replace(/"[^"\n]*"/g, '"<v>"')
+        .replace(/'[^'\n]*'/g, "'<v>'")
+        .replace(/\b[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\b/gi, '<uuid>')
+        .replace(/\b[A-Za-z0-9_-]*\d[A-Za-z0-9_-]{15,}\b/g, '<id>')
+        .replace(/\+?\d[\d\s().-]{6,}\d/g, '<num>');
+}
+
+function asError(err) {
+    if (err instanceof Error) return err;
+    if (err && typeof err === 'object' && typeof err.message === 'string' && err.message) {
+        // Supabase/PostgREST errors are plain objects { message, code, details }
+        const e = new Error(err.message);
+        e.name = typeof err.name === 'string' && err.name ? err.name.slice(0, 60) : 'Error';
+        return e;
+    }
+    return new Error(typeof err === 'string' && err ? err : `Non-Error ${typeof err} thrown`);
+}
+
+/** "<ErrorClass>: <first line, at most 200 chars, redacted>". Later lines can echo request data. */
+export function errorLine(err) {
+    const e = asError(err);
+    const first = (String(e.message || '').split('\n')[0] ?? '').trim();
+    return `${e.name || 'Error'}: ${clip(redact(first), 200)}`;
+}
+
+/** Message for a 5xx: "HTTP <status>: <ErrorClass>: <first line>". */
+export function httpErrorMessage(status, err) {
+    return `HTTP ${status}: ${errorLine(err)}`;
+}
+
+/** Stack frames only (the stack header repeats the whole raw message), under errorLine(), at most 4000 chars. */
+function safeStack(err) {
+    const e = asError(err);
+    if (!e.stack) return '';
+    const frames = String(e.stack).split('\n').filter((l) => /^\s+at /.test(l));
+    return clip([errorLine(e), ...frames].join('\n'), 4000);
+}
+
+async function post(kind, flow, err, context, timeoutMs, userRef, message) {
     if (!isEnabled()) return;
     try {
-        const e = err instanceof Error ? err : new Error(String(err));
+        const e = asError(err);
+        const safe = kind === 'backend_error' || kind === 'crash';
         await fetch(ENDPOINT(), {
             method: 'POST',
             headers: { 'Content-Type': 'application/json', 'X-Report-Key': process.env.FAILURE_REPORTER_KEY },
             body: JSON.stringify({
                 kind, platform: 'backend', version: VERSION(), flow,
-                message: String(e.message || e.name).slice(0, 300), stack: e.stack ?? '', context, ...userField(userRef),
+                message: String(message ?? (safe ? errorLine(e) : (e.message || e.name))).slice(0, 300),
+                stack: safe ? safeStack(e) : (e.stack ?? ''), context, ...userField(userRef),
             }),
             signal: AbortSignal.timeout(timeoutMs),
         });
     } catch { /* reporting must never cause a failure of its own */ }
 }
 
-/** A handled server error (5xx). `flow` must be a route template, never a concrete URL. */
-export function reportBackendError(method, flow, err, statusCode = 500) {
+/**
+ * A server error (5xx), kind backend_error. `flow` must be a route template, never a concrete URL. Called once per response by
+ * reportServerErrors (serverErrors.js); routes hand their error over with noteServerError instead of calling this.
+ */
+export function reportBackendError(method, flow, err, statusCode = 500, requestId = 'unknown') {
     if (statusCode < 500) return;
-    void post('backend_error', `${method} ${flow}`, err, { status: String(statusCode) }, 5000);
+    void post('backend_error', `${method} ${flow}`, err, { status: String(statusCode), request_id: String(requestId) }, 5000, undefined, httpErrorMessage(statusCode, err));
 }
 
-/** Convenience for Express handlers: uses the matched route template (e.g. /client/:id), not req.path. */
-export function reportRouteError(req, err, statusCode = 500) {
-    reportBackendError(req.method, req.route?.path ?? 'unmatched', err, statusCode);
+/** An error outside any request (unhandledRejection): backend_error with flow "process <event>". Use reportCrash when the process exits. */
+export function reportProcessError(event, err) {
+    void post('backend_error', `process ${event}`, err, { status: 'none', source: 'process' }, 5000, undefined, `${event}: ${errorLine(err)}`);
 }
 
 /** A background flow or dependency failed (cron-like, third party, swallowed catch). */
