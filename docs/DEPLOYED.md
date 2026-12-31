@@ -1,5 +1,11 @@
 # Deployed state
 
+## 2026-12-31 23:38 UTC Backend v14: every 5xx and unhandled rejection reaches the failure reporter as backend_error (#119)
+- `usage-tracker-backend` v14, image `registry.fly.io/usage-tracker-backend:deployment-01MB77FNSNM1SGNAQDCV2BM101`, `flyctl deploy --remote-only` from a clean detached checkout of origin/main `b394849` (`backend/` tree `2ab4e6be`). Only #119 since v13. No secret, `fly.toml` or schema change (existing `FAILURE_REPORTER_KEY` kept).
+- Change: one finish hook (`serverErrors.js`) reports every response >= 500 once (flow = method + route template, message `HTTP <status>: <Class>: <redacted first line>`, frames-only stack, context status + request_id); auth middleware and `/health` 5xx now `backend_error` instead of `failure`; `unhandledRejection` -> `backend_error` flow `process unhandledRejection`; 5xx JSON bodies carry `requestId` (+ `X-Request-Id` header); CORS refusal 403 instead of 500.
+- Verified: 187/187 vitest; `/health` 200; boot logs clean; `server.js`, `serverErrors.js`, `failureReporter.js`, `middleware/auth.js` sha256-equal on the machine to origin/main; synthetic report sent from the machine with its own env key -> HTTP 202, `report_counts` row surfsense/backend_error/2026-12-31T23 expected_drop=1.
+- Rollback: `flyctl deploy -a usage-tracker-backend --image registry.fly.io/usage-tracker-backend:deployment-01MATMZEDHWP8WPPEP62RFZGJT` (v13).
+
 ## 2026-12-29 Android 10.2.23 (38): production completed 100% (unresponsive-tap fixes)
 - Source: origin/main `10a5855` (squash of bump PR #111 on top of #109 and #110); built in a detached worktree at that commit (tree identical), build-slot (kit isolation), `:app:bundleRelease :app:assembleRelease` with exitFeedbackKey, R8/minify unchanged. Unit tests ran on the audit PR (250/250), not re-run for the version-only bump. AAB sha256 `954e8f2385bbb79f082385e6f74f418114c3404e8e993fbbd6f3c997e81fc972`, upload cert ED:D1:37:83:...:52:F7.
 - Play edit `10588174086584345445`, notes "Every button now responds, with a clear message when something can't be done.". Read back: production = 38 only, completed. Previous: 10.2.22 (37). Rollback: fix forward as 39.
