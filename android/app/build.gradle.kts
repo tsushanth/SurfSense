@@ -45,6 +45,7 @@ android {
             providers.gradleProperty("APP_ID_SUFFIX").orNull?.let { applicationIdSuffix = it }
         }
         release {
+            providers.gradleProperty("APP_ID_SUFFIX").orNull?.let { applicationIdSuffix = it }
             signingConfigs.findByName("release")?.let { signingConfig = it }
             isMinifyEnabled = false
             isShrinkResources = false
