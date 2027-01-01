@@ -47,6 +47,7 @@ import com.kreativekoala.surfsense.UsageAccessRefusedRequest
 import com.kreativekoala.surfsense.BuildConfig
 import com.kreativekoala.surfsense.FailureReporter
 import com.kreativekoala.surfsense.FailureReports
+import com.kreativekoala.surfsense.feedback.Trail
 import android.content.Context
 import android.os.Build
 import com.kreativekoala.surfsense.usage.UsageCollector
@@ -215,6 +216,8 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         lastRefreshDay = repository.getTodayDate()
         val job = viewModelScope.launch(start = CoroutineStart.LAZY) {
             _uiState.value = _uiState.value.copy(isLoading = true, error = null)
+            val startedAt = SystemClock.elapsedRealtime()
+            var linkedError: Throwable? = null
             try {
                 val deviceId = Identity.identity().clientId
                 val today = repository.getTodayDate()
@@ -250,6 +253,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
 
                 for (client in clients) {
                     val summaryResult = repository.getSummaryHistory(client.clientId, today)
+                    if (linkedError == null) linkedError = summaryResult.exceptionOrNull()
                     val summary = summaryResult.getOrNull()
                         ?.firstOrNull { it.timestamp.startsWith(today) }
                         ?.summary ?: emptyMap()
@@ -300,6 +304,13 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
 
                 val firstError = selfResult.exceptionOrNull() ?: linkedResult.exceptionOrNull()
                 val todayByDevice = TodayModel.orderDevices(selfToday, linkedToday)
+                val waited = SystemClock.elapsedRealtime() - startedAt
+                when {
+                    firstError != null -> Trail.failed(Trail.TODAY_LOAD, waited, firstError)
+                    // A linked device's usage that failed to load shows as no usage: say so on the trail.
+                    linkedError != null -> Trail.failed(Trail.TODAY_LOAD, waited, "linked:" + Trail.code(linkedError))
+                    else -> Trail.ok(Trail.TODAY_LOAD, waited)
+                }
 
                 _uiState.value = _uiState.value.copy(
                     isLoading = false,
@@ -319,6 +330,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
             } catch (e: Exception) {
                 Timber.e(e, "Error refreshing data")
                 FailureReports.report("Load Today", e)
+                Trail.failed(Trail.TODAY_LOAD, SystemClock.elapsedRealtime() - startedAt, e)
                 _uiState.value = _uiState.value.copy(
                     isLoading = false,
                     todayLoaded = true,
@@ -391,7 +403,10 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
             _uiState.value = _uiState.value.copy(
                 isLinking = true, linkingError = null, linkingSuccess = false
             )
+            val startedAt = SystemClock.elapsedRealtime()
             val result = repository.linkDevice(Identity.identity().clientId, code)
+            val waited = SystemClock.elapsedRealtime() - startedAt
+            if (result.isSuccess) Trail.ok(Trail.LINK_DEVICE, waited) else Trail.failed(Trail.LINK_DEVICE, waited, result.exceptionOrNull())
             if (result.isSuccess) {
                 _uiState.value = _uiState.value.copy(isLinking = false, linkingSuccess = true)
                 refreshData()
@@ -469,8 +484,16 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
 
         viewModelScope.launch {
             _uiState.value = _uiState.value.copy(isLoading = true, error = null)
+            val startedAt = SystemClock.elapsedRealtime()
             val finished = withTimeoutOrNull(SYNC_TIMEOUT_MS) {
                 workManager.getWorkInfoByIdFlow(syncRequest.id).first { it != null && it.state.isFinished }
+            }
+            val waited = SystemClock.elapsedRealtime() - startedAt
+            when (finished?.state) {
+                null -> Trail.failed(Trail.SYNC, waited, "timeout")
+                WorkInfo.State.SUCCEEDED -> Trail.ok(Trail.SYNC, waited)
+                WorkInfo.State.FAILED -> Trail.failed(Trail.SYNC, waited, "worker_failed")
+                else -> Trail.cancelled(Trail.SYNC, waited)
             }
             val syncError = if (finished?.state == WorkInfo.State.FAILED) {
                 "Couldn't sync. Check that Usage Access is allowed and you are online."
@@ -492,6 +515,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         weekJob?.cancel()
         weekJob = viewModelScope.launch {
             _uiState.update { it.copy(week = it.week.copy(loading = true)) }
+            val startedAt = SystemClock.elapsedRealtime()
             val devices = historyDevices()
             val today = repository.getTodayDate()
             val week = try {
@@ -504,6 +528,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
                 _uiState.value.week.copy(loading = false, loaded = true, failedDays = WEEK_HISTORY_DAYS)
             }
             _uiState.update { it.copy(week = week) }
+            Trail.week(SystemClock.elapsedRealtime() - startedAt, week.failedDays, WEEK_HISTORY_DAYS)
             com.kreativekoala.surfsense.feedback.FeatureCounters.use(
                 com.kreativekoala.surfsense.feedback.FeatureCounters.forWeekLoad(week.failedDays)
             )

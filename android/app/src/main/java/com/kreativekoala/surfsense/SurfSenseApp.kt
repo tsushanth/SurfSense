@@ -19,6 +19,10 @@ class SurfSenseApp : Application() {
         // "Enjoying SurfSense?" (RatingKit-Android :enjoy): answers go to kreativekoala.llc/api/feedback; never decides whether
         // Play's review card shows.
         com.kreativekoala.enjoy.Enjoy.init(this, com.kreativekoala.enjoy.Enjoy.Config(appName = getString(R.string.app_name), replyEmail = "support@kreativekoala.llc"))
+        // What the person just did (Today / Week loads, sync, linking: outcome, short error code, wait) rides on every Yes / No,
+        // so a No without reasons still says what happened (feedback/Trail.kt). Ids, codes and timings only.
+        com.kreativekoala.enjoy.SessionTrail.init(this)
+        com.kreativekoala.enjoy.Enjoy.setContextProvider { com.kreativekoala.enjoy.SessionTrail.snapshot() }
         // Counters that fail offline are queued and retried on the next start or when a network comes back (both below use it).
         com.kreativekoala.surfsense.feedback.CounterOutbox.init(this)
         // Review card and "Enjoying?" events as id-free daily counters (app_lifecycle.prompt_counters): is the card ever reached?
