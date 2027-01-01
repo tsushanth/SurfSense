@@ -1,5 +1,12 @@
 # Deployed state
 
+## 2027-01-01 01:02 UTC Android 10.2.25 (40): production 20% sent for review (Enjoying? answers carry context, #118)
+- Source: origin/main `28f6974` (squash of bump PR #121 on top of #118 `36da38d`); built in a detached worktree at that commit, build-slot (kit isolation, RatingKit-Android master = origin), `:app:testDebugUnitTest :app:bundleRelease` with exitFeedbackKey. 257 tests, 0 failures. Minify unchanged (off). AAB sha256 `f61ab711008707428e409031b21a93df82094fa6910c6eae719a6f47a2dea31c`.
+- Carries #118 (SessionTrail as the Enjoy context provider; Today/Week/Sync/Link outcomes and short codes on every Yes/No; fix harness h-db7886b2b1) plus #115 (fix-notice card, inert) and #116 (Load Today error text) already on main. 39 (#117) was bumped but never uploaded. No new user-facing text.
+- Play edit `03098315458705350039`, notes "Improvements and fixes.", `--fraction 0.2` (96 distinct active clients in 7 days, daily_summaries). Read back: production 40 inProgress 0.2, 38 completed. Rollback: halt the 40 rollout (38 stays live) or fix forward as 41.
+- Check record `~/Documents/reports/release-checks/com.kreativekoala.surfsense/40.json` (pass, 17 checks) on the Pixel 9 with the .prtest release build of 28f6974: F1, F2, F4, F7-F10, C1-C4, X1 (logcat `placement=today, context=true`), X2, X3 pass; F3/F6 n/a; F5 skipped (would disable browsers on the owner's personal phone). Monkey 1500: 0 crash/ANR. Test package uninstalled.
+- Changelog feed entry for vc 40 not added (gate was warn-only at upload time).
+
 ## 2026-12-31 23:38 UTC Backend v14: every 5xx and unhandled rejection reaches the failure reporter as backend_error (#119)
 - `usage-tracker-backend` v14, image `registry.fly.io/usage-tracker-backend:deployment-01MB77FNSNM1SGNAQDCV2BM101`, `flyctl deploy --remote-only` from a clean detached checkout of origin/main `b394849` (`backend/` tree `2ab4e6be`). Only #119 since v13. No secret, `fly.toml` or schema change (existing `FAILURE_REPORTER_KEY` kept).
 - Change: one finish hook (`serverErrors.js`) reports every response >= 500 once (flow = method + route template, message `HTTP <status>: <Class>: <redacted first line>`, frames-only stack, context status + request_id); auth middleware and `/health` 5xx now `backend_error` instead of `failure`; `unhandledRejection` -> `backend_error` flow `process unhandledRejection`; 5xx JSON bodies carry `requestId` (+ `X-Request-Id` header); CORS refusal 403 instead of 500.
